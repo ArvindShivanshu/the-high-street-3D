@@ -254,7 +254,6 @@ export function createSite(textures) {
   for (const side of [-1, 1]) {
     block(29 * side, -4, -side * Math.PI / 2, 3, 6, ctxBrick);
     block(29 * side, 14, -side * Math.PI / 2, 4, 5, ctxStone);
-    block(11 * side, 27, Math.PI, 3, 6, ctxStone);
     for (let i = 0; i < 4; i++) addCourtyardTree(root, side * (9.6 + i * 4), 0, -12, 1.13 + 0.08 * i, matTrunk);
   }
   // Low planted borders along both side elevations.
