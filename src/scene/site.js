@@ -258,7 +258,7 @@ export function createSite(textures) {
   }
   // Low planted borders along both side elevations (East shifted outward to clear widened stair/gallery).
   for (const side of [-1, 1]) {
-    const px = side === 1 ? 9.85 : -9.22;
+    const px = side === 1 ? 10.02 : -9.22;
     addPlanterWithGrasses(root, px, -1.52, 0.86, 2.95, matConcrete, matSoil);
     addPlanterWithGrasses(root, px, 1.38, 0.86, 2.55, matConcrete, matSoil);
   }
