@@ -680,6 +680,11 @@ async function init() {
       } else {
         walkVelocity.x = THREE.MathUtils.lerp(walkVelocity.x, 0, Math.min(1, delta * 10));
         walkVelocity.z = THREE.MathUtils.lerp(walkVelocity.z, 0, Math.min(1, delta * 10));
+        // Always turn the character smoothly to face the current view direction
+        let diff = walkYaw - player.root.rotation.y;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+        player.root.rotation.y += diff * Math.min(1, delta * 10);
       }
 
       const pos = player.root.position;
