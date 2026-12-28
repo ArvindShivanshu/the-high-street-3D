@@ -865,7 +865,7 @@ export function createBuilding(textures) {
   // A level, guarded return leads directly from the top landing to the
   // continuous front balcony, outside the full-height tenancy wall.
   const balFrontZ = zFront + DIMS.balconyDepth - 0.1;
-  const westEdge = xLeft - 1.02;
+  const westEdge = xLeft;
   const balWidth = stairEdge - westEdge;
   const balCenter = (westEdge + stairEdge) / 2;
   const galleryEnd = zFront + DIMS.balconyDepth;
@@ -891,22 +891,9 @@ export function createBuilding(textures) {
   // Continuous frameless glass balustrade (3'-6" tall) + brushed steel spigots & top rail
   addBox(groupFloor2, balWidth, DIMS.balustradeH, 0.04, balCenter, stair.upper + DIMS.balustradeH / 2, balFrontZ, matBalustradeGlass, false, false);
   addBox(groupFloor2, balWidth + 0.04, 0.045, 0.07, balCenter, stair.upper + DIMS.balustradeH + 0.02, balFrontZ, matBrushedSteel, false, false);
-  // The west elevation has a short wraparound terrace and matching canopy.
-  const westRear = zFront - westFrontLen;
-  const westSpan = galleryEnd - westRear;
-  const westCenter = (galleryEnd + westRear) / 2;
-  const westX = (westEdge + xLeft) / 2;
-  addBox(groupFloor2, 1.02, DIMS.slabThick, westSpan, westX, DIMS.f1Top - DIMS.slabThick / 2, westCenter, matArchConcrete).userData.surface = true;
-  addBox(groupFloor2, 1.02, 0.04, westSpan, westX, DIMS.f1Top + 0.02, westCenter, matTerrazzo).userData.surface = true;
-  addBox(groupRoof, 0.94, 0.22, westSpan + 0.04, westX - 0.12, DIMS.roofBottom + 0.11, westCenter + 0.02, matArchConcrete);
-  for (const [layer, y] of [[groupFloor2, DIMS.f1Top - DIMS.slabThick], [groupRoof, DIMS.roofBottom]]) {
-    addBox(layer, 0.046, 0.024, westSpan - 0.3, westEdge + 0.17, y - 0.008, westCenter, matWarmLED, false);
-    addBox(layer, 0.86, 0.024, 0.046, westX + 0.08, y - 0.008, westRear + 0.15, matWarmLED, false);
-  }
-  for (const [h, y, material] of [[DIMS.balustradeH, 0.535, matBalustradeGlass], [0.04, 1.075, matBrushedSteel]]) {
-    addBox(groupFloor2, 0.04, h, westSpan - 0.11, westEdge + 0.055, stair.upper + y, westCenter - 0.045, material, false, false);
-    addBox(groupFloor2, 1, h, 0.04, westX, stair.upper + y, westRear + 0.03, material, false, false);
-  }
+  // Flush west return balustrade closing the left end of the front balcony (no side wraparound)
+  addBox(groupFloor2, 0.04, DIMS.balustradeH, DIMS.balconyDepth - 0.08, xLeft + 0.04, stair.upper + DIMS.balustradeH / 2, zFront + DIMS.balconyDepth / 2 - 0.04, matBalustradeGlass, false, false);
+  addBox(groupFloor2, 0.07, 0.045, DIMS.balconyDepth - 0.06, xLeft + 0.04, stair.upper + DIMS.balustradeH + 0.02, zFront + DIMS.balconyDepth / 2 - 0.04, matBrushedSteel, false, false);
   // Brushed steel spigots along balcony front
   const spigCount = 12;
   for (let s = 0; s <= spigCount; s++) {
@@ -914,8 +901,6 @@ export function createBuilding(textures) {
     addBox(groupFloor2, 0.012, DIMS.balustradeH, 0.024, sx, stair.upper + DIMS.balustradeH / 2, balFrontZ + 0.017, matBrushedSteel, false, false);
     addBox(groupFloor2, 0.05, 0.18, 0.08, sx, DIMS.f1Top + 0.09, balFrontZ, matBrushedSteel, false, false);
   }
-  // Potted balcony olive accent plants
-  addPottedPlant(groupFloor2, westX, stair.upper, westRear + 0.44, 0.95, matPotLight);
 
   // Rear structural wall (Level 2) with high transom clerestory windows
   const r2WinBot = DIMS.f1Top + 2.48;
@@ -1322,7 +1307,7 @@ export function createBuilding(textures) {
   // Recessed warm linear soffit LED strip across entire roof overhang
   const roofLedZ = zFront + DIMS.balconyDepth - 0.28;
   const roofLedRightX = xRight - 0.26;
-  const roofLedLeftX = xLeft - 0.85;
+  const roofLedLeftX = xLeft + 0.26;
   addBox(groupRoof, roofLedRightX - roofLedLeftX, 0.024, 0.045, (roofLedLeftX + roofLedRightX) / 2, DIMS.roofBottom - 0.015, roofLedZ, matWarmLED, false, false);
   // Side overhang LED strips trimmed flush with front LED strip (no protruding corner T-cap)
   const sideLedStartZ = zFront - 0.02;

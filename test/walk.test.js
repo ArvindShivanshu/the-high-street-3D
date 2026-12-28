@@ -7,7 +7,9 @@ import { createWalkWorld, updateDoors } from '../src/scene/walk.js';
 
 // Canvas labels are the only DOM dependency of the geometry builders.
 globalThis.document = { createElement: () => ({ getContext: () => ({
-  createRadialGradient: () => ({ addColorStop() {} }), save() {}, restore() {}, fillRect() {}, clearRect() {}, fillText() {},
+  createRadialGradient: () => ({ addColorStop() {} }), save() {}, restore() {},
+  fillRect() {}, clearRect() {}, fillText() {},
+  beginPath() {}, arc() {}, roundRect() {}, moveTo() {}, lineTo() {}, closePath() {}, fill() {},
 }) }) };
 const textures = new Proxy({}, { get: () => ({ map: null, normalMap: null, roughnessMap: null }) });
 const b = createBuilding(textures);
