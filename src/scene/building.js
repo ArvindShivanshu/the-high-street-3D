@@ -1344,8 +1344,8 @@ export function createBuilding(textures) {
       // Open public washroom corridor beside the staircase (matches 02-ground-floor-cutaway.jpg)
       // Thin fluted wood divider between corridor & exterior staircase
       addBox(layer, 0.08, h - 0.24, 4.52, stairEdge - 0.04, (h - 0.24) / 2, 0.79, matFlutedWood);
-      // Solid black header panel running flush from Level 2 slab underside (h - 0.24) down to h - 0.91 (zero floating gap!)
-      addBox(layer, DIMS.galleryWidth, 0.67, 0.14, stairX0 + DIMS.galleryWidth / 2, h - 0.575, zFront - 0.06, matBlackSteel);
+      // Solid black header panel running flush from Level 2 slab underside (h - 0.24) down to h - 0.91, trimmed to fluted wood West face
+      addBox(layer, DIMS.galleryWidth - 0.08, 0.67, 0.14, stairX0 + (DIMS.galleryWidth - 0.08) / 2, h - 0.575, zFront - 0.06, matBlackSteel);
       addBox(layer, DIMS.galleryWidth - 0.16, 0.024, 0.055, stairX0 + DIMS.galleryWidth / 2, h - 0.91, zFront - 0.06, matWarmLED, false, false);
       // Recessed corridor ceiling downlights tucked cleanly inside the hallway (not under the front beam)
       for (const cz of [0.85, -0.45]) {
@@ -1427,9 +1427,6 @@ export function createBuilding(textures) {
       addBox(layer, 0.24, h, 0.24, stairX0 + 0.1, cy, zFront - 0.12, matFlutedWood);
     }
   }
-  const frontBeamZ = zFront + DIMS.balconyDepth - 0.04;
-  addBox(groupFloor2, xRight - stairX0, 0.25, 0.16, stairX0 + (xRight - stairX0) / 2, DIMS.f1Top - 0.1, frontBeamZ, matBlackSteel);
-  addBox(groupFloor2, 0.18, 0.25, frontBeamZ - stair.front + 0.08, xRight - 0.06, DIMS.f1Top - 0.1, (frontBeamZ + stair.front) / 2, matBlackSteel);
 
   const rise = stair.upper - 0.2;
   const run = stair.front - stair.back;
