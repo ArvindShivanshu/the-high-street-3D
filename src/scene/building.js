@@ -1480,8 +1480,8 @@ export function createBuilding(textures) {
   // Raised center signage fascia box ("THE HIGH STREET") centered on buildCX
   const signBoxH = pH + 0.34;
   addBox(groupRoof, signFasciaW, signBoxH, 0.42, buildCX, DIMS.roofTop + signBoxH / 2, zFront - 0.12, matCharcoal, true, true);
-  // Subtle metallic trim cap on top of sign fascia
-  addBox(groupRoof, signFasciaW + 0.08, 0.06, 0.48, buildCX, DIMS.roofTop + signBoxH + 0.03, zFront - 0.12, matBlackSteel);
+  // Subtle metallic trim cap flush with sign fascia box
+  addBox(groupRoof, signFasciaW, 0.06, 0.42, buildCX, DIMS.roofTop + signBoxH + 0.03, zFront - 0.12, matBlackSteel);
 
   for (let i = -8; i <= 8; i++) {
     const x = buildCX + i * 0.94;
@@ -1492,7 +1492,7 @@ export function createBuilding(textures) {
   }
   for (const side of [-1, 1]) {
     addBox(groupRoof, 0.078, signBoxH, 0.075, buildCX + side * signFasciaW / 2, DIMS.roofTop + signBoxH / 2, zFront + 0.098, matBlackSteel);
-    addBox(groupRoof, wingW + 0.08, 0.065, 0.39, buildCX + side * (W - wingW) / 2 - side * 0.04, pY + pH / 2, zFront - 0.16, matBlackSteel);
+    addBox(groupRoof, wingW, 0.065, 0.32, buildCX + side * (W - wingW) / 2, pY + pH / 2, zFront - 0.16, matBlackSteel);
   }
   // Illuminated signage plane
   const signPlane = new THREE.Mesh(
