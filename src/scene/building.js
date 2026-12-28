@@ -1647,21 +1647,22 @@ export function createBuilding(textures) {
   addBox(groupRoof, 1.38, pH - 0.04, 0.36, buildCX - signFasciaW / 2 - 0.69, pY, zFront - 0.16, matFlutedWood);
   addBox(groupRoof, 1.38, pH - 0.04, 0.36, buildCX + signFasciaW / 2 + 0.69, pY, zFront - 0.16, matFlutedWood);
 
-  // Raised center signage fascia box ("THE HIGH STREET") centered on buildCX
+  // Raised center signage fascia box ("THE HIGH STREET") brought forward independently of the parapet wings
   const signBoxH = pH + 0.34;
-  addBox(groupRoof, signFasciaW, signBoxH, 0.42, buildCX, DIMS.roofTop + signBoxH / 2, zFront - 0.12, matCharcoal, true, true);
+  const signFwd = 0.45;
+  addBox(groupRoof, signFasciaW, signBoxH, 0.42, buildCX, DIMS.roofTop + signBoxH / 2, zFront - 0.12 + signFwd, matCharcoal, true, true);
   // Subtle metallic trim cap flush with sign fascia box
-  addBox(groupRoof, signFasciaW, 0.06, 0.42, buildCX, DIMS.roofTop + signBoxH + 0.03, zFront - 0.12, matBlackSteel);
+  addBox(groupRoof, signFasciaW, 0.06, 0.42, buildCX, DIMS.roofTop + signBoxH + 0.03, zFront - 0.12 + signFwd, matBlackSteel);
 
   for (let i = -8; i <= 8; i++) {
     const x = buildCX + i * 0.94;
     const raised = Math.abs(x - buildCX) < signFasciaW / 2;
     if (!raised && Math.abs(x - buildCX) < 6.35) continue;
     addBox(groupRoof, 0.012, raised ? signBoxH : pH, 0.012, x,
-      DIMS.roofTop + (raised ? signBoxH : pH) / 2, zFront + (raised ? 0.09 : 0), matBlackSteel);
+      DIMS.roofTop + (raised ? signBoxH : pH) / 2, zFront + (raised ? 0.09 + signFwd : 0), matBlackSteel);
   }
   for (const side of [-1, 1]) {
-    addBox(groupRoof, 0.078, signBoxH + 0.06, 0.075, buildCX + side * (signFasciaW / 2 - 0.039), DIMS.roofTop + (signBoxH + 0.06) / 2, zFront + 0.0525, matBlackSteel);
+    addBox(groupRoof, 0.078, signBoxH + 0.06, 0.075, buildCX + side * (signFasciaW / 2 - 0.039), DIMS.roofTop + (signBoxH + 0.06) / 2, zFront + 0.0525 + signFwd, matBlackSteel);
     addBox(groupRoof, wingW, 0.065, 0.32, buildCX + side * (W - wingW) / 2, pY + pH / 2 - 0.0325, zFront - 0.16, matBlackSteel);
   }
   // Illuminated signage plane
@@ -1669,7 +1670,7 @@ export function createBuilding(textures) {
     new THREE.PlaneGeometry(signFasciaW * 0.76, signBoxH * 0.83),
     matSignEmit
   );
-  signPlane.position.set(buildCX, DIMS.roofTop + signBoxH * 0.57, zFront + 0.115);
+  signPlane.position.set(buildCX, DIMS.roofTop + signBoxH * 0.57, zFront + 0.115 + signFwd);
   groupRoof.add(signPlane);
 
   // Rear & side parapets (centered on buildCX — flush at both West-Rear and East-Rear corners!)
