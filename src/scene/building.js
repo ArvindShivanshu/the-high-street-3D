@@ -202,8 +202,10 @@ function addWindowUnit(parent, w, h, x, y, z, matFrame, matGlass, hasDoors = tru
       leaves.push(panel);
     }
     addBox(g, 0.16, 0.046, 0.06, 0, transomY + 0.035, 0.08, matFrame);
-    autoDoorsList.push({ group: g, leaves, width: 2 * doorHalf, travel: doorHalf - 0.04,
-      floorOffset: h / 2, hold: 0, openAmount: 0 });
+    autoDoorsList.push({
+      group: g, leaves, width: 2 * doorHalf, travel: doorHalf - 0.04,
+      floorOffset: h / 2, hold: 0, openAmount: 0
+    });
   } else {
     if (doubleMul) {
       addBox(g, ft * 0.75, h, fd * 0.85, 0, 0, 0, matFrame);
@@ -482,8 +484,10 @@ export function createBuilding(textures) {
     addBox(panel, 0.03, 0.22, 0.06, 0.36, -0.1, -0.05, matBrushedSteel);
     track.add(panel);
     groupGround.add(track);
-    autoDoors.push({ group: track, leaves: [panel], width: rearDoorW, travel: 0.98,
-      floorOffset: rearDoorH / 2, hold: 0, openAmount: 0 });
+    autoDoors.push({
+      group: track, leaves: [panel], width: rearDoorW, travel: 0.98,
+      floorOffset: rearDoorH / 2, hold: 0, openAmount: 0
+    });
     // Rear ventilation grilles and card readers.
     const ventX = bayXs[i] - 0.98;
     addBox(groupGround, 0.5, 0.2, 0.055, ventX, 2.21, zRear - 0.03, matBrushedSteel);
@@ -552,7 +556,7 @@ export function createBuilding(textures) {
       const fan = addCyl(groupGround, 0.22, 0.22, 0.04, 10, hx + ux, 0.72, zRear - 0.69, matBlackSteel, false, false);
       fan.rotation.x = Math.PI / 2;
       fan.userData.animated = true;
-    rotatingFans.push({ mesh: fan, axis: 'y' });
+      rotatingFans.push({ mesh: fan, axis: 'y' });
     });
   });
 
@@ -572,12 +576,9 @@ export function createBuilding(textures) {
   // Smooth arch concrete section (stopped cleanly under Level 2 slab — no Z-fighting!)
   addBox(groupGround, DIMS.wallT, slabBot, westRearLen, xLeft + DIMS.wallT / 2, slabBot / 2, zRear + westRearLen / 2, matArchConcrete);
 
-  // Right (East) Wall — Board-formed concrete rear enclosing WC + Staircase core (Image 5)
+  // Right (East) Wall — Solid board-formed concrete rear enclosing Ground Floor WC (no washroom window)
   const eastSolidLen = 3.25;
-  addBox(groupGround, DIMS.wallT, 1.05, eastSolidLen, xRight - DIMS.wallT / 2, 0.525, zRear + eastSolidLen / 2, matBoardConcrete);
-  addBox(groupGround, DIMS.wallT, DIMS.f1Top - 2.65, eastSolidLen, xRight - DIMS.wallT / 2, (DIMS.f1Top + 2.65) / 2, zRear + eastSolidLen / 2, matBoardConcrete);
-  addBox(groupGround, DIMS.wallT, 1.6, 0.72, xRight - DIMS.wallT / 2, 1.85, zRear + 0.36, matBoardConcrete);
-  addBox(groupGround, DIMS.wallT, 1.6, 0.72, xRight - DIMS.wallT / 2, 1.85, zRear + eastSolidLen - 0.36, matBoardConcrete);
+  addBox(groupGround, DIMS.wallT, DIMS.f1Top, eastSolidLen, xRight - DIMS.wallT / 2, DIMS.f1Top / 2, zRear + eastSolidLen / 2, matBoardConcrete);
   const matFrostedGlass = new THREE.MeshStandardMaterial({
     color: '#c8cfd4',
     roughness: 0.86,
@@ -585,8 +586,6 @@ export function createBuilding(textures) {
     emissive: '#ffdca8',
     emissiveIntensity: 0.14,
   });
-  const eastWin1 = addWindowUnit(groupGround, eastSolidLen - 1.44, 1.6, xRight - 0.08, 1.85, zRear + eastSolidLen / 2, matBlackSteel, matFrostedGlass, false, true);
-  eastWin1.rotation.y = Math.PI / 2;
 
   // Rear closure behind staircase core (trimmed to inner face of East wall — no corner Z-fighting)
   const rearStairW = xRight - DIMS.wallT - stairX0;
@@ -644,8 +643,10 @@ export function createBuilding(textures) {
   addBox(wcPanel, 0.027, 0.26, 0.032, wcDoorW / 2 - 0.12, 0, 0.042, matBrushedSteel);
   wcTrack.add(wcPanel);
   groupGround.add(wcTrack);
-  autoDoors.push({ group: wcTrack, leaves: [wcPanel], width: wcDoorW, travel: wcDoorW + 0.06,
-    floorOffset: 1.07, hold: 0, openAmount: 0 });
+  autoDoors.push({
+    group: wcTrack, leaves: [wcPanel], width: wcDoorW, travel: wcDoorW + 0.06,
+    floorOffset: 1.07, hold: 0, openAmount: 0
+  });
   const bowl = addCyl(groupGround, 0.2, 0.16, 0.4, 24, 7.8, 0.4, -2.32, matMarbleWhite);
   bowl.scale.z = 1.36;
   const seatG = addCyl(groupGround, 0.205, 0.205, 0.035, 24, 7.8, 0.61, -2.32, matMarbleWhite);
@@ -881,8 +882,8 @@ export function createBuilding(textures) {
   // continuous front balcony, outside the full-height tenancy wall.
   const balFrontZ = zFront + DIMS.balconyDepth - 0.1;
   const westEdge = xLeft;
-  const balWidth = stairX0 - westEdge;
-  const balCenter = (westEdge + stairX0) / 2;
+  const balWidth = stairEdge - westEdge;
+  const balCenter = (westEdge + stairEdge) / 2;
   const galleryEnd = zFront + DIMS.balconyDepth;
   const galleryZ = (galleryEnd + stair.back) / 2;
   const galleryD = galleryEnd - stair.back;
@@ -912,7 +913,13 @@ export function createBuilding(textures) {
   addBox(groupFloor2, DIMS.stairWidth, 0.04, frontLandD, stairEdge + DIMS.stairWidth / 2,
     DIMS.f1Top + 0.02, frontLandCZ, matTerrazzo).userData.surface = true;
 
-  // Front glass balustrade ends cleanly at stairX0 where the full-height black louver screen begins!
+  // Extend front landing slab across Stair 2 front (stairEdge..xRight) so the front glass rail rests solidly on concrete!
+  addBox(groupFloor2, DIMS.stairWidth, DIMS.slabThick, DIMS.balconyDepth, stairEdge + DIMS.stairWidth / 2,
+    DIMS.f1Top - DIMS.slabThick / 2, zFront + DIMS.balconyDepth / 2, matArchConcrete).userData.surface = true;
+  addBox(groupFloor2, DIMS.stairWidth, 0.04, DIMS.balconyDepth, stairEdge + DIMS.stairWidth / 2,
+    DIMS.f1Top + 0.02, zFront + DIMS.balconyDepth / 2, matTerrazzo).userData.surface = true;
+
+  // Front glass balustrade runs cleanly from xLeft to stairEdge; the extended East louver grill encloses the stair side!
   addBox(groupFloor2, balWidth, DIMS.balustradeH, 0.04, balCenter, stair.upper + DIMS.balustradeH / 2, balFrontZ, matBalustradeGlass, false, false);
   addBox(groupFloor2, balWidth + 0.04, 0.045, 0.07, balCenter, stair.upper + DIMS.balustradeH + 0.02, balFrontZ, matBrushedSteel, false, false);
   // Flush west return balustrade closing the left end of the front balcony (no side wraparound)
@@ -1294,8 +1301,8 @@ export function createBuilding(textures) {
       addBox(layer, 0.04, h, 5.54, stairX0 + 0.1, cy, 0, matFlutedWood);
     }
     const end = zRear + eastSolidLen;
-    const louverEndZ = zFront + DIMS.balconyDepth - 0.04;
-    const eastFinCount = 29;
+    const louverEndZ = layer === groupGround ? zFront : zFront + DIMS.balconyDepth - 0.04;
+    const eastFinCount = layer === groupGround ? 23 : 29;
     for (let i = 0; i <= eastFinCount; i++) {
       const fz = end + i * (louverEndZ - end) / eastFinCount;
       // Stop east louvers cleanly at the top of the solid concrete stair risers (no bars slicing across stairs!)
@@ -1314,21 +1321,14 @@ export function createBuilding(textures) {
     if (layer === groupFloor2) {
       // Extend fluted wood back wall full height on Level 2 to eliminate top sky gap behind louvers
       addBox(layer, 0.04, h + 0.16, 5.54, stairX0 + 0.1, cy + 0.08, 0, matFlutedWood);
-      // Front black louver grill spans the full staircase+gallery bay (stairX0..xRight) flush at balcony end!
-      const frontGrillW = xRight - stairX0;
-      const frontFinCount = 18;
-      for (let i = 0; i <= frontFinCount; i++) {
-        addBox(layer, 0.033, h, 0.14, stairX0 + (i * (frontGrillW - 0.04)) / frontFinCount, cy, louverEndZ, matBlackSteel);
-      }
-      // Clean top horizontal steel header rail tying the east & front louvers into the Level 3 transition
-      addBox(layer, frontGrillW + 0.04, 0.08, 0.18, stairX0 + frontGrillW / 2, top - 0.04, louverEndZ, matBlackSteel);
+      // Clean top horizontal steel header rail tying the east louvers into the Level 3 transition
+      addBox(layer, DIMS.stairWidth + 0.04, 0.08, 0.18, stairEdge + DIMS.stairWidth / 2, top - 0.04, zFront - 0.06, matBlackSteel);
       addBox(layer, 0.18, 0.25, louverEndZ - (zFront - DIMS.balconyDepth * 0.1) + 0.1, xRight - 0.06, top - 0.1, (louverEndZ + zFront - 0.1) / 2, matBlackSteel);
       // Full-height fluted walnut trim pilaster lining the left edge of the staircase bay
       addBox(layer, 0.24, h, 0.24, stairX0 + 0.1, cy, zFront - 0.12, matFlutedWood);
     }
   }
-  const frontBeamZ = zFront + DIMS.balconyDepth - 0.04;
-  addBox(groupFloor2, xRight - stairX0, 0.25, 0.16, stairX0 + (xRight - stairX0) / 2, DIMS.f1Top - 0.1, frontBeamZ, matBlackSteel);
+  addBox(groupFloor2, DIMS.stairWidth, 0.25, 0.16, stairEdge + DIMS.stairWidth / 2, DIMS.f1Top - 0.1, zFront - 0.06, matBlackSteel);
   addBox(groupFloor2, 0.18, 0.25, (zFront + DIMS.balconyDepth) - 0.18, xRight - 0.08, DIMS.f1Top - 0.1, ((zFront + DIMS.balconyDepth) + 0.18) / 2, matBlackSteel);
 
   const rise = stair.upper - 0.2;
