@@ -69,7 +69,6 @@ export function createWalkWorld(building, site) {
       // Only engage Stair 2 when entering from the Level 2 front landing or already mid-flight on Stair 2
       const onStair2 = (y > upper + 0.18) || (y >= upper - 0.08 && z >= front - 0.42);
       if (onStair2) {
-        if (y > level3 - 0.4 && z < back + 0.5) return level3;
         return THREE.MathUtils.lerp(upper, level3, t);
       }
       // Climbing Stair 1 (Ground → Level 2)

@@ -194,3 +194,23 @@ test('both ground and upper washroom doors open on approach', () => {
   const open1 = b.autoDoors.filter(d => d.openAmount > 0.4);
   assert.ok(open1.length >= 1, 'Ground washroom door should open on approach');
 });
+
+test('stair 2 climbs smoothly to level 3 pizza hut landing and descends back to level 2', () => {
+  const level3 = upper + (upper - 0.04);
+  const p = new Vector3(flightX, 0, 4);
+  travel(p, 'z', landingZ);
+  travel(p, 'x', galleryX);
+  travel(p, 'z', balconyZ);
+  travel(p, 'x', flightX);
+  // Climb Stair 2 to Level 3 rear landing without getting stuck near the top step
+  travel(p, 'z', landingZ);
+  assert.ok(Math.abs(p.y - level3) < 0.01, `Expected Level 3 y=${level3}, got ${p.y}`);
+  // Walk onto Level 3 gallery and front balcony
+  travel(p, 'x', galleryX);
+  travel(p, 'z', balconyZ);
+  // Return via rear landing and descend Stair 2 back to Level 2 balcony
+  travel(p, 'z', landingZ);
+  travel(p, 'x', flightX);
+  travel(p, 'z', balconyZ);
+  assert.ok(Math.abs(p.y - upper) < 0.01, `Expected Level 2 y=${upper}, got ${p.y}`);
+});
