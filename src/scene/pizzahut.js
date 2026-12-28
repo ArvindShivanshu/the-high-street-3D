@@ -397,6 +397,9 @@ export function buildFloor3PizzaHut({
   for (let i = 0; i <= frontFinCount; i++) {
     addBox(groupFloor3, 0.033, louvH3, 0.14, stairX0 + (i * (frontGrillW - 0.04)) / frontFinCount, louvCY3, louverEndZ, matBlackSteel);
   }
+  // Mid-height black horizontal tie beams sealing Level 2→3 transition cleanly on front & landing side
+  addBox(groupFloor3, frontGrillW + 0.06, 0.24, 0.18, stairX0 + frontGrillW / 2, DIMS.roofBottom + 0.06, louverEndZ, matBlackSteel);
+  addBox(groupFloor3, 0.18, 0.24, louverEndZ - stair.front + 0.08, xRight - 0.06, DIMS.roofBottom + 0.06, (louverEndZ + stair.front) / 2, matBlackSteel);
   // Top horizontal header rails tying louvers into the roof overhang
   addBox(groupFloor3, frontGrillW + 0.04, 0.08, 0.18, stairX0 + frontGrillW / 2, roofBottom3 - 0.04, louverEndZ, matBlackSteel);
   addBox(groupFloor3, 0.18, 0.08, louverEndZ - stair.front + 0.08, xRight - 0.06, roofBottom3 - 0.04, (louverEndZ + stair.front) / 2, matBlackSteel);
