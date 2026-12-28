@@ -512,7 +512,7 @@ export function createBuilding(textures) {
   const bayXs = Array.from({ length: 4 }, (_, i) => xLeft + DIMS.wallT + bayW * (i + 0.5));
   const stair = {
     left: stairEdge, right: xRight, front: 2.88, back: -1.44,
-    upper: DIMS.f1Top + 0.04, count: 18, facade: zFront,
+    upper: DIMS.f1Top + 0.04, count: 15, facade: zFront,
     flightX: stairEdge + (DIMS.stairWidth - DIMS.wallT) / 2, galleryX: stairX0 + 0.64,
     landingZ: -2.09, balconyZ: zFront + DIMS.balconyDepth / 2,
   };
