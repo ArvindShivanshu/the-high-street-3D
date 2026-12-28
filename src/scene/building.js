@@ -1649,7 +1649,7 @@ export function createBuilding(textures) {
 
   // Raised center signage fascia box ("THE HIGH STREET") brought forward independently of the parapet wings
   const signBoxH = pH + 0.34;
-  const signFwd = 0.45;
+  const signFwd = DIMS.balconyDepth - 0.05;
   addBox(groupRoof, signFasciaW, signBoxH, 0.42, buildCX, DIMS.roofTop + signBoxH / 2, zFront - 0.12 + signFwd, matCharcoal, true, true);
   // Subtle metallic trim cap flush with sign fascia box
   addBox(groupRoof, signFasciaW, 0.06, 0.42, buildCX, DIMS.roofTop + signBoxH + 0.03, zFront - 0.12 + signFwd, matBlackSteel);
