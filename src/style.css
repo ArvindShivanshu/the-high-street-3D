@@ -666,7 +666,12 @@ body.ui-hidden .hud-top-actions, body.ui-hidden .walk-hud { display: none; }
 
 @media (hover: none), (pointer: coarse), (max-width: 820px) {
   #btn-toggle-ui,
-  #btn-auto-orbit {
+  #btn-auto-orbit,
+  #camera-dock [data-cam="front"],
+  #camera-dock [data-cam="east"],
+  #camera-dock [data-cam="west"],
+  #camera-dock [data-cam="rear"],
+  #camera-dock [data-cam="roof"] {
     display: none;
   }
   .walk-hint-desktop {
