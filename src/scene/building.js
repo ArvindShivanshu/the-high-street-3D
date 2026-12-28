@@ -1491,8 +1491,8 @@ export function createBuilding(textures) {
       DIMS.roofTop + (raised ? signBoxH : pH) / 2, zFront + (raised ? 0.09 : 0), matBlackSteel);
   }
   for (const side of [-1, 1]) {
-    addBox(groupRoof, 0.078, signBoxH, 0.075, buildCX + side * signFasciaW / 2, DIMS.roofTop + signBoxH / 2, zFront + 0.098, matBlackSteel);
-    addBox(groupRoof, wingW, 0.065, 0.32, buildCX + side * (W - wingW) / 2, pY + pH / 2, zFront - 0.16, matBlackSteel);
+    addBox(groupRoof, 0.078, signBoxH, 0.075, buildCX + side * (signFasciaW / 2 - 0.039), DIMS.roofTop + signBoxH / 2, zFront + 0.098, matBlackSteel);
+    addBox(groupRoof, wingW, 0.065, 0.32, buildCX + side * (W - wingW) / 2, pY + pH / 2 - 0.0325, zFront - 0.16, matBlackSteel);
   }
   // Illuminated signage plane
   const signPlane = new THREE.Mesh(
@@ -1592,7 +1592,7 @@ export function createBuilding(textures) {
   // Far-right black louvered Stair Bulkhead / Penthouse (Image 8)
   const bhH = 1.42;
   addBox(groupRoof, 1.73, bhH, 2.25, stairCenterX - 0.24, DIMS.roofTop + bhH / 2, zFront - 2.85, matBlackSteel, true, true);
-  addBox(groupRoof, 1.84, 0.14, 2.38, stairCenterX - 0.24, DIMS.roofTop + bhH + 0.06, zFront - 2.85, matArchConcrete);
+  addBox(groupRoof, 1.73, 0.14, 2.25, stairCenterX - 0.24, DIMS.roofTop + bhH + 0.07, zFront - 2.85, matArchConcrete);
 
   for (let i = 0; i < 17; i++) {
     addBox(groupRoof, 0.035, bhH, 0.085, stairCenterX - 1.08 + 0.104 * i, DIMS.roofTop + bhH / 2, zFront - 1.72, matCharcoal);
