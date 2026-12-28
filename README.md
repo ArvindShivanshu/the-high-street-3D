@@ -58,21 +58,23 @@ Captured directly from the running interactive Three.js app at `1280×720`:
 
 ## Reference Renders & Architectural Blueprints
 
+Generated directly from the current 3-storey live model geometry (`58'-9" × 20'-0"`, widened East staircase `1.72 m` + gallery `1.65 m`, `5'-6"` cantilevered balcony, solid West travertine wall, Level 3 Pizza Hut, forward crown sign fascia, 20 solar PV panels & MEP yard):
+
 | Floor Plans (A-101) | Elevations (A-201) |
 | :---: | :---: |
-| ![Blueprint Floor Plans A-101](user/11-blueprint-floor-plans-a101.jpg) | ![Blueprint Elevations A-201](user/12-blueprint-elevations-a201.jpg) |
+| ![Blueprint Floor Plans A-101](blueprints/a101-floor-plans.jpg) | ![Blueprint Elevations A-201](blueprints/a201-elevations.jpg) |
 
-| Section A–A | Pizza Hut Plan (A-103) |
+| Section A–A (A-301) | Pizza Hut Shell & Rooftop Plan (A-103) |
 | :---: | :---: |
-| ![Blueprint Section A-A](user/10-blueprint-section-a-a.jpg) | ![Blueprint Pizza Hut A-103](user/16-blueprint-pizza-hut-a103.jpg) |
+| ![Blueprint Section A-A](blueprints/a301-section-a-a.jpg) | ![Blueprint Pizza Hut A-103](blueprints/a103-pizza-hut-plan.jpg) |
 
-| Pizza Hut Furniture Layout (A-104) | Ground Floor RCP (A-101) |
+| Pizza Hut Furniture & Kitchen Layout (A-104) | Ground Floor RCP (RCP-101) |
 | :---: | :---: |
-| ![Blueprint Pizza Hut A-104](user/20-blueprint-pizza-hut-a104.jpg) | ![RCP Ground Floor A-101](user/18-rcp-ground-floor-a101.jpg) |
+| ![Blueprint Pizza Hut A-104](blueprints/a104-pizza-hut-layout.jpg) | ![RCP Ground Floor RCP-101](blueprints/a101-rcp-ground.jpg) |
 
-| First Floor RCP (A-102) |
+| First Floor RCP (RCP-102) |
 | :---: |
-| ![RCP First Floor A-102](user/19-rcp-first-floor-a102.jpg) |
+| ![RCP First Floor RCP-102](blueprints/a102-rcp-first.jpg) |
 
 ---
 
