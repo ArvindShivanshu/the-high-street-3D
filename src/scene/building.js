@@ -1498,11 +1498,17 @@ export function createBuilding(textures) {
   const roofLedZ = zFront + DIMS.balconyDepth - 0.28;
   const roofLedRightX = xRight - 0.26;
   const roofLedLeftX = xLeft + 0.26;
-  // Side overhang LED strips trimmed flush with front LED strip (no protruding corner T-cap)
+  // Side overhang LED strips matched to the front red soffit LED strip (clean continuous corner)
+  const matRoofSideRed = new THREE.MeshStandardMaterial({
+    color: '#e6221c',
+    emissive: '#cc1812',
+    emissiveIntensity: 1.15,
+    roughness: 0.25,
+  });
   const sideLedStartZ = zFront - 0.02;
   const sideLedLen = roofLedZ - sideLedStartZ;
-  addBox(groupRoof, 0.045, 0.024, sideLedLen, roofLedLeftX + 0.022, DIMS.roofBottom - 0.015, sideLedStartZ + sideLedLen / 2, matWarmLED, false, false);
-  addBox(groupRoof, 0.045, 0.024, sideLedLen, roofLedRightX - 0.022, DIMS.roofBottom - 0.015, sideLedStartZ + sideLedLen / 2, matWarmLED, false, false);
+  addBox(groupRoof, 0.045, 0.024, sideLedLen, roofLedLeftX + 0.022, DIMS.roofBottom - 0.015, sideLedStartZ + sideLedLen / 2, matRoofSideRed, false, false);
+  addBox(groupRoof, 0.045, 0.024, sideLedLen, roofLedRightX - 0.022, DIMS.roofBottom - 0.015, sideLedStartZ + sideLedLen / 2, matRoofSideRed, false, false);
 
   // Dark charcoal parapet walls around roof perimeter
   const pH = DIMS.parapetHeight;
