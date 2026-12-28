@@ -10,10 +10,10 @@ export function updateDoors(doors, dt, walker) {
     const { group, width, leaves, travel } = door;
     const p = walker && group.worldToLocal(walker.clone());
     const aligned = p && Math.abs(p.y + door.floorOffset) < 0.45;
-    const near = aligned && Math.abs(p.x) < width / 2 + 0.16 && Math.abs(p.z) < 1.25;
-    const occupied = aligned && Math.abs(p.x) < width / 2 + radius && Math.abs(p.z) < 0.52;
-    door.hold = near || occupied ? 0.65 : Math.max(0, door.hold - dt);
-    door.openAmount = clamp(door.openAmount + dt * (door.hold > 0 ? 2.85 : -1.65), 0, 1);
+    const near = aligned && Math.abs(p.x) < width / 2 + 0.4 && Math.abs(p.z) < 1.55;
+    const occupied = aligned && Math.abs(p.x) < width / 2 + radius && Math.abs(p.z) < 0.6;
+    door.hold = near || occupied ? 0.72 : Math.max(0, door.hold - dt);
+    door.openAmount = clamp(door.openAmount + dt * (door.hold > 0 ? 4.2 : -1.85), 0, 1);
     const offset = travel * THREE.MathUtils.smoothstep(door.openAmount, 0, 1);
     for (const leaf of leaves) {
       leaf.position.x = leaf.userData.startX + leaf.userData.direction * offset;
