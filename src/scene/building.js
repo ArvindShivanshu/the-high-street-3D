@@ -446,7 +446,8 @@ export function createBuilding(textures) {
   const rearWinTop = 3.12;
   const rearDoorH = 2.15;
   const rearDoorW = 0.92;
-  addBox(groupGround, stairX0 - (xLeft + DIMS.wallT), DIMS.f1Top - rearWinTop, DIMS.wallT, (stairX0 + xLeft + DIMS.wallT) / 2, (DIMS.f1Top + rearWinTop) / 2, zRear + DIMS.wallT / 2, matArchConcrete);
+  const slabBot = DIMS.f1Top - DIMS.slabThick;
+  addBox(groupGround, stairX0 - (xLeft + DIMS.wallT), slabBot - rearWinTop, DIMS.wallT, (stairX0 + xLeft + DIMS.wallT) / 2, (slabBot + rearWinTop) / 2, zRear + DIMS.wallT / 2, matArchConcrete);
 
   // Rear horizontal ribbon clerestory windows for each shop
   for (let i = 0; i < 4; i++) {
@@ -552,17 +553,17 @@ export function createBuilding(textures) {
   const westFrontLen = 2.6;
   const westWoodLen = 1.0;
   const westRearLen = D - westFrontLen - westWoodLen;
-  // Travertine section with ground window
+  // Travertine section with ground window (stopped cleanly under Level 2 slab — no Z-fighting!)
   addBox(groupGround, DIMS.wallT, 1.05, westFrontLen, xLeft + DIMS.wallT / 2, 0.525, zFront - westFrontLen / 2, matTravertine);
-  addBox(groupGround, DIMS.wallT, DIMS.f1Top - 2.95, westFrontLen, xLeft + DIMS.wallT / 2, (DIMS.f1Top + 2.95) / 2, zFront - westFrontLen / 2, matTravertine);
+  addBox(groupGround, DIMS.wallT, slabBot - 2.95, westFrontLen, xLeft + DIMS.wallT / 2, (slabBot + 2.95) / 2, zFront - westFrontLen / 2, matTravertine);
   addBox(groupGround, DIMS.wallT, 1.9, 0.48, xLeft + DIMS.wallT / 2, 2.0, zFront - 0.24, matTravertine);
   addBox(groupGround, DIMS.wallT, 1.9, 0.48, xLeft + DIMS.wallT / 2, 2.0, zFront - westFrontLen + 0.24, matTravertine);
   const westWin1 = addWindowUnit(groupGround, westFrontLen - 0.96, 1.9, xLeft + 0.08, 2.0, zFront - westFrontLen / 2, matBlackSteel, matGlass, false, true);
   westWin1.rotation.y = Math.PI / 2;
-  // Vertical fluted wood strip
+  // Vertical fluted wood strip (protrudes slightly past wall plane for crisp relief)
   addBox(groupGround, DIMS.wallT + 0.08, DIMS.f1Top, westWoodLen, xLeft + DIMS.wallT / 2 - 0.02, DIMS.f1Top / 2, zFront - westFrontLen - westWoodLen / 2, matFlutedWood);
-  // Smooth arch concrete section
-  addBox(groupGround, DIMS.wallT, DIMS.f1Top, westRearLen, xLeft + DIMS.wallT / 2, DIMS.f1Top / 2, zRear + westRearLen / 2, matArchConcrete);
+  // Smooth arch concrete section (stopped cleanly under Level 2 slab — no Z-fighting!)
+  addBox(groupGround, DIMS.wallT, slabBot, westRearLen, xLeft + DIMS.wallT / 2, slabBot / 2, zRear + westRearLen / 2, matArchConcrete);
 
   // Right (East) Wall — Board-formed concrete rear enclosing WC + Staircase core (Image 5)
   const eastSolidLen = 3.25;
