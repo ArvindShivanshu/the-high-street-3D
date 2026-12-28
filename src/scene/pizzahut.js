@@ -257,6 +257,8 @@ export function buildFloor3PizzaHut({
   addBox(groupFloor3, floorW - 0.04, DIMS.slabThick, D - 0.04, floorX + 0.02, yBase - DIMS.slabThick / 2, 0.02, matArchConcrete).userData.surface = true;
   addBox(groupFloor3, floorW, DIMS.slabThick, DIMS.balconyDepth, floorX, yBase - DIMS.slabThick / 2, zFront + DIMS.balconyDepth / 2, matArchConcrete).userData.surface = true;
   addBox(groupFloor3, xRight - DIMS.wallT - stairX0, DIMS.slabThick + 0.04, stair.back - (zRear + DIMS.wallT), stairX0 + (xRight - DIMS.wallT - stairX0) / 2, yBase - DIMS.slabThick / 2 + 0.02, (stair.back + zRear + DIMS.wallT) / 2, matArchConcrete).userData.surface = true;
+  // Continuous terrazzo finish floor on Level 3 rear landing (matches gallery floor — no grey concrete patch!)
+  addBox(groupFloor3, xRight - DIMS.wallT - stairX0, 0.04, stair.back - (zRear + DIMS.wallT), stairX0 + (xRight - DIMS.wallT - stairX0) / 2, yBase + 0.02, (stair.back + zRear + DIMS.wallT) / 2, matTerrazzo).userData.surface = true;
   addBox(groupFloor3, DIMS.galleryWidth, DIMS.slabThick, galleryD, stairX0 + DIMS.galleryWidth / 2, yBase - DIMS.slabThick / 2, galleryZ, matArchConcrete).userData.surface = true;
   addBox(groupFloor3, DIMS.galleryWidth, 0.04, galleryD, stairX0 + DIMS.galleryWidth / 2, yBase + 0.02, galleryZ, matTerrazzo).userData.surface = true;
   // Solid landing slab & terrazzo floor in front of Stair 2 top on Level 3 (stairEdge..xRight)
@@ -296,23 +298,27 @@ export function buildFloor3PizzaHut({
     addBox(groupFloor3, 0.012, DIMS.balustradeH, 0.024, sx, y3 + DIMS.balustradeH / 2, balFrontZ + 0.017, matBrushedSteel, false, false);
     addBox(groupFloor3, 0.05, 0.18, 0.08, sx, yBase + 0.09, balFrontZ, matBrushedSteel, false, false);
   }
-  // Stairwell glass balustrade + brushed steel rail & spigots along Level 3 gallery edge (matches front balcony)
+  // Stairwell glass balustrade + brushed steel rail & spigots along Level 3 gallery edge (clean 90° mitered corner!)
   const guardLength = stair.front - stair.back;
   const guardZ = (stair.front + stair.back) / 2;
-  addBox(groupFloor3, 0.04, DIMS.balustradeH, guardLength, stairEdge - 0.025, y3 + DIMS.balustradeH / 2, guardZ, matBalustradeGlass, false, false);
-  addBox(groupFloor3, 0.07, 0.045, guardLength + 0.04, stairEdge - 0.025, y3 + DIMS.balustradeH + 0.02, guardZ, matBrushedSteel, false, false);
+  const guardRailEndZ = stair.front + 0.055;
+  const guardRailLen = guardRailEndZ - stair.back;
+  addBox(groupFloor3, 0.04, DIMS.balustradeH, guardLength + 0.02, stairEdge - 0.025, y3 + DIMS.balustradeH / 2, guardZ + 0.01, matBalustradeGlass, false, false);
+  addBox(groupFloor3, 0.07, 0.045, guardRailLen, stairEdge - 0.025, y3 + DIMS.balustradeH + 0.02, (stair.back + guardRailEndZ) / 2, matBrushedSteel, false, false);
   for (let i = 0; i <= 4; i++) {
     const gz = stair.back + (i * guardLength) / 4;
     addBox(groupFloor3, 0.024, DIMS.balustradeH, 0.012, stairEdge - 0.008, y3 + DIMS.balustradeH / 2, gz, matBrushedSteel, false, false);
     addBox(groupFloor3, 0.08, 0.18, 0.05, stairEdge - 0.025, yBase + 0.09, gz, matBrushedSteel, false, false);
   }
-  // Matching glass balustrade across the front-landing opening guarding the drop into the Stair 2 shaft
-  const dropGuardW = xRight - stairEdge - 0.08;
-  const dropGuardCX = stairEdge + dropGuardW / 2;
-  addBox(groupFloor3, dropGuardW, DIMS.balustradeH, 0.04, dropGuardCX, y3 + DIMS.balustradeH / 2, stair.front + 0.02, matBalustradeGlass, false, false);
-  addBox(groupFloor3, dropGuardW + 0.04, 0.045, 0.07, dropGuardCX, y3 + DIMS.balustradeH + 0.02, stair.front + 0.02, matBrushedSteel, false, false);
+  // Matching glass balustrade across the front-landing opening — joins cleanly at exact rail center (stairEdge - 0.025)
+  const dropStartX = stairEdge - 0.025;
+  const dropEndX = xRight - 0.08;
+  const dropGuardW = dropEndX - dropStartX;
+  const dropGuardCX = dropStartX + dropGuardW / 2;
+  addBox(groupFloor3, dropGuardW - 0.02, DIMS.balustradeH, 0.04, dropGuardCX + 0.01, y3 + DIMS.balustradeH / 2, stair.front + 0.02, matBalustradeGlass, false, false);
+  addBox(groupFloor3, dropGuardW, 0.045, 0.07, dropGuardCX, y3 + DIMS.balustradeH + 0.02, stair.front + 0.02, matBrushedSteel, false, false);
   for (let i = 0; i <= 2; i++) {
-    const gx = stairEdge + 0.1 + (i * (dropGuardW - 0.2)) / 2;
+    const gx = stairEdge + 0.1 + (i * (dropEndX - stairEdge - 0.2)) / 2;
     addBox(groupFloor3, 0.012, DIMS.balustradeH, 0.024, gx, y3 + DIMS.balustradeH / 2, stair.front + 0.037, matBrushedSteel, false, false);
     addBox(groupFloor3, 0.05, 0.18, 0.08, gx, yBase + 0.09, stair.front + 0.02, matBrushedSteel, false, false);
   }

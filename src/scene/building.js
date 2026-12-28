@@ -965,6 +965,8 @@ export function createBuilding(textures) {
   addBox(groupFloor2, floorW - 0.04, DIMS.slabThick, D - 0.04, floorX + 0.02, DIMS.f1Top - DIMS.slabThick / 2, 0.02, matArchConcrete).userData.surface = true;
   addBox(groupFloor2, floorW, DIMS.slabThick, DIMS.balconyDepth, floorX, DIMS.f1Top - DIMS.slabThick / 2, zFront + DIMS.balconyDepth / 2, matArchConcrete).userData.surface = true;
   addBox(groupFloor2, xRight - DIMS.wallT - stairX0, DIMS.slabThick + 0.04, stair.back - (zRear + DIMS.wallT), stairX0 + (xRight - DIMS.wallT - stairX0) / 2, DIMS.f1Top - DIMS.slabThick / 2 + 0.02, (stair.back + zRear + DIMS.wallT) / 2, matArchConcrete).userData.surface = true;
+  // Continuous terrazzo finish floor on Level 2 rear landing (matches gallery floor — no grey concrete patch!)
+  addBox(groupFloor2, xRight - DIMS.wallT - stairX0, 0.04, stair.back - (zRear + DIMS.wallT), stairX0 + (xRight - DIMS.wallT - stairX0) / 2, DIMS.f1Top + 0.02, (stair.back + zRear + DIMS.wallT) / 2, matTerrazzo).userData.surface = true;
   // A level, guarded return leads directly from the top landing to the
   // continuous front balcony, outside the full-height tenancy wall.
   const balFrontZ = zFront + DIMS.balconyDepth - 0.1;
