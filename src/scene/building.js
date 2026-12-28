@@ -1412,7 +1412,7 @@ export function createBuilding(textures) {
     // East-side louver grill runs strictly across the front landing (stair.front..louverEndZ)
     const eastFinCount = 11;
     for (let i = 0; i <= eastFinCount; i++) {
-      addBox(layer, 0.14, h, 0.032, xRight - 0.06, cy, stair.front + i * (louverEndZ - stair.front) / eastFinCount, matBlackSteel);
+      addBox(layer, 0.14, h, 0.06, xRight - 0.06, cy, stair.front + i * (louverEndZ - stair.front) / eastFinCount, matBlackSteel);
     }
     if (layer === groupFloor2) {
       // Extend fluted wood back wall full height on Level 2 to eliminate top sky gap behind front louvers
@@ -1421,7 +1421,7 @@ export function createBuilding(textures) {
       const frontGrillW = xRight - stairX0;
       const frontFinCount = 18;
       for (let i = 0; i <= frontFinCount; i++) {
-        addBox(layer, 0.033, h, 0.14, stairX0 + (i * (frontGrillW - 0.04)) / frontFinCount, cy, louverEndZ, matBlackSteel);
+        addBox(layer, 0.06, h, 0.14, stairX0 + (i * (frontGrillW - 0.06)) / frontFinCount, cy, louverEndZ, matBlackSteel);
       }
       addBox(layer, frontGrillW + 0.04, 0.08, 0.18, stairX0 + frontGrillW / 2, top - 0.04, louverEndZ, matBlackSteel);
       addBox(layer, 0.18, 0.08, louverEndZ - stair.front + 0.08, xRight - 0.06, top - 0.04, (louverEndZ + stair.front) / 2, matBlackSteel);

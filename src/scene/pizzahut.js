@@ -414,13 +414,13 @@ export function buildFloor3PizzaHut({
   const louverEndZ = zFront + DIMS.balconyDepth - 0.04;
   // East-side louver grill runs strictly across the front landing (stair.front..louverEndZ)
   for (let i = 0; i <= 11; i++) {
-    addBox(groupFloor3, 0.14, louvH3, 0.032, xRight - 0.06, louvCY3, stair.front + i * (louverEndZ - stair.front) / 11, matBlackSteel);
+    addBox(groupFloor3, 0.14, louvH3, 0.06, xRight - 0.06, louvCY3, stair.front + i * (louverEndZ - stair.front) / 11, matBlackSteel);
   }
   // Front black louver grill spans cleanly from stairX0 to xRight flush at balcony end!
   const frontGrillW = xRight - stairX0;
   const frontFinCount = 18;
   for (let i = 0; i <= frontFinCount; i++) {
-    addBox(groupFloor3, 0.033, louvH3, 0.14, stairX0 + (i * (frontGrillW - 0.04)) / frontFinCount, louvCY3, louverEndZ, matBlackSteel);
+    addBox(groupFloor3, 0.06, louvH3, 0.14, stairX0 + (i * (frontGrillW - 0.06)) / frontFinCount, louvCY3, louverEndZ, matBlackSteel);
   }
   // Mid-height black horizontal tie beams sealing Level 2→3 transition cleanly on front & landing side
   addBox(groupFloor3, frontGrillW + 0.06, 0.24, 0.18, stairX0 + frontGrillW / 2, DIMS.roofBottom + 0.06, louverEndZ, matBlackSteel);
