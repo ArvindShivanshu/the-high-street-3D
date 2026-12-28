@@ -347,17 +347,17 @@ export function buildFloor3PizzaHut({
   for (let i = 0; i <= 11; i++) {
     addBox(groupFloor3, 0.14, louvH3, 0.032, xRight - 0.06, louvCY3, stair.front + i * (louverEndZ - stair.front) / 11, matBlackSteel);
   }
-  // Front black louver grill covers only the staircase bay (stairEdge..xRight), leaving balcony open!
-  const frontGrillW = xRight - stairEdge;
-  const frontFinCount = 9;
+  // Front black louver grill spans cleanly from stairX0 to xRight flush at balcony end!
+  const frontGrillW = xRight - stairX0;
+  const frontFinCount = 18;
   for (let i = 0; i <= frontFinCount; i++) {
-    addBox(groupFloor3, 0.033, louvH3, 0.14, stairEdge + (i * (frontGrillW - 0.04)) / frontFinCount, louvCY3, louverEndZ, matBlackSteel);
+    addBox(groupFloor3, 0.033, louvH3, 0.14, stairX0 + (i * (frontGrillW - 0.04)) / frontFinCount, louvCY3, louverEndZ, matBlackSteel);
   }
   // Mid-height black horizontal tie beams sealing Level 2→3 transition cleanly on front & landing side
-  addBox(groupFloor3, frontGrillW + 0.06, 0.24, 0.18, stairEdge + frontGrillW / 2, DIMS.roofBottom + 0.06, louverEndZ, matBlackSteel);
+  addBox(groupFloor3, frontGrillW + 0.06, 0.24, 0.18, stairX0 + frontGrillW / 2, DIMS.roofBottom + 0.06, louverEndZ, matBlackSteel);
   addBox(groupFloor3, 0.18, 0.24, louverEndZ - stair.front + 0.08, xRight - 0.06, DIMS.roofBottom + 0.06, (louverEndZ + stair.front) / 2, matBlackSteel);
   // Top horizontal header rails tying louvers into the roof overhang
-  addBox(groupFloor3, frontGrillW + 0.04, 0.08, 0.18, stairEdge + frontGrillW / 2, roofBottom3 - 0.04, louverEndZ, matBlackSteel);
+  addBox(groupFloor3, frontGrillW + 0.04, 0.08, 0.18, stairX0 + frontGrillW / 2, roofBottom3 - 0.04, louverEndZ, matBlackSteel);
   addBox(groupFloor3, 0.18, 0.08, louverEndZ - stair.front + 0.08, xRight - 0.06, roofBottom3 - 0.04, (louverEndZ + stair.front) / 2, matBlackSteel);
   addBox(groupFloor3, 0.24, louvH3, 0.24, stairX0 + 0.1, louvCY3, zFront - 0.12, matFlutedWood);
 
