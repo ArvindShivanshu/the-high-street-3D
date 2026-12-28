@@ -1285,20 +1285,25 @@ export function createBuilding(textures) {
       addBox(layer, 0.04, h, 5.54, stairX0 + 0.1, cy, 0, matFlutedWood);
     }
     const end = zRear + eastSolidLen;
-    const louverEndZ = layer === groupGround ? zFront : zFront + DIMS.balconyDepth - 0.04;
-    const eastFinCount = layer === groupGround ? 23 : 29;
+    const louverEndZ = zFront + DIMS.balconyDepth - 0.04;
+    const eastFinCount = 29;
     for (let i = 0; i <= eastFinCount; i++) {
       addBox(layer, 0.14, h, 0.032, xRight - 0.06, cy, end + i * (louverEndZ - end) / eastFinCount, matBlackSteel);
     }
     if (layer === groupFloor2) {
-      // Clean top horizontal steel header rail tying the east louvers into the Level 3 transition
-      addBox(layer, DIMS.stairWidth + 0.04, 0.08, 0.18, stairEdge + DIMS.stairWidth / 2, top - 0.04, zFront - 0.06, matBlackSteel);
+      // Flush front black vertical louver fins on Level 2 (matches Level 3 — side entry onto Stair 2 stays wide open!)
+      for (let i = 0; i < 9; i++) {
+        addBox(layer, 0.033, h, 0.14, stairEdge + 0.025 + i * 0.124, cy, louverEndZ, matBlackSteel);
+      }
+      // Clean top horizontal steel header rail tying the east & front louvers into the Level 3 transition
+      addBox(layer, DIMS.stairWidth + 0.04, 0.08, 0.18, stairEdge + DIMS.stairWidth / 2, top - 0.04, louverEndZ, matBlackSteel);
       addBox(layer, 0.18, 0.25, louverEndZ - (zFront - DIMS.balconyDepth * 0.1) + 0.1, xRight - 0.06, top - 0.1, (louverEndZ + zFront - 0.1) / 2, matBlackSteel);
       // Full-height fluted walnut trim pilaster lining the left edge of the staircase bay
       addBox(layer, 0.24, h, 0.24, stairX0 + 0.1, cy, zFront - 0.12, matFlutedWood);
     }
   }
-  addBox(groupFloor2, DIMS.stairWidth, 0.25, 0.16, stairEdge + DIMS.stairWidth / 2, DIMS.f1Top - 0.1, zFront - 0.06, matBlackSteel);
+  const frontBeamZ = zFront + DIMS.balconyDepth - 0.04;
+  addBox(groupFloor2, DIMS.stairWidth, 0.25, 0.16, stairEdge + DIMS.stairWidth / 2, DIMS.f1Top - 0.1, frontBeamZ, matBlackSteel);
   addBox(groupFloor2, 0.18, 0.25, (zFront + DIMS.balconyDepth) - 0.18, xRight - 0.08, DIMS.f1Top - 0.1, ((zFront + DIMS.balconyDepth) + 0.18) / 2, matBlackSteel);
 
   const rise = stair.upper - 0.2;
