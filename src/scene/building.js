@@ -1212,9 +1212,9 @@ export function createBuilding(textures) {
       // Open public washroom corridor beside the staircase (matches 02-ground-floor-cutaway.jpg)
       // Thin fluted wood divider between corridor & exterior staircase
       addBox(layer, 0.08, h - 0.24, 4.52, stairEdge - 0.04, (h - 0.24) / 2, 0.79, matFlutedWood);
-      // Warm soffit header + subtle W.C. sign frame at the front entrance
-      addBox(layer, DIMS.galleryWidth, 0.46, 0.14, stairX0 + DIMS.galleryWidth / 2, h - 0.47, zFront - 0.06, matBlackSteel);
-      addBox(layer, DIMS.galleryWidth - 0.16, 0.025, 0.06, stairX0 + DIMS.galleryWidth / 2, h - 0.7, zFront - 0.06, matWarmLED, false, false);
+      // Warm soffit header + unobstructed illuminated washroom pictogram logo below Level 2 balcony slab
+      addBox(layer, DIMS.galleryWidth, 0.38, 0.14, stairX0 + DIMS.galleryWidth / 2, h - 0.72, zFront - 0.06, matBlackSteel);
+      addBox(layer, DIMS.galleryWidth - 0.16, 0.024, 0.055, stairX0 + DIMS.galleryWidth / 2, h - 0.91, zFront - 0.06, matWarmLED, false, false);
       // Recessed corridor ceiling downlights guiding straight to the W.C. door
       for (const cz of [2.1, 0.85, -0.45]) {
         addCyl(layer, 0.065, 0.065, 0.02, 12, stairX0 + DIMS.galleryWidth / 2, h - 0.28, cz, matWarmLED, false, false);
@@ -1269,9 +1269,11 @@ export function createBuilding(textures) {
         new THREE.PlaneGeometry(0.46, 0.23),
         new THREE.MeshBasicMaterial({ map: wcSignTex })
       );
-      wcSignMesh.position.set(stairX0 + DIMS.galleryWidth / 2, h - 0.47, zFront + 0.02);
+      wcSignMesh.position.set(stairX0 + DIMS.galleryWidth / 2, h - 0.72, zFront + 0.025);
       layer.add(wcSignMesh);
     } else {
+      // First-floor fluted wood divider wall alongside the stairs (matching Ground Floor)
+      addBox(layer, 0.08, h - 0.02, 4.52, stairEdge - 0.04, cy, 0.79, matFlutedWood);
       addBox(layer, 0.04, h, 5.54, stairX0 + 0.1, cy, 0, matFlutedWood);
     }
     const end = zRear + eastSolidLen;

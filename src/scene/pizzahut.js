@@ -314,18 +314,30 @@ export function buildFloor3PizzaHut({
   addBox(groupFloor3, rearStairW, h3, DIMS.wallT, stairX0 + rearStairW / 2, yBase + h3 / 2, zRear + DIMS.wallT / 2, matBoardConcrete);
 
   // Upper staircase screen, louvers & 2nd flight (Level 2 → Level 3)
+  // Extend louvers down to meet Level 2 top rail with ZERO horizontal gap!
   const cy3 = yBase + h3 / 2;
+  const louvBot3 = DIMS.roofBottom - 0.04;
+  const louvTop3 = roofBottom3;
+  const louvH3 = louvTop3 - louvBot3;
+  const louvCY3 = (louvBot3 + louvTop3) / 2;
+
+  // Matching fluted wood divider wall beside the stairs on Level 3 (same as Ground & Level 2!)
+  addBox(groupFloor3, 0.08, h3 - 0.02, 4.52, stairEdge - 0.04, cy3, 0.79, matFlutedWood);
   addBox(groupFloor3, 0.04, h3, 5.54, stairX0 + 0.1, cy3, 0, matFlutedWood);
   addBox(groupFloor3, 0.16, h3, D - 0.4, stairX0, cy3, 0, matPlaster);
   const end = zRear + eastSolidLen;
   for (let i = 0; i <= 23; i++) {
-    addBox(groupFloor3, 0.14, h3, 0.032, xRight - 0.06, cy3, end + i * (zFront - end) / 23, matBlackSteel);
+    addBox(groupFloor3, 0.14, louvH3, 0.032, xRight - 0.06, louvCY3, end + i * (zFront - end) / 23, matBlackSteel);
   }
   for (let i = 0; i < 9; i++) {
-    addBox(groupFloor3, 0.033, h3, 0.14, stairEdge + 0.025 + i * 0.124, cy3, zFront - 0.06, matBlackSteel);
+    addBox(groupFloor3, 0.033, louvH3, 0.14, stairEdge + 0.025 + i * 0.124, louvCY3, zFront - 0.06, matBlackSteel);
   }
+  // Mid-height black horizontal tie beam sealing Level 2→3 transition cleanly on front & east!
+  addBox(groupFloor3, DIMS.stairWidth + 0.06, 0.24, 0.18, stairEdge + DIMS.stairWidth / 2, DIMS.roofBottom + 0.06, zFront - 0.06, matBlackSteel);
+  addBox(groupFloor3, 0.18, 0.24, zFront - end + 0.12, xRight - 0.06, DIMS.roofBottom + 0.06, (zFront + end) / 2, matBlackSteel);
+  // Top horizontal header rail tying all louvers into the roof overhang
   addBox(groupFloor3, DIMS.stairWidth + 0.04, 0.08, 0.18, stairEdge + DIMS.stairWidth / 2, roofBottom3 - 0.04, zFront - 0.06, matBlackSteel);
-  addBox(groupFloor3, 0.24, h3, 0.24, stairX0 + 0.1, cy3, zFront - 0.12, matFlutedWood);
+  addBox(groupFloor3, 0.24, louvH3, 0.24, stairX0 + 0.1, louvCY3, zFront - 0.12, matFlutedWood);
 
   const rise3 = y3 - (DIMS.f1Top + 0.04);
   const run3 = stair.front - stair.back;
