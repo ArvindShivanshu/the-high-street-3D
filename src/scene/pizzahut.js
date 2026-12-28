@@ -124,6 +124,8 @@ function addDiningChair(parent, x, y, z, rotY, matOak) {
   const g = new THREE.Group();
   g.position.set(x, y, z);
   g.rotation.y = rotY;
+  // Let walkers pass smoothly between chair backs while keeping all tables, booths & walls solid
+  g.userData.decorative = true;
   addBox(g, 0.38, 0.045, 0.38, 0, 0.45, 0, matOak);
   addBox(g, 0.36, 0.38, 0.045, 0, 0.67, -0.17, matOak);
   [[-0.15, -0.15], [0.15, -0.15], [-0.15, 0.15], [0.15, 0.15]].forEach(([lx, lz]) => {
