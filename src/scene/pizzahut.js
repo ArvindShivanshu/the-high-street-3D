@@ -658,7 +658,7 @@ export function buildFloor3PizzaHut({
   addBox(groupFloor3, 0.34, 0.12, 0.48, wcL + 0.24, y3 + 0.84, (wcRZ + wcFZ) / 2 + 0.12, matMarbleWhite);
   addBox(groupFloor3, 0.025, 0.64, 0.46, wcL + 0.07, y3 + 1.48, (wcRZ + wcFZ) / 2 + 0.12, matWarmLED, false, false);
   addBox(groupFloor3, 0.03, 0.58, 0.4, wcL + 0.08, y3 + 1.48, (wcRZ + wcFZ) / 2 + 0.12, mirror, false, false);
-  addCyl(groupFloor3, 0.07, 0.07, 0.02, 12, wcCX, roofBottom3 - 0.24, (wcRZ + wcFZ) / 2, matWarmLED, false, false);
+  addCyl(groupFloor3, 0.07, 0.07, 0.02, 12, wcCX, roofBottom3 - 0.01, (wcRZ + wcFZ) / 2, matWarmLED, false, false);
 
   // =========================================================================
   // 6. LIGHTING & AMBIENT PEOPLE

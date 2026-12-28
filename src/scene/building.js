@@ -161,6 +161,10 @@ function addTrackLightBar(parent, x, y, z, len, rotY, matBlack, matEmit) {
   g.position.set(x, y, z);
   g.rotation.y = rotY;
   addBox(g, len, 0.045, 0.045, 0, 0, 0, matBlack, false, false);
+  // Two vertical suspension rods anchoring the track bar flush into the ceiling slab above
+  [-len * 0.34, len * 0.34].forEach((rx) => {
+    addCyl(g, 0.01, 0.01, 0.14, 6, rx, 0.07, 0, matBlack, false, false);
+  });
   const spots = Math.max(2, Math.round(len / 0.75));
   for (let i = 0; i < spots; i++) {
     const sx = -len / 2 + 0.35 + (i * (len - 0.7)) / Math.max(1, spots - 1);
@@ -891,9 +895,10 @@ export function createBuilding(textures) {
   // Wall mirror above sink (facing forward into WC)
   addBox(groupGround, 0.56, 0.72, 0.025, stairX0 + 0.96, 1.56, -2.75, matWarmLED, false, false);
   addBox(groupGround, 0.5, 0.66, 0.03, stairX0 + 0.96, 1.56, -2.74, new THREE.MeshStandardMaterial({ color: '#c4c8cb', roughness: 0.1, metalness: 0.9 }), false, false);
-  // Toilet paper holder & subtle warm ceiling light
+  // Toilet paper holder (wall-mounted on bracket) & flush ceiling light
+  addBox(groupGround, 0.03, 0.03, 0.44, 8.12, 0.68, -2.57, matBrushedSteel, false, false);
   addCyl(groupGround, 0.055, 0.055, 0.11, 12, 8.12, 0.68, -2.35, matMarbleWhite, false, false).rotation.x = Math.PI / 2;
-  addCyl(groupGround, 0.08, 0.08, 0.025, 14, stairCenterX, 3.04, -2.2, matWarmLED, false, false);
+  addCyl(groupGround, 0.08, 0.08, 0.025, 14, stairCenterX, DIMS.f1Top - DIMS.slabThick - 0.012, -2.2, matWarmLED, false, false);
 
   const mirror = new THREE.MeshStandardMaterial({ color: '#b1b2ad', roughness: 0.14, metalness: 0.86 });
   function arch(layer, x, y, z, angle, r) {
@@ -959,7 +964,7 @@ export function createBuilding(textures) {
     arch(groupGround, bx - 0.46, 0.98, -2.77, 0, 0.39);
     for (const offset of [-1.25, 0.16]) {
       for (const y of [1.06, 1.48, 1.9]) {
-        addBox(groupGround, 0.65, 0.04, 0.25, bx + offset, y, -2.64, matOak);
+        addBox(groupGround, 0.65, 0.04, 0.34, bx + offset, y, -2.68, matOak);
         products(groupGround, bx + offset, y + 0.02, -2.61, 5);
       }
     }
@@ -1001,7 +1006,7 @@ export function createBuilding(textures) {
       new THREE.PlaneGeometry(1.15, 0.58),
       new THREE.MeshBasicMaterial({ map: textures.menuBoard })
     );
-    menuMesh.position.set(bx - 0.08, 2.14, zRear + 0.32);
+    menuMesh.position.set(bx - 0.08, 2.14, zRear + 0.25);
     groupGround.add(menuMesh);
     // Floating coffee shelves
     addBox(groupGround, 0.85, 0.04, 0.26, bx - 1.15, 1.92, zRear + 0.4, matOak);
@@ -1013,6 +1018,11 @@ export function createBuilding(textures) {
     // Oak pastry trays, glazed buns, cups and tins.
     for (const y of [1.17, 1.32]) {
       addBox(groupGround, 0.51, 0.016, 0.8, bx - 0.05, y, 0.8, matWalnutSmooth);
+      if (y > 1.2) {
+        for (const sx of [-0.23, 0.23]) for (const sz of [-0.37, 0.37]) {
+          addBox(groupGround, 0.016, 0.16, 0.016, bx - 0.05 + sx, 1.245, 0.8 + sz, matBrass, false, false);
+        }
+      }
       for (let i = 0; i < 4; i++) for (const side of [-1, 1]) {
         const pastry = new THREE.Mesh(new THREE.TorusGeometry(0.058, 0.026, 8, 14), i % 2 ? blush : matOak);
         pastry.rotation.x = Math.PI / 2;
@@ -1094,6 +1104,9 @@ export function createBuilding(textures) {
       addBox(groupGround, 1.15, 0.28, 0.56, bx, 1.02, vz, matGlass, false, false);
       for (const side of [-1, 1]) {
         addBox(groupGround, 1.15, 0.016, 0.016, bx, 1.16, vz + side * 0.28, matBrass);
+        for (const cx of [-0.567, 0.567]) {
+          addBox(groupGround, 0.016, 0.28, 0.016, bx + cx, 1.02, vz + side * 0.272, matBrass);
+        }
         for (let i = 0; i < 4; i++) glasses(bx - 0.405 + 0.27 * i, 0.88, vz + side * 0.12 + 0.06, i % 2 ? matBlackSteel : amber);
       }
     });
@@ -1269,7 +1282,7 @@ export function createBuilding(textures) {
           [matWalnutSmooth, matPotLight, matPotDark][i]).rotation.y = 0.03 * i;
       }
     }
-    addBox(groupFloor2, 0.38, 0.04, 2.8, bx - 1.47, y2 + 1.95, 0.15, matOak);
+    addBox(groupFloor2, 0.52, 0.04, 2.8, bx - 1.54, y2 + 1.95, 0.15, matOak);
     for (const z of [-0.83, -0.25, 0.36, 0.97]) {
       addBox(groupFloor2, 0.14, 0.23, 0.31, bx - 1.42, y2 + 2.085, z, z < 0 ? matWalnutSmooth : matPotLight);
       const strap = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.01, 6, 18), matBrass);
@@ -1307,7 +1320,7 @@ export function createBuilding(textures) {
     addBox(groupFloor2, 0.19, 0.04, 0.135, bx + 0.92, y2 + 0.97, 1.72, matBlackSteel);
     // 3 styling stations along left wall with arched backlit mirrors & beige salon chairs
     [-1.1, 0.25, 1.6].forEach((sz) => {
-      addBox(groupFloor2, 0.18, 0.14, 0.78, bx - bayW / 2 + 0.32, y2 + 0.85, sz, matOak);
+      addBox(groupFloor2, 0.34, 0.14, 0.78, bx - bayW / 2 + 0.24, y2 + 0.85, sz, matOak);
       arch(groupFloor2, bx - bayW / 2 + 0.1, y2 + 0.91, sz, Math.PI / 2, 0.37);
       products(groupFloor2, bx - bayW / 2 + 0.32, y2 + 0.92, sz - 0.195, 3, true);
       // Salon chair
@@ -1322,7 +1335,7 @@ export function createBuilding(textures) {
       addBox(groupFloor2, 0.08, 0.42, 0.42, bx - bayW / 2 + 1.06, y2 + 0.72, sz, new THREE.MeshStandardMaterial({ color: '#d5c7b4', roughness: 0.75 }));
     });
     for (const y of [y2 + 0.9, y2 + 1.38, y2 + 1.86]) {
-      addBox(groupFloor2, 2.96, 0.04, 0.32, bx, y, -2.61, matOak);
+      addBox(groupFloor2, 2.96, 0.04, 0.40, bx, y, -2.65, matOak);
       for (const x of [-1, 0, 1]) products(groupFloor2, bx + x, y + 0.02, -2.56, 6);
     }
     // Rear product credenza
@@ -1456,8 +1469,9 @@ export function createBuilding(textures) {
     addBox(groupFloor2, 0.11, 0.02, 0.024, wc2Left + 0.17, y2 + 1.06, wc2CZ + 0.08, matBrushedSteel);
     addBox(groupFloor2, 0.025, 0.68, 0.46, wc2Left + 0.075, y2 + 1.48, wc2CZ + 0.08, matWarmLED, false, false);
     addBox(groupFloor2, 0.03, 0.62, 0.4, wc2Left + 0.085, y2 + 1.48, wc2CZ + 0.08, mirror, false, false);
-    // Warm ceiling downlight & toilet paper holder
-    addCyl(groupFloor2, 0.075, 0.075, 0.025, 14, wc2CX, y2 + wc2H - 0.06, wc2CZ, matWarmLED, false, false);
+    // Warm flush ceiling downlight & wall-mounted toilet paper holder
+    addCyl(groupFloor2, 0.075, 0.075, 0.025, 14, wc2CX, DIMS.roofBottom - 0.012, wc2CZ, matWarmLED, false, false);
+    addBox(groupFloor2, 0.14, 0.03, 0.03, wc2Right - 0.09, y2 + 0.62, wc2RearZ + 0.46, matBrushedSteel, false, false);
     addCyl(groupFloor2, 0.05, 0.05, 0.1, 10, wc2Right - 0.14, y2 + 0.62, wc2RearZ + 0.46, matMarbleWhite, false, false).rotation.x = Math.PI / 2;
 
     // Lounge area (two cream sofas + coffee table + area rug)
