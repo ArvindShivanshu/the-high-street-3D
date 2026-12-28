@@ -294,11 +294,26 @@ export function buildFloor3PizzaHut({
     addBox(groupFloor3, 0.012, DIMS.balustradeH, 0.024, sx, y3 + DIMS.balustradeH / 2, balFrontZ + 0.017, matBrushedSteel, false, false);
     addBox(groupFloor3, 0.05, 0.18, 0.08, sx, yBase + 0.09, balFrontZ, matBrushedSteel, false, false);
   }
-  // Stairwell guard rail ends cleanly at stair.front (no bar cutting across front balcony!)
+  // Stairwell glass balustrade + brushed steel rail & spigots along Level 3 gallery edge (matches front balcony)
   const guardLength = stair.front - stair.back;
   const guardZ = (stair.front + stair.back) / 2;
-  addBox(groupFloor3, 0.036, DIMS.balustradeH, guardLength, stairEdge - 0.025, y3 + DIMS.balustradeH / 2, guardZ, matBalustradeGlass, false, false);
-  addBox(groupFloor3, 0.046, 0.038, guardLength, stairEdge - 0.025, y3 + DIMS.balustradeH, guardZ, matBlackSteel);
+  addBox(groupFloor3, 0.04, DIMS.balustradeH, guardLength, stairEdge - 0.025, y3 + DIMS.balustradeH / 2, guardZ, matBalustradeGlass, false, false);
+  addBox(groupFloor3, 0.07, 0.045, guardLength + 0.04, stairEdge - 0.025, y3 + DIMS.balustradeH + 0.02, guardZ, matBrushedSteel, false, false);
+  for (let i = 0; i <= 4; i++) {
+    const gz = stair.back + (i * guardLength) / 4;
+    addBox(groupFloor3, 0.024, DIMS.balustradeH, 0.012, stairEdge - 0.008, y3 + DIMS.balustradeH / 2, gz, matBrushedSteel, false, false);
+    addBox(groupFloor3, 0.08, 0.18, 0.05, stairEdge - 0.025, yBase + 0.09, gz, matBrushedSteel, false, false);
+  }
+  // Matching glass balustrade across the front-landing opening guarding the drop into the Stair 2 shaft
+  const dropGuardW = xRight - stairEdge - 0.08;
+  const dropGuardCX = stairEdge + dropGuardW / 2;
+  addBox(groupFloor3, dropGuardW, DIMS.balustradeH, 0.04, dropGuardCX, y3 + DIMS.balustradeH / 2, stair.front + 0.02, matBalustradeGlass, false, false);
+  addBox(groupFloor3, dropGuardW + 0.04, 0.045, 0.07, dropGuardCX, y3 + DIMS.balustradeH + 0.02, stair.front + 0.02, matBrushedSteel, false, false);
+  for (let i = 0; i <= 2; i++) {
+    const gx = stairEdge + 0.1 + (i * (dropGuardW - 0.2)) / 2;
+    addBox(groupFloor3, 0.012, DIMS.balustradeH, 0.024, gx, y3 + DIMS.balustradeH / 2, stair.front + 0.037, matBrushedSteel, false, false);
+    addBox(groupFloor3, 0.05, 0.18, 0.08, gx, yBase + 0.09, stair.front + 0.02, matBrushedSteel, false, false);
+  }
 
   // =========================================================================
   // 2. ENVELOPE WALLS, GLAZING & UPPER STAIR FLIGHT
@@ -384,8 +399,7 @@ export function buildFloor3PizzaHut({
   const louvH3 = louvTop3 - louvBot3;
   const louvCY3 = (louvBot3 + louvTop3) / 2;
 
-  // Matching full-height fluted wood divider wall beside the stairs on Level 3 (zero top sky gap!)
-  addBox(groupFloor3, 0.08, louvH3, 4.52, stairEdge - 0.04, louvCY3, 0.79, matFlutedWood);
+  // Open glass balustrade replaces the brown fluted wood divider wall along the top-floor stairwell
   addBox(groupFloor3, 0.04, louvH3, 5.54, stairX0 + 0.1, louvCY3, 0, matFlutedWood);
   addBox(groupFloor3, 0.16, h3, D - 0.4, stairX0, cy3, 0, matPlaster);
   const louverEndZ = zFront + DIMS.balconyDepth - 0.04;
