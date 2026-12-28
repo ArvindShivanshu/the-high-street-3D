@@ -1281,8 +1281,8 @@ export function createBuilding(textures) {
       wcSignMesh.position.set(stairX0 + DIMS.galleryWidth / 2, h - 0.64, zFront + 0.025);
       layer.add(wcSignMesh);
     } else {
-      // First-floor fluted wood divider wall alongside the stairs (leaves a 1.3m front entry gap for Stair 2!)
-      const divLen = 3.22;
+      // First-floor fluted wood divider wall runs cleanly to stair.front (2.88) closing the side gap beside Stair 2!
+      const divLen = stair.front - (zRear + 1.56);
       addBox(layer, 0.08, h - 0.02, divLen, stairEdge - 0.04, cy, zRear + 1.56 + divLen / 2, matFlutedWood);
       addBox(layer, 0.04, h, 5.54, stairX0 + 0.1, cy, 0, matFlutedWood);
     }
