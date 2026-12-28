@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-const radius = 0.265;
+const radius = 0.22;
 const clamp = THREE.MathUtils.clamp;
 
 // The sensor is a narrow rectangle in the doorway's own coordinate system.
@@ -112,7 +112,7 @@ export function createWalkWorld(building, site) {
   function cameraDistance(eye, direction, limit) {
     ray.set(eye, direction);
     for (const box of cameraBoxes) {
-      padded.copy(box).expandByScalar(0.115);
+      padded.copy(box).expandByScalar(0.08);
       if (padded.containsPoint(eye)) return 0;
       if (ray.intersectBox(padded, hit)) limit = Math.min(limit, eye.distanceTo(hit));
     }

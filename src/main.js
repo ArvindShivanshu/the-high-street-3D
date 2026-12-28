@@ -176,7 +176,7 @@ async function init() {
   let hopOffset = 0;
   let hopVel = 0;
   let baseFloorY = 0;
-  let currentWalkFov = 74;
+  let currentWalkFov = 82;
 
   // Keep initialization errors visible if the renderer cannot start.
   const hideLoader = () => {
@@ -236,7 +236,7 @@ async function init() {
 
   function updateLens() {
     const fit = Math.min(1, camera.aspect / 1.58);
-    camera.fov = walkMode ? 74 : THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(Math.PI / 10) / fit));
+    camera.fov = walkMode ? 82 : THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(Math.PI / 10) / fit));
     camera.updateProjectionMatrix();
   }
   updateLens();
@@ -577,22 +577,23 @@ async function init() {
     eye.set(p.x, eyeHeight, p.z);
     const pitch = walkPitch - 0.08;
     boom.set(-Math.sin(walkYaw) * Math.cos(pitch), -Math.sin(pitch), -Math.cos(walkYaw) * Math.cos(pitch));
-    const limit = world.cameraDistance(eye, boom, 2.35);
+    const limit = world.cameraDistance(eye, boom, 1.95);
     // Retract immediately, ease back out once the obstruction clears.
-    arm = Math.min(limit, THREE.MathUtils.damp(arm, limit, 5, dt));
-    const blend = firstPerson ? 0 : THREE.MathUtils.smoothstep(arm, 0.55, 1.45);
-    // Over-the-shoulder right offset in 3rd person so the sightline ahead stays unobstructed
+    arm = Math.min(limit, THREE.MathUtils.damp(arm, limit, 6, dt));
+    // Fade smoothly into 1st-person view inside tight rooms so the avatar never blocks the view
+    const blend = firstPerson ? 0 : THREE.MathUtils.smoothstep(arm, 0.85, 1.55);
+    // Subtle over-the-shoulder right offset when outdoors or in open rooms
     const rightX = -Math.cos(walkYaw);
     const rightZ = Math.sin(walkYaw);
-    const shoulder = 0.34 * blend;
-    player.root.visible = blend * arm > 0.85;
+    const shoulder = 0.22 * blend;
+    player.root.visible = blend * arm > 0.9;
     camera.position.copy(eye).addScaledVector(boom, arm * blend);
     camera.position.x += rightX * shoulder;
     camera.position.z += rightZ * shoulder;
     camera.position.y += (1 - blend) * Math.min(1, speed / 2) * Math.sin(elapsed * 10) * 0.012;
-    camera.rotation.set(walkPitch - 0.16 * blend, walkYaw - Math.PI, 0, 'YXZ');
-    // Subtle dynamic FOV boost when sprinting
-    const targetFov = sprinting && speed > 0.8 ? 80 : 74;
+    camera.rotation.set(walkPitch - 0.14 * blend, walkYaw - Math.PI, 0, 'YXZ');
+    // Wide, airy architectural FOV indoors with subtle sprint boost
+    const targetFov = sprinting && speed > 0.8 ? 86 : 82;
     currentWalkFov = dt ? THREE.MathUtils.damp(currentWalkFov, targetFov, 7, dt) : targetFov;
     if (Math.abs(camera.fov - currentWalkFov) > 0.05) {
       camera.fov = currentWalkFov;
