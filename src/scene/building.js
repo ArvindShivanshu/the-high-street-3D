@@ -1473,44 +1473,44 @@ export function createBuilding(textures) {
   const wingW = (W - signFasciaW) / 2;
   addBox(groupRoof, wingW, pH, 0.32, xLeft + wingW / 2, pY, zFront - 0.16, matCharcoal);
   addBox(groupRoof, wingW, pH, 0.32, xRight - wingW / 2, pY, zFront - 0.16, matCharcoal);
-  // Fluted wood accent strips on upper front parapet wings (flush against center sign fascia — zero gap!)
-  addBox(groupRoof, 1.38, pH - 0.04, 0.36, -signFasciaW / 2 - 0.69, pY, zFront - 0.16, matFlutedWood);
-  addBox(groupRoof, 1.38, pH - 0.04, 0.36, signFasciaW / 2 + 0.69, pY, zFront - 0.16, matFlutedWood);
+  // Fluted wood accent strips on upper front parapet wings (centered on buildCX, flush against sign fascia)
+  addBox(groupRoof, 1.38, pH - 0.04, 0.36, buildCX - signFasciaW / 2 - 0.69, pY, zFront - 0.16, matFlutedWood);
+  addBox(groupRoof, 1.38, pH - 0.04, 0.36, buildCX + signFasciaW / 2 + 0.69, pY, zFront - 0.16, matFlutedWood);
 
-  // Raised center signage fascia box ("THE HIGH STREET")
+  // Raised center signage fascia box ("THE HIGH STREET") centered on buildCX
   const signBoxH = pH + 0.34;
-  addBox(groupRoof, signFasciaW, signBoxH, 0.42, 0, DIMS.roofTop + signBoxH / 2, zFront - 0.12, matCharcoal, true, true);
+  addBox(groupRoof, signFasciaW, signBoxH, 0.42, buildCX, DIMS.roofTop + signBoxH / 2, zFront - 0.12, matCharcoal, true, true);
   // Subtle metallic trim cap on top of sign fascia
-  addBox(groupRoof, signFasciaW + 0.08, 0.06, 0.48, 0, DIMS.roofTop + signBoxH + 0.03, zFront - 0.12, matBlackSteel);
+  addBox(groupRoof, signFasciaW + 0.08, 0.06, 0.48, buildCX, DIMS.roofTop + signBoxH + 0.03, zFront - 0.12, matBlackSteel);
 
   for (let i = -8; i <= 8; i++) {
-    const x = i * 0.94;
-    const raised = Math.abs(x) < signFasciaW / 2;
-    if (!raised && Math.abs(x) < 6.35) continue;
+    const x = buildCX + i * 0.94;
+    const raised = Math.abs(x - buildCX) < signFasciaW / 2;
+    if (!raised && Math.abs(x - buildCX) < 6.35) continue;
     addBox(groupRoof, 0.012, raised ? signBoxH : pH, 0.012, x,
       DIMS.roofTop + (raised ? signBoxH : pH) / 2, zFront + (raised ? 0.09 : 0), matBlackSteel);
   }
   for (const side of [-1, 1]) {
-    addBox(groupRoof, 0.078, signBoxH, 0.075, side * signFasciaW / 2, DIMS.roofTop + signBoxH / 2, zFront + 0.098, matBlackSteel);
-    addBox(groupRoof, wingW + 0.08, 0.065, 0.39, side * (W - wingW) / 2 - side * 0.04, pY + pH / 2, zFront - 0.16, matBlackSteel);
+    addBox(groupRoof, 0.078, signBoxH, 0.075, buildCX + side * signFasciaW / 2, DIMS.roofTop + signBoxH / 2, zFront + 0.098, matBlackSteel);
+    addBox(groupRoof, wingW + 0.08, 0.065, 0.39, buildCX + side * (W - wingW) / 2 - side * 0.04, pY + pH / 2, zFront - 0.16, matBlackSteel);
   }
   // Illuminated signage plane
   const signPlane = new THREE.Mesh(
     new THREE.PlaneGeometry(signFasciaW * 0.76, signBoxH * 0.83),
     matSignEmit
   );
-  signPlane.position.set(0, DIMS.roofTop + signBoxH * 0.57, zFront + 0.115);
+  signPlane.position.set(buildCX, DIMS.roofTop + signBoxH * 0.57, zFront + 0.115);
   groupRoof.add(signPlane);
 
-  // Rear & side parapets
-  addBox(groupRoof, W, pH, 0.28, 0, pY, zRear + 0.14, matCharcoal);
+  // Rear & side parapets (centered on buildCX — flush at both West-Rear and East-Rear corners!)
+  addBox(groupRoof, W, pH, 0.28, buildCX, pY, zRear + 0.14, matCharcoal);
   addBox(groupRoof, 0.28, pH, D, xLeft + 0.14, pY, 0, matCharcoal);
   addBox(groupRoof, 0.28, pH, D, xRight - 0.14, pY, 0, matCharcoal);
   // West vertical fluted wood parapet band rising seamlessly from facade
   addBox(groupRoof, 0.34, pH + 0.04, westWoodLen, xLeft + 0.14, pY, zFront - westFrontLen - westWoodLen / 2, matFlutedWood);
 
-  // Flat concrete roof deck membrane (extends cleanly to inner parapet faces — zero perimeter gap)
-  addBox(groupRoof, W - 0.28, 0.08, D - 0.28, 0, DIMS.roofTop + 0.04, 0, matArchConcrete, false, true);
+  // Flat concrete roof deck membrane (centered on buildCX, extends cleanly to inner parapet faces)
+  addBox(groupRoof, W - 0.28, 0.08, D - 0.28, buildCX, DIMS.roofTop + 0.04, 0, matArchConcrete, false, true);
 
   // Low service raceways connect the panel strings and screened plant.
   for (const z of [-1.75, -0.58, 0.58, 1.75]) {
