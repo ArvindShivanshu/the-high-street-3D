@@ -576,9 +576,10 @@ export function createBuilding(textures) {
   // Smooth arch concrete section (stopped cleanly under Level 2 slab — no Z-fighting!)
   addBox(groupGround, DIMS.wallT, slabBot, westRearLen, xLeft + DIMS.wallT / 2, slabBot / 2, zRear + westRearLen / 2, matArchConcrete);
 
-  // Right (East) Wall — Extended solid board-formed concrete wall covering entire stair bay (no east louvers)
+  // Right (East) Wall — Solid board-formed concrete from zRear to stair.front (grill covers front landing beyond!)
   const eastSolidLen = 3.25;
-  const eastFullLen = (zFront + DIMS.balconyDepth) - zRear;
+  const eastMainEndZ = stair.front;
+  const eastFullLen = eastMainEndZ - zRear;
   addBox(groupGround, DIMS.wallT, DIMS.f1Top, eastFullLen, xRight - DIMS.wallT / 2, DIMS.f1Top / 2, zRear + eastFullLen / 2, matBoardConcrete);
   const matFrostedGlass = new THREE.MeshStandardMaterial({
     color: '#c8cfd4',
@@ -965,8 +966,8 @@ export function createBuilding(textures) {
   addBox(groupFloor2, DIMS.wallT + 0.08, DIMS.f2Height, westWoodLen, xLeft + DIMS.wallT / 2 - 0.02, DIMS.f1Top + DIMS.f2Height / 2, zFront - westFrontLen - westWoodLen / 2, matFlutedWood);
   addBox(groupFloor2, DIMS.wallT, DIMS.f2Height, westRearLen, xLeft + DIMS.wallT / 2, DIMS.f1Top + DIMS.f2Height / 2, zRear + westRearLen / 2, matArchConcrete);
 
-  // Right (East) Wall (Level 2) — Extended solid board-formed concrete enclosing stairs & WC with frosted window
-  const eastWallFullD = (zFront + DIMS.balconyDepth) - zRear;
+  // Right (East) Wall (Level 2) — Solid board-formed concrete to stair.front + frosted window
+  const eastWallFullD = stair.front - zRear;
   addBox(groupFloor2, DIMS.wallT, 1.0, eastSolidLen, xRight - DIMS.wallT / 2, DIMS.f1Top + 0.5, zRear + eastSolidLen / 2, matBoardConcrete);
   addBox(groupFloor2, DIMS.wallT, DIMS.f2Height - 2.65, eastSolidLen, xRight - DIMS.wallT / 2, DIMS.f1Top + (DIMS.f2Height + 2.65) / 2, zRear + eastSolidLen / 2, matBoardConcrete);
   addBox(groupFloor2, DIMS.wallT, 1.65, 0.72, xRight - DIMS.wallT / 2, DIMS.f1Top + 1.82, zRear + 0.36, matBoardConcrete);
@@ -1305,7 +1306,11 @@ export function createBuilding(textures) {
       addBox(layer, 0.04, h, 5.54, stairX0 + 0.1, cy, 0, matFlutedWood);
     }
     const louverEndZ = zFront + DIMS.balconyDepth - 0.04;
-    // East-side louver fins completely removed — replaced by extended solid board-formed concrete East wall
+    // East-side louver grill runs strictly across the front landing (stair.front..louverEndZ)
+    const eastFinCount = 11;
+    for (let i = 0; i <= eastFinCount; i++) {
+      addBox(layer, 0.14, h, 0.032, xRight - 0.06, cy, stair.front + i * (louverEndZ - stair.front) / eastFinCount, matBlackSteel);
+    }
     if (layer === groupFloor2) {
       // Extend fluted wood back wall full height on Level 2 to eliminate top sky gap behind front louvers
       addBox(layer, 0.04, h + 0.16, 5.54, stairX0 + 0.1, cy + 0.08, 0, matFlutedWood);
@@ -1316,11 +1321,13 @@ export function createBuilding(textures) {
         addBox(layer, 0.033, h, 0.14, stairEdge + (i * (frontGrillW - 0.04)) / frontFinCount, cy, louverEndZ, matBlackSteel);
       }
       addBox(layer, frontGrillW + 0.04, 0.08, 0.18, stairEdge + frontGrillW / 2, top - 0.04, louverEndZ, matBlackSteel);
+      addBox(layer, 0.18, 0.08, louverEndZ - stair.front + 0.08, xRight - 0.06, top - 0.04, (louverEndZ + stair.front) / 2, matBlackSteel);
       addBox(layer, 0.24, h, 0.24, stairX0 + 0.1, cy, zFront - 0.12, matFlutedWood);
     }
   }
   const frontBeamZ = zFront + DIMS.balconyDepth - 0.04;
   addBox(groupFloor2, DIMS.stairWidth, 0.25, 0.16, stairEdge + DIMS.stairWidth / 2, DIMS.f1Top - 0.1, frontBeamZ, matBlackSteel);
+  addBox(groupFloor2, 0.18, 0.25, frontBeamZ - stair.front + 0.08, xRight - 0.06, DIMS.f1Top - 0.1, (frontBeamZ + stair.front) / 2, matBlackSteel);
 
   const rise = stair.upper - 0.2;
   const run = stair.front - stair.back;

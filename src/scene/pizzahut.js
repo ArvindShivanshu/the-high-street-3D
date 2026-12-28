@@ -311,12 +311,12 @@ export function buildFloor3PizzaHut({
   addBox(groupFloor3, DIMS.wallT + 0.08, roofBottom3 - wallBot3, westWoodLen, xLeft + DIMS.wallT / 2 - 0.02, (roofBottom3 + wallBot3) / 2, zFront - westFrontLen - westWoodLen / 2, matFlutedWood);
   addBox(groupFloor3, DIMS.wallT, roofBottom3 - wallBot3, westRearLen, xLeft + DIMS.wallT / 2, (roofBottom3 + wallBot3) / 2, zRear + westRearLen / 2, matArchConcrete);
 
-  // East wall extended solidly to balcony front edge (no east louvers) + frosted privacy window
+  // East wall stops cleanly at stair.front (grill covers front landing beyond) + frosted privacy window
   addBox(groupFloor3, DIMS.wallT, (yBase + 1.0) - wallBot3, eastSolidLen, xRight - DIMS.wallT / 2, (yBase + 1.0 + wallBot3) / 2, zRear + eastSolidLen / 2, matBoardConcrete);
   addBox(groupFloor3, DIMS.wallT, h3 - 2.65, eastSolidLen, xRight - DIMS.wallT / 2, yBase + (h3 + 2.65) / 2, zRear + eastSolidLen / 2, matBoardConcrete);
   addBox(groupFloor3, DIMS.wallT, 1.65, 0.72, xRight - DIMS.wallT / 2, yBase + 1.82, zRear + 0.36, matBoardConcrete);
   addBox(groupFloor3, DIMS.wallT, 1.65, 0.72, xRight - DIMS.wallT / 2, yBase + 1.82, zRear + eastSolidLen - 0.36, matBoardConcrete);
-  const eastExtLen3 = (zFront + DIMS.balconyDepth) - (zRear + eastSolidLen);
+  const eastExtLen3 = stair.front - (zRear + eastSolidLen);
   addBox(groupFloor3, DIMS.wallT, roofBottom3 - wallBot3, eastExtLen3, xRight - DIMS.wallT / 2, (roofBottom3 + wallBot3) / 2, zRear + eastSolidLen + eastExtLen3 / 2, matBoardConcrete);
   const matFrostedGlass = new THREE.MeshStandardMaterial({
     color: '#c8cfd4',
@@ -343,16 +343,22 @@ export function buildFloor3PizzaHut({
   addBox(groupFloor3, 0.04, louvH3, 5.54, stairX0 + 0.1, louvCY3, 0, matFlutedWood);
   addBox(groupFloor3, 0.16, h3, D - 0.4, stairX0, cy3, 0, matPlaster);
   const louverEndZ = zFront + DIMS.balconyDepth - 0.04;
+  // East-side louver grill runs strictly across the front landing (stair.front..louverEndZ)
+  for (let i = 0; i <= 11; i++) {
+    addBox(groupFloor3, 0.14, louvH3, 0.032, xRight - 0.06, louvCY3, stair.front + i * (louverEndZ - stair.front) / 11, matBlackSteel);
+  }
   // Front black louver grill covers only the staircase bay (stairEdge..xRight), leaving balcony open!
   const frontGrillW = xRight - stairEdge;
   const frontFinCount = 9;
   for (let i = 0; i <= frontFinCount; i++) {
     addBox(groupFloor3, 0.033, louvH3, 0.14, stairEdge + (i * (frontGrillW - 0.04)) / frontFinCount, louvCY3, louverEndZ, matBlackSteel);
   }
-  // Mid-height black horizontal tie beam sealing Level 2→3 transition cleanly on front
+  // Mid-height black horizontal tie beams sealing Level 2→3 transition cleanly on front & landing side
   addBox(groupFloor3, frontGrillW + 0.06, 0.24, 0.18, stairEdge + frontGrillW / 2, DIMS.roofBottom + 0.06, louverEndZ, matBlackSteel);
-  // Top horizontal header rail tying front louvers into the roof overhang
+  addBox(groupFloor3, 0.18, 0.24, louverEndZ - stair.front + 0.08, xRight - 0.06, DIMS.roofBottom + 0.06, (louverEndZ + stair.front) / 2, matBlackSteel);
+  // Top horizontal header rails tying louvers into the roof overhang
   addBox(groupFloor3, frontGrillW + 0.04, 0.08, 0.18, stairEdge + frontGrillW / 2, roofBottom3 - 0.04, louverEndZ, matBlackSteel);
+  addBox(groupFloor3, 0.18, 0.08, louverEndZ - stair.front + 0.08, xRight - 0.06, roofBottom3 - 0.04, (louverEndZ + stair.front) / 2, matBlackSteel);
   addBox(groupFloor3, 0.24, louvH3, 0.24, stairX0 + 0.1, louvCY3, zFront - 0.12, matFlutedWood);
 
   const rise3 = y3 - (DIMS.f1Top + 0.04);
