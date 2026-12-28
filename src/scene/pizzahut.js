@@ -245,8 +245,8 @@ export function buildFloor3PizzaHut({
   // 1. FLOOR SLAB, FRONT BALCONY, GLASS BALUSTRADE & RED SOFFIT GLOW
   // =========================================================================
   const balFrontZ = zFront + DIMS.balconyDepth - 0.1;
-  const balWidth = stairEdge - xLeft;
-  const balCenter = (xLeft + stairEdge) / 2;
+  const balWidth = stairX0 - xLeft;
+  const balCenter = (xLeft + stairX0) / 2;
   const galleryEnd = zFront + DIMS.balconyDepth;
   const galleryZ = (galleryEnd + stair.back) / 2;
   const galleryD = galleryEnd - stair.back;

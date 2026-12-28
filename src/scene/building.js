@@ -969,8 +969,8 @@ export function createBuilding(textures) {
   // continuous front balcony, outside the full-height tenancy wall.
   const balFrontZ = zFront + DIMS.balconyDepth - 0.1;
   const westEdge = xLeft;
-  const balWidth = stairEdge - westEdge;
-  const balCenter = (westEdge + stairEdge) / 2;
+  const balWidth = stairX0 - westEdge;
+  const balCenter = (westEdge + stairX0) / 2;
   const galleryEnd = zFront + DIMS.balconyDepth;
   const galleryZ = (galleryEnd + stair.back) / 2;
   const galleryD = galleryEnd - stair.back;
