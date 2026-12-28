@@ -55,9 +55,32 @@
 
     <!-- Walk Mode Hint Pill (shown only in Walk Mode) -->
     <div class="walk-hud" id="walk-hud" hidden>
-      <span class="walk-badge">WALK MODE</span>
-      <span><kbd>WASD</kbd> Move &nbsp;·&nbsp; <kbd>Shift</kbd> Run &nbsp;·&nbsp; <kbd>Mouse</kbd> Look &nbsp;·&nbsp; <kbd>V</kbd> 1st/3rd Person &nbsp;·&nbsp; <kbd>Esc</kbd> Exit</span>
+      <span class="walk-badge" id="walk-badge">WALK MODE</span>
+      <span class="walk-hint-desktop"><kbd>WASD</kbd> Move &nbsp;·&nbsp; <kbd>Shift</kbd> Run &nbsp;·&nbsp; <kbd>Q</kbd> Auto-Run &nbsp;·&nbsp; <kbd>Space</kbd> Jump &nbsp;·&nbsp; <kbd>V</kbd> View &nbsp;·&nbsp; <kbd>Esc</kbd> Exit</span>
       <button class="walk-toggle-view" id="btn-walk-view">3rd Person</button>
+    </div>
+
+    <!-- Mobile / Touch Walk Controls (shown on touch devices in Walk Mode) -->
+    <div class="touch-controls" id="touch-controls" hidden>
+      <div class="joy-zone" id="joy-zone" aria-label="Move joystick">
+        <div class="joy-ring" id="joy-ring">
+          <div class="joy-knob" id="joy-knob"></div>
+        </div>
+      </div>
+      <div class="touch-actions" id="touch-actions">
+        <button class="touch-btn" id="btn-touch-autorun" title="Auto-Run" aria-label="Auto-Run">
+          <span data-lucide="fast-forward"></span>
+        </button>
+        <button class="touch-btn" id="btn-touch-sprint" title="Sprint" aria-label="Sprint">
+          <span data-lucide="zap"></span>
+        </button>
+        <button class="touch-btn" id="btn-touch-jump" title="Jump" aria-label="Jump">
+          <span data-lucide="arrow-up"></span>
+        </button>
+        <button class="touch-btn" id="btn-touch-view" title="1st/3rd Person" aria-label="Toggle View">
+          <span data-lucide="eye"></span>
+        </button>
+      </div>
     </div>
 
     <!-- Right Collapsible Studio Controls Panel -->

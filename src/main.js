@@ -163,6 +163,20 @@ async function init() {
   let isDraggingLook = false;
   let lastPointerX = 0;
   let lastPointerY = 0;
+  let autoRun = false;
+  let touchSprint = false;
+  let joyX = 0;
+  let joyY = 0;
+  let joyTouchId = null;
+  let lookTouchId = null;
+  let lastTouchX = 0;
+  let lastTouchY = 0;
+  let doubleTapSprint = false;
+  let lastWTapTime = 0;
+  let hopOffset = 0;
+  let hopVel = 0;
+  let baseFloorY = 0;
+  let currentWalkFov = 74;
 
   // Keep initialization errors visible if the renderer cannot start.
   const hideLoader = () => {
@@ -450,7 +464,16 @@ async function init() {
   // ---- Walk Mode Controls ----
   const walkBtn = document.getElementById('btn-walk-mode');
   const walkHud = document.getElementById('walk-hud');
+  const walkBadge = document.getElementById('walk-badge');
   const walkViewBtn = document.getElementById('btn-walk-view');
+  const touchControls = document.getElementById('touch-controls');
+  const joyZone = document.getElementById('joy-zone');
+  const joyRing = document.getElementById('joy-ring');
+  const joyKnob = document.getElementById('joy-knob');
+  const touchSprintBtn = document.getElementById('btn-touch-sprint');
+  const touchAutoRunBtn = document.getElementById('btn-touch-autorun');
+  const touchJumpBtn = document.getElementById('btn-touch-jump');
+  const touchViewBtn = document.getElementById('btn-touch-view');
   const cameraDock = document.getElementById('camera-dock');
   function resetWalker() {
     player.root.position.set(building.bayXs[1], 0, 4.9);
@@ -470,6 +493,7 @@ async function init() {
     camTransition.active = false;
     if (walkBtn) walkBtn.classList.toggle('active', walkMode);
     if (walkHud) walkHud.hidden = !walkMode;
+    if (touchControls) touchControls.hidden = !walkMode;
     cameraDock.hidden = walkMode;
 
 
@@ -511,9 +535,10 @@ async function init() {
   if (walkBtn) walkBtn.addEventListener('click', () => setWalkMode(!walkMode));
   if (walkViewBtn) walkViewBtn.addEventListener('click', toggleFirstPerson);
 
-  function updateWalkCamera(speed = 0, elapsed = 0, dt = 0) {
+  function updateWalkCamera(speed = 0, elapsed = 0, dt = 0, sprinting = false) {
     const p = player.root.position;
-    eyeHeight = dt ? THREE.MathUtils.damp(eyeHeight, p.y + 1.44, 24, dt) : p.y + 1.44;
+    const baseEye = baseFloorY + hopOffset + 1.44;
+    eyeHeight = dt ? THREE.MathUtils.damp(eyeHeight, baseEye, 24, dt) : baseEye;
     eye.set(p.x, eyeHeight, p.z);
     const pitch = walkPitch - 0.08;
     boom.set(-Math.sin(walkYaw) * Math.cos(pitch), -Math.sin(pitch), -Math.cos(walkYaw) * Math.cos(pitch));
@@ -521,24 +546,164 @@ async function init() {
     // Retract immediately, ease back out once the obstruction clears.
     arm = Math.min(limit, THREE.MathUtils.damp(arm, limit, 5, dt));
     const blend = firstPerson ? 0 : THREE.MathUtils.smoothstep(arm, 0.55, 1.45);
+    // Over-the-shoulder right offset in 3rd person so the sightline ahead stays unobstructed
+    const rightX = -Math.cos(walkYaw);
+    const rightZ = Math.sin(walkYaw);
+    const shoulder = 0.34 * blend;
     player.root.visible = blend * arm > 0.85;
     camera.position.copy(eye).addScaledVector(boom, arm * blend);
+    camera.position.x += rightX * shoulder;
+    camera.position.z += rightZ * shoulder;
     camera.position.y += (1 - blend) * Math.min(1, speed / 2) * Math.sin(elapsed * 10) * 0.012;
-    camera.rotation.set(walkPitch - 0.18 * blend, walkYaw - Math.PI, 0, 'YXZ');
+    camera.rotation.set(walkPitch - 0.16 * blend, walkYaw - Math.PI, 0, 'YXZ');
+    // Subtle dynamic FOV boost when sprinting
+    const targetFov = sprinting && speed > 0.8 ? 80 : 74;
+    currentWalkFov = dt ? THREE.MathUtils.damp(currentWalkFov, targetFov, 7, dt) : targetFov;
+    if (Math.abs(camera.fov - currentWalkFov) > 0.05) {
+      camera.fov = currentWalkFov;
+      camera.updateProjectionMatrix();
+    }
+  }
+
+  function resetJoystick() {
+    joyTouchId = null;
+    joyX = 0;
+    joyY = 0;
+    if (joyKnob) joyKnob.style.transform = 'translate(0px, 0px)';
+    if (joyRing) joyRing.classList.remove('sprinting');
+  }
+
+  function syncWalkBadges(sprinting = false) {
+    if (touchAutoRunBtn) touchAutoRunBtn.classList.toggle('active', autoRun);
+    if (touchSprintBtn) touchSprintBtn.classList.toggle('active', touchSprint);
+    if (!walkBadge) return;
+    walkBadge.classList.toggle('autorun', autoRun);
+    walkBadge.classList.toggle('sprinting', !autoRun && sprinting);
+    walkBadge.textContent = autoRun ? 'AUTO-RUN' : (sprinting ? 'SPRINT' : 'WALK MODE');
+  }
+
+  function triggerJump() {
+    if (hopOffset <= 0.01 && hopVel <= 0) hopVel = 4.6;
+  }
+
+  function toggleAutoRun() {
+    autoRun = !autoRun;
+    syncWalkBadges(touchSprint || doubleTapSprint);
   }
 
   function stopMoving() {
     for (const k in keys) keys[k] = false;
     walkVelocity.set(0, 0, 0);
     isDraggingLook = false;
+    autoRun = false;
+    doubleTapSprint = false;
+    touchSprint = false;
+    hopOffset = 0;
+    hopVel = 0;
+    baseFloorY = player.root.position.y;
+    resetJoystick();
+    syncWalkBadges(false);
   }
   window.addEventListener('blur', stopMoving);
   window.addEventListener('pointercancel', () => { isDraggingLook = false; });
 
+  // Mobile virtual joystick (left thumb) with auto-sprint when pushed to outer edge
+  const joyMaxR = 46;
+  function updateJoystickFromTouch(touch) {
+    if (!joyRing || !joyKnob) return;
+    const rect = joyRing.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    let dx = touch.clientX - cx;
+    let dy = touch.clientY - cy;
+    const dist = Math.hypot(dx, dy);
+    if (dist > joyMaxR) {
+      dx = (dx / dist) * joyMaxR;
+      dy = (dy / dist) * joyMaxR;
+    }
+    joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
+    joyX = dx / joyMaxR;
+    joyY = -dy / joyMaxR;
+    if (joyY < -0.35 && autoRun) autoRun = false;
+    joyRing.classList.toggle('sprinting', Math.hypot(joyX, joyY) > 0.82);
+  }
+  if (joyZone) {
+    joyZone.addEventListener('touchstart', (e) => {
+      if (!walkMode || joyTouchId !== null) return;
+      const t = e.changedTouches[0];
+      joyTouchId = t.identifier;
+      updateJoystickFromTouch(t);
+      e.preventDefault();
+    }, { passive: false });
+    joyZone.addEventListener('touchmove', (e) => {
+      if (joyTouchId === null) return;
+      for (const t of e.changedTouches) {
+        if (t.identifier === joyTouchId) {
+          updateJoystickFromTouch(t);
+          e.preventDefault();
+          break;
+        }
+      }
+    }, { passive: false });
+    const endJoy = (e) => {
+      for (const t of e.changedTouches) {
+        if (t.identifier === joyTouchId) {
+          resetJoystick();
+          break;
+        }
+      }
+    };
+    joyZone.addEventListener('touchend', endJoy);
+    joyZone.addEventListener('touchcancel', endJoy);
+  }
+
+  // Right-side touch camera look (multi-touch safe so thumb can look while left thumb moves!)
+  renderer.domElement.addEventListener('touchstart', (e) => {
+    if (!walkMode || lookTouchId !== null) return;
+    const t = e.changedTouches[0];
+    lookTouchId = t.identifier;
+    lastTouchX = t.clientX;
+    lastTouchY = t.clientY;
+  }, { passive: true });
+  renderer.domElement.addEventListener('touchmove', (e) => {
+    if (!walkMode || lookTouchId === null) return;
+    for (const t of e.changedTouches) {
+      if (t.identifier === lookTouchId) {
+        const dx = t.clientX - lastTouchX;
+        const dy = t.clientY - lastTouchY;
+        lastTouchX = t.clientX;
+        lastTouchY = t.clientY;
+        walkYaw -= dx * 0.0056;
+        walkPitch = THREE.MathUtils.clamp(walkPitch - dy * 0.0048, -0.58, 0.45);
+        e.preventDefault();
+        break;
+      }
+    }
+  }, { passive: false });
+  const endLookTouch = (e) => {
+    for (const t of e.changedTouches) {
+      if (t.identifier === lookTouchId) {
+        lookTouchId = null;
+        break;
+      }
+    }
+  };
+  renderer.domElement.addEventListener('touchend', endLookTouch);
+  renderer.domElement.addEventListener('touchcancel', endLookTouch);
+
+  // Mobile action buttons
+  if (touchAutoRunBtn) touchAutoRunBtn.addEventListener('click', toggleAutoRun);
+  if (touchSprintBtn) touchSprintBtn.addEventListener('click', () => {
+    touchSprint = !touchSprint;
+    syncWalkBadges(touchSprint);
+  });
+  if (touchJumpBtn) touchJumpBtn.addEventListener('click', triggerJump);
+  if (touchViewBtn) touchViewBtn.addEventListener('click', toggleFirstPerson);
+
   // Direct cursor-follow look in Walk Mode (no clicking required!)
   // Clicking the canvas optionally engages pointer lock for infinite 360° turning.
   renderer.domElement.addEventListener('pointerdown', (e) => {
-    if (!walkMode) return;
+    if (!walkMode || e.pointerType === 'touch') return;
     isDraggingLook = true;
     lastPointerX = e.clientX;
     lastPointerY = e.clientY;
@@ -549,7 +714,7 @@ async function init() {
     }
   });
   window.addEventListener('pointermove', (e) => {
-    if (!walkMode) return;
+    if (!walkMode || e.pointerType === 'touch') return;
     // Don't hijack cursor when interacting with UI buttons/panel
     if (!document.pointerLockElement && !isDraggingLook && e.target !== renderer.domElement) {
       lastPointerX = null;
@@ -585,9 +750,27 @@ async function init() {
     if (e.target.tagName === 'INPUT' && e.key !== 'Escape') return;
     if (e.repeat) return;
     if (!walkMode && e.code === 'KeyW') setWalkMode(true);
+    if (walkMode && e.code === 'KeyW') {
+      const now = performance.now();
+      if (now - lastWTapTime < 280) doubleTapSprint = true;
+      lastWTapTime = now;
+    }
+    if (walkMode && (e.code === 'KeyS' || e.code === 'ArrowDown') && autoRun) {
+      autoRun = false;
+      syncWalkBadges(false);
+    }
     keys[e.code] = true;
     if (e.key === 'Escape' && walkMode) {
       setWalkMode(false);
+      return;
+    }
+    if (walkMode && (e.code === 'KeyQ' || e.code === 'Equal' || e.code === 'CapsLock')) {
+      toggleAutoRun();
+      return;
+    }
+    if (walkMode && e.code === 'Space') {
+      e.preventDefault();
+      triggerJump();
       return;
     }
     if ((e.key === 'v' || e.key === 'V') && walkMode) {
@@ -606,6 +789,7 @@ async function init() {
   });
   window.addEventListener('keyup', (e) => {
     keys[e.code] = false;
+    if (e.code === 'KeyW') doubleTapSprint = false;
   });
 
   // Resize handler
@@ -655,15 +839,22 @@ async function init() {
       if (keys['ArrowLeft']) walkYaw += turnSpeed * delta;
       if (keys['ArrowRight']) walkYaw -= turnSpeed * delta;
 
-      let forwardInput = 0;
-      let strafeInput = 0;
+      let forwardInput = joyY;
+      let strafeInput = joyX;
       if (keys['KeyW'] || keys['ArrowUp']) forwardInput += 1;
       if (keys['KeyS'] || keys['ArrowDown']) forwardInput -= 1;
       if (keys['KeyA']) strafeInput -= 1;
       if (keys['KeyD']) strafeInput += 1;
+      if (autoRun && Math.abs(forwardInput) < 0.05) forwardInput = 1;
 
-      const sprint = keys['ShiftLeft'] || keys['ShiftRight'];
-      const targetSpeed = sprint ? 3.65 : 1.68;
+      const joyMag = Math.hypot(joyX, joyY);
+      const sprint = Boolean(
+        keys['ShiftLeft'] || keys['ShiftRight'] ||
+        doubleTapSprint || touchSprint ||
+        joyMag > 0.82
+      );
+      syncWalkBadges(sprint);
+      const targetSpeed = sprint ? 3.85 : 1.82;
 
       const fwdX = Math.sin(walkYaw);
       const fwdZ = Math.cos(walkYaw);
@@ -673,19 +864,20 @@ async function init() {
       let wishX = fwdX * forwardInput + rightX * strafeInput;
       let wishZ = fwdZ * forwardInput + rightZ * strafeInput;
       const wishLen = Math.hypot(wishX, wishZ);
-      if (wishLen > 0.01) {
+      if (wishLen > 0.05) {
+        const throttle = Math.min(1, wishLen);
         wishX /= wishLen;
         wishZ /= wishLen;
-        walkVelocity.x = THREE.MathUtils.lerp(walkVelocity.x, wishX * targetSpeed, Math.min(1, delta * 10));
-        walkVelocity.z = THREE.MathUtils.lerp(walkVelocity.z, wishZ * targetSpeed, Math.min(1, delta * 10));
+        walkVelocity.x = THREE.MathUtils.lerp(walkVelocity.x, wishX * targetSpeed * throttle, Math.min(1, delta * 12));
+        walkVelocity.z = THREE.MathUtils.lerp(walkVelocity.z, wishZ * targetSpeed * throttle, Math.min(1, delta * 12));
         const targetRot = Math.atan2(walkVelocity.x, walkVelocity.z);
         let diff = targetRot - player.root.rotation.y;
         while (diff > Math.PI) diff -= Math.PI * 2;
         while (diff < -Math.PI) diff += Math.PI * 2;
-        player.root.rotation.y += diff * Math.min(1, delta * 12);
+        player.root.rotation.y += diff * Math.min(1, delta * 14);
       } else {
-        walkVelocity.x = THREE.MathUtils.lerp(walkVelocity.x, 0, Math.min(1, delta * 10));
-        walkVelocity.z = THREE.MathUtils.lerp(walkVelocity.z, 0, Math.min(1, delta * 10));
+        walkVelocity.x = THREE.MathUtils.lerp(walkVelocity.x, 0, Math.min(1, delta * 12));
+        walkVelocity.z = THREE.MathUtils.lerp(walkVelocity.z, 0, Math.min(1, delta * 12));
         // Always turn the character smoothly to face the current view direction
         let diff = walkYaw - player.root.rotation.y;
         while (diff > Math.PI) diff -= Math.PI * 2;
@@ -693,13 +885,26 @@ async function init() {
         player.root.rotation.y += diff * Math.min(1, delta * 10);
       }
 
+      // Cosmetic jump arc while keeping physics grounded
+      if (hopOffset > 0 || hopVel > 0) {
+        hopVel -= 15.5 * delta;
+        hopOffset += hopVel * delta;
+        if (hopOffset <= 0) {
+          hopOffset = 0;
+          hopVel = 0;
+        }
+      }
+
       const pos = player.root.position;
       const x = pos.x, z = pos.z;
+      pos.y = baseFloorY;
       world.syncDoors();
       world.move(pos, walkVelocity.x * delta, walkVelocity.z * delta);
+      baseFloorY = pos.y;
       moveSpeed = Math.hypot(pos.x - x, pos.z - z) / Math.max(0.001, delta);
+      pos.y = baseFloorY + hopOffset;
       player.updateAnimation(delta, moveSpeed, elapsed);
-      updateWalkCamera(moveSpeed, elapsed, delta);
+      updateWalkCamera(moveSpeed, elapsed, delta, sprint);
     } else {
       if (camTransition.active) {
         camTransition.t += delta / camTransition.duration;
