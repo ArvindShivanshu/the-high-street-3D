@@ -63,7 +63,7 @@ test('every front and service entrance opens, allows passage, and closes', () =>
       walk(p, 0, -3.65, 1);
       assert.ok(p.z < 2.55, p.toArray().join());
       walk(p, 0, 3.65, 1);
-      assert.ok(p.z > 3.31 && (!y || p.z < 4), p.toArray().join());
+      assert.ok(p.z > 3.31 && (!y || p.z < 4.5), p.toArray().join());
     }
     shut();
     const p = new Vector3(x + 1.04, 0, -4.6);

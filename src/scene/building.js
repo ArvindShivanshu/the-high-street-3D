@@ -14,7 +14,7 @@ export const DIMS = {
   stairWidth: 1.72,         // 5'-8" generous commercial staircase width (was 1.12m)
   galleryWidth: 1.65,       // generous public passage & WC corridor alongside the stair (all 3 floors)
   depth: 20 * FT,           // 6.096 m
-  balconyDepth: 4 * FT,     // 1.219 m cantilever overhang
+  balconyDepth: 5.5 * FT,   // 1.676 m generous cantilever balcony overhang (was 4 ft)
   f1Height: 11 * FT,        // 3.353 m clear
   slabThick: 0.24,          // crisp architectural fascia slab edge (slightly bold for visual clarity)
   f1Top: 11.5 * FT,         // 3.505 m finished floor level 2
