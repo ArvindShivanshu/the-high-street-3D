@@ -961,8 +961,8 @@ export function createBuilding(textures) {
   const balconyZCenter = DIMS.balconyDepth / 2;
   const floorW = stairX0 - xLeft;
   const floorX = (xLeft + stairX0) / 2;
-  // Stop the slab at the stairwell. Inset West edge inside the exterior wall (zRear..zFront) so no concrete stripe cuts the West facade.
-  addBox(groupFloor2, floorW - 0.04, DIMS.slabThick, D, floorX + 0.02, DIMS.f1Top - DIMS.slabThick / 2, 0, matArchConcrete).userData.surface = true;
+  // Stop the slab at the stairwell. Inset West & Rear edges inside the exterior walls so no concrete stripe cuts the facades.
+  addBox(groupFloor2, floorW - 0.04, DIMS.slabThick, D - 0.04, floorX + 0.02, DIMS.f1Top - DIMS.slabThick / 2, 0.02, matArchConcrete).userData.surface = true;
   addBox(groupFloor2, floorW, DIMS.slabThick, DIMS.balconyDepth, floorX, DIMS.f1Top - DIMS.slabThick / 2, zFront + DIMS.balconyDepth / 2, matArchConcrete).userData.surface = true;
   addBox(groupFloor2, xRight - DIMS.wallT - stairX0, DIMS.slabThick + 0.04, stair.back - (zRear + DIMS.wallT), stairX0 + (xRight - DIMS.wallT - stairX0) / 2, DIMS.f1Top - DIMS.slabThick / 2 + 0.02, (stair.back + zRear + DIMS.wallT) / 2, matArchConcrete).userData.surface = true;
   // A level, guarded return leads directly from the top landing to the
@@ -1028,10 +1028,10 @@ export function createBuilding(textures) {
       addBox(groupFloor2, 0.58, DIMS.f2Height, 0.14, px, DIMS.f1Top + DIMS.f2Height / 2, zRear - 0.04, matFlutedWood);
     }
   }
-  // Rear service riser dark louver fins matching Image 7
+  // Rear service riser dark louver fins matching Image 7 (trimmed cleanly to Level 2 height)
   [bayXs[0] + bayW * 0.42, bayXs[2] + bayW * 0.42].forEach((rx) => {
     for (let f = 0; f < 5; f++) {
-      addBox(groupFloor2, 0.025, DIMS.f2Height + 0.6, 0.32, rx - 0.18 + f * 0.09, DIMS.f1Top + DIMS.f2Height / 2, zRear - 0.16, matBlackSteel);
+      addBox(groupFloor2, 0.025, DIMS.f2Height, 0.32, rx - 0.18 + f * 0.09, DIMS.f1Top + DIMS.f2Height / 2, zRear - 0.16, matBlackSteel);
     }
   });
 
@@ -1187,8 +1187,8 @@ export function createBuilding(textures) {
   // HALL / OFFICE — Left Half (Bay 3): Executive Conference / Boardroom
   {
     const bx = bayXs[2];
-    // Full-height fluted walnut feature wall
-    addBox(groupFloor2, bayW - 0.28, DIMS.f2Height - 0.2, 0.12, bx, y2 + (DIMS.f2Height - 0.2) / 2, zRear + 0.32, matFlutedWood);
+    // Fluted walnut feature wall stopped below the rear transom window sill so the window stays open
+    addBox(groupFloor2, bayW - 0.28, 2.44, 0.12, bx, y2 + 1.22, zRear + 0.32, matFlutedWood);
     // Framed abstract artwork on left wall
     const artMesh = new THREE.Mesh(
       new THREE.PlaneGeometry(1.55, 0.95),

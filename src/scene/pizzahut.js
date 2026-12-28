@@ -251,8 +251,8 @@ export function buildFloor3PizzaHut({
   const galleryZ = (galleryEnd + stair.back) / 2;
   const galleryD = galleryEnd - stair.back;
 
-  // Inset West edge of interior slab inside the exterior wall (zRear..zFront) so no concrete stripe cuts the West facade.
-  addBox(groupFloor3, floorW - 0.04, DIMS.slabThick, D, floorX + 0.02, yBase - DIMS.slabThick / 2, 0, matArchConcrete).userData.surface = true;
+  // Inset West & Rear edges of interior slab inside the exterior walls so no concrete stripe cuts the facades.
+  addBox(groupFloor3, floorW - 0.04, DIMS.slabThick, D - 0.04, floorX + 0.02, yBase - DIMS.slabThick / 2, 0.02, matArchConcrete).userData.surface = true;
   addBox(groupFloor3, floorW, DIMS.slabThick, DIMS.balconyDepth, floorX, yBase - DIMS.slabThick / 2, zFront + DIMS.balconyDepth / 2, matArchConcrete).userData.surface = true;
   addBox(groupFloor3, xRight - DIMS.wallT - stairX0, DIMS.slabThick + 0.04, stair.back - (zRear + DIMS.wallT), stairX0 + (xRight - DIMS.wallT - stairX0) / 2, yBase - DIMS.slabThick / 2 + 0.02, (stair.back + zRear + DIMS.wallT) / 2, matArchConcrete).userData.surface = true;
   addBox(groupFloor3, DIMS.galleryWidth, DIMS.slabThick, galleryD, stairX0 + DIMS.galleryWidth / 2, yBase - DIMS.slabThick / 2, galleryZ, matArchConcrete).userData.surface = true;
