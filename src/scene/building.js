@@ -903,11 +903,9 @@ export function createBuilding(textures) {
   addBox(groupFloor2, DIMS.stairWidth, 0.04, DIMS.balconyDepth, stairEdge + DIMS.stairWidth / 2,
     DIMS.f1Top + 0.02, zFront + DIMS.balconyDepth / 2, matTerrazzo).userData.surface = true;
 
-  // Extend front glass balustrade cleanly across the Stair 2 boarding landing to xRight (closes corner gap!)
-  const balWidthFull = xRight - westEdge;
-  const balCenterFull = (westEdge + xRight) / 2;
-  addBox(groupFloor2, balWidthFull, DIMS.balustradeH, 0.04, balCenterFull, stair.upper + DIMS.balustradeH / 2, balFrontZ, matBalustradeGlass, false, false);
-  addBox(groupFloor2, balWidthFull + 0.04, 0.045, 0.07, balCenterFull, stair.upper + DIMS.balustradeH + 0.02, balFrontZ, matBrushedSteel, false, false);
+  // Front glass balustrade runs cleanly from xLeft to stairEdge; the extended East louver grill encloses the stair side!
+  addBox(groupFloor2, balWidth, DIMS.balustradeH, 0.04, balCenter, stair.upper + DIMS.balustradeH / 2, balFrontZ, matBalustradeGlass, false, false);
+  addBox(groupFloor2, balWidth + 0.04, 0.045, 0.07, balCenter, stair.upper + DIMS.balustradeH + 0.02, balFrontZ, matBrushedSteel, false, false);
   // Flush west return balustrade closing the left end of the front balcony (no side wraparound)
   addBox(groupFloor2, 0.04, DIMS.balustradeH, DIMS.balconyDepth - 0.08, xLeft + 0.04, stair.upper + DIMS.balustradeH / 2, zFront + DIMS.balconyDepth / 2 - 0.04, matBalustradeGlass, false, false);
   addBox(groupFloor2, 0.07, 0.045, DIMS.balconyDepth - 0.06, xLeft + 0.04, stair.upper + DIMS.balustradeH + 0.02, zFront + DIMS.balconyDepth / 2 - 0.04, matBrushedSteel, false, false);
@@ -1287,19 +1285,21 @@ export function createBuilding(textures) {
       addBox(layer, 0.04, h, 5.54, stairX0 + 0.1, cy, 0, matFlutedWood);
     }
     const end = zRear + eastSolidLen;
-    for (let i = 0; i <= 23; i++) {
-      addBox(layer, 0.14, h, 0.032, xRight - 0.06, cy, end + i * (zFront - end) / 23, matBlackSteel);
+    const louverEndZ = zFront + DIMS.balconyDepth - 0.04;
+    const eastFinCount = 29;
+    for (let i = 0; i <= eastFinCount; i++) {
+      addBox(layer, 0.14, h, 0.032, xRight - 0.06, cy, end + i * (louverEndZ - end) / eastFinCount, matBlackSteel);
     }
     if (layer === groupFloor2) {
-      // Keep the front stair entrance open on Level 2 so you can walk straight up Stair 2 to Pizza Hut!
       // Clean top horizontal steel header rail tying the east louvers into the Level 3 transition
       addBox(layer, DIMS.stairWidth + 0.04, 0.08, 0.18, stairEdge + DIMS.stairWidth / 2, top - 0.04, zFront - 0.06, matBlackSteel);
+      addBox(layer, 0.18, 0.25, louverEndZ - (zFront - DIMS.balconyDepth * 0.1) + 0.1, xRight - 0.06, top - 0.1, (louverEndZ + zFront - 0.1) / 2, matBlackSteel);
       // Full-height fluted walnut trim pilaster lining the left edge of the staircase bay
       addBox(layer, 0.24, h, 0.24, stairX0 + 0.1, cy, zFront - 0.12, matFlutedWood);
     }
   }
   addBox(groupFloor2, DIMS.stairWidth, 0.25, 0.16, stairEdge + DIMS.stairWidth / 2, DIMS.f1Top - 0.1, zFront - 0.06, matBlackSteel);
-  addBox(groupFloor2, 0.18, 0.25, 2.87, xRight - 0.08, DIMS.f1Top - 0.1, 1.61, matBlackSteel);
+  addBox(groupFloor2, 0.18, 0.25, (zFront + DIMS.balconyDepth) - 0.18, xRight - 0.08, DIMS.f1Top - 0.1, ((zFront + DIMS.balconyDepth) + 0.18) / 2, matBlackSteel);
 
   const rise = stair.upper - 0.2;
   const run = stair.front - stair.back;

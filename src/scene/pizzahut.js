@@ -265,8 +265,9 @@ export function buildFloor3PizzaHut({
     addBox(groupFloor3, 0.012, DIMS.balustradeH, 0.024, sx, y3 + DIMS.balustradeH / 2, balFrontZ + 0.017, matBrushedSteel, false, false);
     addBox(groupFloor3, 0.05, 0.18, 0.08, sx, yBase + 0.09, balFrontZ, matBrushedSteel, false, false);
   }
-  const guardLength = balFrontZ - stair.back;
-  const guardZ = (balFrontZ + stair.back) / 2;
+  // Stairwell guard rail ends cleanly at stair.front (no bar cutting across front balcony!)
+  const guardLength = stair.front - stair.back;
+  const guardZ = (stair.front + stair.back) / 2;
   addBox(groupFloor3, 0.036, DIMS.balustradeH, guardLength, stairEdge - 0.025, y3 + DIMS.balustradeH / 2, guardZ, matBalustradeGlass, false, false);
   addBox(groupFloor3, 0.046, 0.038, guardLength, stairEdge - 0.025, y3 + DIMS.balustradeH, guardZ, matBlackSteel);
 
@@ -328,17 +329,20 @@ export function buildFloor3PizzaHut({
   addBox(groupFloor3, 0.04, h3, 5.54, stairX0 + 0.1, cy3, 0, matFlutedWood);
   addBox(groupFloor3, 0.16, h3, D - 0.4, stairX0, cy3, 0, matPlaster);
   const end = zRear + eastSolidLen;
-  for (let i = 0; i <= 23; i++) {
-    addBox(groupFloor3, 0.14, louvH3, 0.032, xRight - 0.06, louvCY3, end + i * (zFront - end) / 23, matBlackSteel);
+  const louverEndZ = zFront + DIMS.balconyDepth - 0.04;
+  const eastFinCount = 29;
+  for (let i = 0; i <= eastFinCount; i++) {
+    addBox(groupFloor3, 0.14, louvH3, 0.032, xRight - 0.06, louvCY3, end + i * (louverEndZ - end) / eastFinCount, matBlackSteel);
   }
   for (let i = 0; i < 9; i++) {
     addBox(groupFloor3, 0.033, louvH3, 0.14, stairEdge + 0.025 + i * 0.124, louvCY3, zFront - 0.06, matBlackSteel);
   }
-  // Mid-height black horizontal tie beam sealing Level 2→3 transition cleanly on front & east!
+  // Mid-height black horizontal tie beam sealing Level 2→3 transition cleanly on front & extended east side!
   addBox(groupFloor3, DIMS.stairWidth + 0.06, 0.24, 0.18, stairEdge + DIMS.stairWidth / 2, DIMS.roofBottom + 0.06, zFront - 0.06, matBlackSteel);
-  addBox(groupFloor3, 0.18, 0.24, zFront - end + 0.12, xRight - 0.06, DIMS.roofBottom + 0.06, (zFront + end) / 2, matBlackSteel);
+  addBox(groupFloor3, 0.18, 0.24, louverEndZ - end + 0.12, xRight - 0.06, DIMS.roofBottom + 0.06, (louverEndZ + end) / 2, matBlackSteel);
   // Top horizontal header rail tying all louvers into the roof overhang
   addBox(groupFloor3, DIMS.stairWidth + 0.04, 0.08, 0.18, stairEdge + DIMS.stairWidth / 2, roofBottom3 - 0.04, zFront - 0.06, matBlackSteel);
+  addBox(groupFloor3, 0.18, 0.08, louverEndZ - end + 0.12, xRight - 0.06, roofBottom3 - 0.04, (louverEndZ + end) / 2, matBlackSteel);
   addBox(groupFloor3, 0.24, louvH3, 0.24, stairX0 + 0.1, louvCY3, zFront - 0.12, matFlutedWood);
 
   const rise3 = y3 - (DIMS.f1Top + 0.04);
