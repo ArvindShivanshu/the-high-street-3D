@@ -643,8 +643,9 @@ export function createBuilding(textures) {
   const westFrontLen = 2.6;
   const westWoodLen = 1.0;
   const westRearLen = D - westFrontLen - westWoodLen;
-  // Solid travertine section (ground west window removed, extends cleanly to DIMS.f1Top — zero horizontal slab stripe!)
-  addBox(groupGround, DIMS.wallT, DIMS.f1Top, westFrontLen, xLeft + DIMS.wallT / 2, DIMS.f1Top / 2, zFront - westFrontLen / 2, matTravertine);
+  // Solid travertine section (trimmed behind corner pilaster i=0 at zFront - 0.37 — zero coplanar Z-fighting!)
+  const westGroundSolidLen = westFrontLen - 0.37;
+  addBox(groupGround, DIMS.wallT, DIMS.f1Top, westGroundSolidLen, xLeft + DIMS.wallT / 2, DIMS.f1Top / 2, zFront - 0.37 - westGroundSolidLen / 2, matTravertine);
   // Vertical fluted wood strip (protrudes slightly past wall plane for crisp relief)
   addBox(groupGround, DIMS.wallT + 0.08, DIMS.f1Top, westWoodLen, xLeft + DIMS.wallT / 2 - 0.02, DIMS.f1Top / 2, zFront - westFrontLen - westWoodLen / 2, matFlutedWood);
   // Smooth arch concrete section (extends cleanly to DIMS.f1Top — zero horizontal slab stripe!)
@@ -1035,9 +1036,9 @@ export function createBuilding(textures) {
   });
 
   // Left (West) Wall (Level 2)
-  addBox(groupFloor2, DIMS.wallT, 1.0, westFrontLen, xLeft + DIMS.wallT / 2, DIMS.f1Top + 0.5, zFront - westFrontLen / 2, matTravertine);
-  addBox(groupFloor2, DIMS.wallT, DIMS.f2Height - 2.95 + 0.16, westFrontLen, xLeft + DIMS.wallT / 2, DIMS.f1Top + (DIMS.f2Height + 2.95 + 0.16) / 2, zFront - westFrontLen / 2, matTravertine);
-  addBox(groupFloor2, DIMS.wallT, 1.95, 0.48, xLeft + DIMS.wallT / 2, DIMS.f1Top + 1.97, zFront - 0.24, matTravertine);
+  addBox(groupFloor2, DIMS.wallT, 1.0, westFrontLen - 0.37, xLeft + DIMS.wallT / 2, DIMS.f1Top + 0.5, zFront - 0.37 - (westFrontLen - 0.37) / 2, matTravertine);
+  addBox(groupFloor2, DIMS.wallT, DIMS.f2Height - 2.95 + 0.16, westFrontLen - 0.37, xLeft + DIMS.wallT / 2, DIMS.f1Top + (DIMS.f2Height + 2.95 + 0.16) / 2, zFront - 0.37 - (westFrontLen - 0.37) / 2, matTravertine);
+  addBox(groupFloor2, DIMS.wallT, 1.95, 0.11, xLeft + DIMS.wallT / 2, DIMS.f1Top + 1.97, zFront - 0.425, matTravertine);
   addBox(groupFloor2, DIMS.wallT, 1.95, 0.48, xLeft + DIMS.wallT / 2, DIMS.f1Top + 1.97, zFront - westFrontLen + 0.24, matTravertine);
   const westWin2 = addWindowUnit(groupFloor2, westFrontLen - 0.96, 1.95, xLeft + 0.08, DIMS.f1Top + 1.97, zFront - westFrontLen / 2, matBlackSteel, matGlass, false, true);
   westWin2.rotation.y = Math.PI / 2;
