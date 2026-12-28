@@ -1678,9 +1678,11 @@ export function createBuilding(textures) {
   [-1.75, -0.58, 0.58, 1.75].forEach((rz) => {
     for (let p = 0; p < 5; p++) {
       const px = arrayX - 3.0 + p * 1.48;
-      // Aluminum support rack legs
-      addBox(groupRoof, 0.06, 0.32, 0.06, px - 0.45, DIMS.roofTop + 0.24, rz - 0.26, matBrushedSteel);
-      addBox(groupRoof, 0.06, 0.14, 0.06, px - 0.45, DIMS.roofTop + 0.15, rz + 0.26, matBrushedSteel);
+      // Aluminum support rack legs (all 4 corners — 2 tall rear legs + 2 short front legs)
+      for (const side of [-1, 1]) {
+        addBox(groupRoof, 0.06, 0.32, 0.06, px + side * 0.45, DIMS.roofTop + 0.24, rz - 0.26, matBrushedSteel);
+        addBox(groupRoof, 0.06, 0.14, 0.06, px + side * 0.45, DIMS.roofTop + 0.15, rz + 0.26, matBrushedSteel);
+      }
       // Angled PV module
       const panel = addBox(groupRoof, 1.38, 0.045, 0.84, px, DIMS.roofTop + 0.32, rz, matSolar, true, true);
       panel.rotation.x = 0.28;
