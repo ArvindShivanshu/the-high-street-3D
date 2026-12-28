@@ -1726,7 +1726,7 @@ export function createBuilding(textures) {
   });
 
   function setCutawayMode(mode) {
-    groupGround.visible = mode !== 'floor2' && mode !== 'floor3';
+    groupGround.visible = mode !== 'floor3';
     groupFloor2.visible = mode !== 'floor1';
     groupFloor3.visible = mode === 'full' || mode === 'rooftop' || mode === 'floor3' || mode === 'section';
     groupRoof.visible = mode === 'full' || mode === 'rooftop' || mode === 'section';
