@@ -1624,21 +1624,26 @@ export function createBuilding(textures) {
   addBox(groupRoof, 1.38, pH - 0.065, 0.336, buildCX + signFasciaW / 2 + 0.69, pY - 0.0325, zFront - 0.16, matFlutedWood);
 
   // Raised center signage fascia box ("THE HIGH STREET") brought forward independently of the parapet wings
+  // Start cleanly ON TOP of the concrete roof slab (DIMS.roofBottom + 0.22) to eliminate front-edge Z-fighting!
+  const roofSlabTop = DIMS.roofBottom + 0.22;
   const signBoxH = pH + 0.34;
+  const signTop = DIMS.roofTop + signBoxH;
+  const signDrawH = signTop - roofSlabTop;
   const signFwd = DIMS.balconyDepth - 0.05;
-  addBox(groupRoof, signFasciaW, signBoxH, 0.42, buildCX, DIMS.roofTop + signBoxH / 2, zFront - 0.12 + signFwd, matCharcoal, true, true);
+  addBox(groupRoof, signFasciaW, signDrawH, 0.42, buildCX, roofSlabTop + signDrawH / 2, zFront - 0.12 + signFwd, matCharcoal, true, true);
   // Subtle metallic trim cap flush with sign fascia box
-  addBox(groupRoof, signFasciaW, 0.06, 0.42, buildCX, DIMS.roofTop + signBoxH + 0.03, zFront - 0.12 + signFwd, matBlackSteel);
+  addBox(groupRoof, signFasciaW, 0.06, 0.42, buildCX, signTop + 0.03, zFront - 0.12 + signFwd, matBlackSteel);
 
   for (let i = -8; i <= 8; i++) {
     const x = buildCX + i * 0.94;
     const raised = Math.abs(x - buildCX) < signFasciaW / 2;
     if (!raised && Math.abs(x - buildCX) < 6.35) continue;
-    addBox(groupRoof, 0.012, raised ? signBoxH : pH, 0.012, x,
-      DIMS.roofTop + (raised ? signBoxH : pH) / 2, zFront + (raised ? 0.09 + signFwd : 0), matBlackSteel);
+    addBox(groupRoof, 0.012, raised ? signDrawH : pH, 0.012, x,
+      raised ? roofSlabTop + signDrawH / 2 : DIMS.roofTop + pH / 2,
+      zFront + (raised ? 0.096 + signFwd : 0), matBlackSteel);
   }
   for (const side of [-1, 1]) {
-    addBox(groupRoof, 0.078, signBoxH + 0.06, 0.075, buildCX + side * (signFasciaW / 2 - 0.039), DIMS.roofTop + (signBoxH + 0.06) / 2, zFront + 0.0525 + signFwd, matBlackSteel);
+    addBox(groupRoof, 0.078, signDrawH + 0.06, 0.075, buildCX + side * (signFasciaW / 2 - 0.039), roofSlabTop + (signDrawH + 0.06) / 2, zFront + 0.058 + signFwd, matBlackSteel);
     addBox(groupRoof, wingW, 0.065, 0.34, buildCX + side * (W - wingW) / 2, pY + pH / 2 - 0.0325, zFront - 0.16, matBlackSteel);
     // Side return parapet walls closing the gap cleanly between the forward sign fascia board and front parapet wings
     const retStartZ = zFront - 0.32;
