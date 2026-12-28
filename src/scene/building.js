@@ -1285,8 +1285,8 @@ export function createBuilding(textures) {
       addBox(layer, 0.04, h, 5.54, stairX0 + 0.1, cy, 0, matFlutedWood);
     }
     const end = zRear + eastSolidLen;
-    const louverEndZ = zFront + DIMS.balconyDepth - 0.04;
-    const eastFinCount = 29;
+    const louverEndZ = layer === groupGround ? zFront : zFront + DIMS.balconyDepth - 0.04;
+    const eastFinCount = layer === groupGround ? 23 : 29;
     for (let i = 0; i <= eastFinCount; i++) {
       addBox(layer, 0.14, h, 0.032, xRight - 0.06, cy, end + i * (louverEndZ - end) / eastFinCount, matBlackSteel);
     }
