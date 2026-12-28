@@ -112,9 +112,9 @@ export function buildReflectedCeilings({
   addBox(groupGround, 2.4, 0.025, 0.05, bayXs[1], yC1 - 0.015, zRear + 0.42, matWarmLED);
   addBox(groupGround, 2.2, 0.025, 0.05, bayXs[3], yC1 - 0.015, zRear + 0.42, matWarmLED);
 
-  // Ground Floor W.C. exhaust fan (EF) & corridor emergency exit light (EM)
+  // Ground Floor W.C. exhaust fan (EF) & corridor emergency exit light (EM tucked cleanly inside ceiling)
   addExhaustFan(groupGround, stairX0 + 1.35, yC1, -2.2, matMarbleWhite, matDarkVent);
-  addRoundDownlight(groupGround, stair.galleryX, yC1, 2.45, matBlackSteel, matEmergency, 0.062);
+  addRoundDownlight(groupGround, stair.galleryX, yC1, 1.85, matBlackSteel, matEmergency, 0.062);
 
   // Front Entrance Promenade soffit downlights (9 evenly spaced circular DLs under Level 2 overhang!)
   const promZ = zFront + DIMS.balconyDepth * 0.5;

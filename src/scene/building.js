@@ -897,9 +897,11 @@ export function createBuilding(textures) {
   }
   addBox(groupFloor2, floorW - 0.15, 0.04, D - 0.3, floorX + 0.075, DIMS.f1Top + 0.02, 0, matTerrazzo, false, true).userData.surface = true;
 
-  // Continuous frameless glass balustrade (3'-6" tall) + brushed steel spigots & top rail
-  addBox(groupFloor2, balWidth, DIMS.balustradeH, 0.04, balCenter, stair.upper + DIMS.balustradeH / 2, balFrontZ, matBalustradeGlass, false, false);
-  addBox(groupFloor2, balWidth + 0.04, 0.045, 0.07, balCenter, stair.upper + DIMS.balustradeH + 0.02, balFrontZ, matBrushedSteel, false, false);
+  // Extend front glass balustrade cleanly across the Stair 2 boarding landing to xRight (closes corner gap!)
+  const balWidthFull = xRight - westEdge;
+  const balCenterFull = (westEdge + xRight) / 2;
+  addBox(groupFloor2, balWidthFull, DIMS.balustradeH, 0.04, balCenterFull, stair.upper + DIMS.balustradeH / 2, balFrontZ, matBalustradeGlass, false, false);
+  addBox(groupFloor2, balWidthFull + 0.04, 0.045, 0.07, balCenterFull, stair.upper + DIMS.balustradeH + 0.02, balFrontZ, matBrushedSteel, false, false);
   // Flush west return balustrade closing the left end of the front balcony (no side wraparound)
   addBox(groupFloor2, 0.04, DIMS.balustradeH, DIMS.balconyDepth - 0.08, xLeft + 0.04, stair.upper + DIMS.balustradeH / 2, zFront + DIMS.balconyDepth / 2 - 0.04, matBalustradeGlass, false, false);
   addBox(groupFloor2, 0.07, 0.045, DIMS.balconyDepth - 0.06, xLeft + 0.04, stair.upper + DIMS.balustradeH + 0.02, zFront + DIMS.balconyDepth / 2 - 0.04, matBrushedSteel, false, false);
