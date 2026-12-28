@@ -644,12 +644,17 @@ async function init() {
     building.update(delta, elapsed, walkMode ? player.root.position : null);
     let moveSpeed = 0;
     if (walkMode) {
+      // ArrowLeft / ArrowRight smoothly rotate the direction of view
+      const turnSpeed = 1.95;
+      if (keys['ArrowLeft']) walkYaw += turnSpeed * delta;
+      if (keys['ArrowRight']) walkYaw -= turnSpeed * delta;
+
       let forwardInput = 0;
       let strafeInput = 0;
       if (keys['KeyW'] || keys['ArrowUp']) forwardInput += 1;
       if (keys['KeyS'] || keys['ArrowDown']) forwardInput -= 1;
-      if (keys['KeyA'] || keys['ArrowLeft']) strafeInput -= 1;
-      if (keys['KeyD'] || keys['ArrowRight']) strafeInput += 1;
+      if (keys['KeyA']) strafeInput -= 1;
+      if (keys['KeyD']) strafeInput += 1;
 
       const sprint = keys['ShiftLeft'] || keys['ShiftRight'];
       const targetSpeed = sprint ? 3.65 : 1.68;
