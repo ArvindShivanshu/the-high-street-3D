@@ -1084,6 +1084,8 @@ export function createBuilding(textures) {
   addBox(groupFloor2, floorW, 0.04, DIMS.balconyDepth, floorX,
     DIMS.f1Top + 0.02, zFront + DIMS.balconyDepth / 2, matTerrazzo).userData.surface = true;
   addBox(groupFloor2, balWidth - 0.4, 0.024, 0.05, balCenter, DIMS.f1Top - DIMS.slabThick - 0.01, balFrontZ - 0.08, matWarmLED, false, false);
+  const balSideLedLen2 = balFrontZ - 0.08 - zFront + 0.025;
+  addBox(groupFloor2, 0.05, 0.024, balSideLedLen2, balCenter - (balWidth - 0.4) / 2 + 0.025, DIMS.f1Top - DIMS.slabThick - 0.01, zFront + balSideLedLen2 / 2, matWarmLED, false, false);
   // Leave z = stair.front..balFrontZ open so you can step smoothly onto Stair 2 (up to Pizza Hut Level 3)
   const guardLength = stair.front - stair.back;
   const guardZ = (stair.front + stair.back) / 2;
