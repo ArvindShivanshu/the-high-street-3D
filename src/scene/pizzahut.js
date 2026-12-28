@@ -358,6 +358,15 @@ export function buildFloor3PizzaHut({
     addBox(groupFloor3, 0.97, 0.026, tread3 + 0.02, stair.flightX, DIMS.f1Top + sh + 0.05, sz, matTravertine).userData.surface = true;
     if (i % 2 === 0) addBox(groupFloor3, 0.045, 0.05, 0.095, stairEdge + 0.025, DIMS.f1Top + sh + 0.22, sz, matWarmLED, false, false);
   }
+  // Matching wall-mounted brushed steel handrail + 6 standoff brackets along Stair 2 (same as Stair 1!)
+  const rail3 = addCyl(groupFloor3, 0.025, 0.025, Math.hypot(run3, rise3), 12, stairEdge + 0.09, DIMS.f1Top + 1.0 + rise3 / 2, (stair.front + stair.back) / 2, matBrushedSteel);
+  rail3.rotation.x = -Math.atan2(run3, rise3);
+  rail3.userData.decorative = true;
+  for (let i = 0; i < 6; i++) {
+    const t = (i + 0.5) / 6;
+    const br = addBox(groupFloor3, 0.114, 0.02, 0.03, stairEdge + 0.035, DIMS.f1Top + 1.0 + rise3 * t, stair.front - run3 * t, matBrushedSteel);
+    br.userData.decorative = true;
+  }
 
   // =========================================================================
   // 3. SHEET A-104 DINING AREA (30'-0" x 19'-0") — BOOTHS, 4-TOPS, 2-TOP, HOST & BEVERAGE
