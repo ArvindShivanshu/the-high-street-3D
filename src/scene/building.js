@@ -446,7 +446,7 @@ export function createBuilding(textures) {
   const rearWinTop = 3.12;
   const rearDoorH = 2.15;
   const rearDoorW = 0.92;
-  addBox(groupGround, stairX0 - xLeft, DIMS.f1Top - rearWinTop, DIMS.wallT, (stairX0 + xLeft) / 2, (DIMS.f1Top + rearWinTop) / 2, zRear + DIMS.wallT / 2, matArchConcrete);
+  addBox(groupGround, stairX0 - (xLeft + DIMS.wallT), DIMS.f1Top - rearWinTop, DIMS.wallT, (stairX0 + xLeft + DIMS.wallT) / 2, (DIMS.f1Top + rearWinTop) / 2, zRear + DIMS.wallT / 2, matArchConcrete);
 
   // Rear horizontal ribbon clerestory windows for each shop
   for (let i = 0; i < 4; i++) {
@@ -458,7 +458,7 @@ export function createBuilding(textures) {
     }
     // A real opening through the rear wall with a surface-mounted sliding panel.
     const dx = bayXs[i] + 1.04;
-    const lo = i === 0 ? xLeft : bayXs[i] - bayW / 2;
+    const lo = i === 0 ? xLeft + DIMS.wallT : bayXs[i] - bayW / 2;
     const hi = bayXs[i] + bayW / 2;
     const a = dx - rearDoorW / 2, b = dx + rearDoorW / 2;
     for (const [start, end] of [[lo, a], [b, hi]]) {
@@ -573,8 +573,10 @@ export function createBuilding(textures) {
   const eastWin1 = addWindowUnit(groupGround, eastSolidLen - 1.44, 1.6, xRight - 0.08, 1.85, zRear + eastSolidLen / 2, matBlackSteel, matGlass, false, true);
   eastWin1.rotation.y = Math.PI / 2;
 
-  // Rear closure behind staircase core
-  addBox(groupGround, xRight - stairX0, DIMS.f1Top, DIMS.wallT, stairCenterX, DIMS.f1Top / 2, zRear + DIMS.wallT / 2, matBoardConcrete);
+  // Rear closure behind staircase core (trimmed to inner face of East wall — no corner Z-fighting)
+  const rearStairW = xRight - DIMS.wallT - stairX0;
+  const rearStairCX = stairX0 + rearStairW / 2;
+  addBox(groupGround, rearStairW, DIMS.f1Top, DIMS.wallT, rearStairCX, DIMS.f1Top / 2, zRear + DIMS.wallT / 2, matBoardConcrete);
 
   // Front Travertine Pilasters & Fluted Wood Transoms (Ground Floor)
   for (let i = 0; i <= 4; i++) {
@@ -601,8 +603,8 @@ export function createBuilding(textures) {
       addBox(groupGround, 0.16, 0.94, 1.2, wx, 2.81, -2.26, matArchConcrete);
     } else addBox(groupGround, 0.16, 3.08, D - 0.4, wx, 1.74, 0, matPlaster);
   }
-  // Ground Floor WC enclosure wall & upgraded fixtures (matching 02-ground-floor-cutaway.jpg)
-  addBox(groupGround, xRight - stairX0, 3.08, 0.14, stairCenterX, 1.74, -1.56, matStucco);
+  // Ground Floor WC enclosure wall & upgraded fixtures (trimmed to inner face of East wall so it doesn't poke through the window)
+  addBox(groupGround, rearStairW, 3.08, 0.14, rearStairCX, 1.74, -1.56, matStucco);
   // Tiled WC floor & grey stone feature wall behind toilet
   const matWcTile = new THREE.MeshStandardMaterial({ color: '#9a9e9e', roughness: 0.48, metalness: 0.06 });
   addBox(groupGround, xRight - stairX0 - 0.18, 0.02, 1.24, stairCenterX, 0.195, -2.24, matWcTile, false, true);
@@ -853,7 +855,7 @@ export function createBuilding(textures) {
   const floorX = (xLeft + stairX0) / 2;
   // Stop the slab at the stairwell. The landing returns along the rear wall.
   addBox(groupFloor2, floorW, DIMS.slabThick, D + DIMS.balconyDepth, floorX, DIMS.f1Top - DIMS.slabThick / 2, balconyZCenter, matArchConcrete).userData.surface = true;
-  addBox(groupFloor2, xRight - stairX0, DIMS.slabThick + 0.04, stair.back - zRear, stairCenterX, DIMS.f1Top - DIMS.slabThick / 2 + 0.02, (stair.back + zRear) / 2, matArchConcrete).userData.surface = true;
+  addBox(groupFloor2, xRight - DIMS.wallT - stairX0, DIMS.slabThick + 0.04, stair.back - (zRear + DIMS.wallT), stairX0 + (xRight - DIMS.wallT - stairX0) / 2, DIMS.f1Top - DIMS.slabThick / 2 + 0.02, (stair.back + zRear + DIMS.wallT) / 2, matArchConcrete).userData.surface = true;
   // A level, guarded return leads directly from the top landing to the
   // continuous front balcony, outside the full-height tenancy wall.
   const balFrontZ = zFront + DIMS.balconyDepth - 0.1;
@@ -912,8 +914,10 @@ export function createBuilding(textures) {
   // Rear structural wall (Level 2) with high transom clerestory windows
   const r2WinBot = DIMS.f1Top + 2.48;
   const r2WinTop = DIMS.f1Top + 3.08;
-  addBox(groupFloor2, floorW, r2WinBot - DIMS.f1Top, DIMS.wallT, floorX, (r2WinBot + DIMS.f1Top) / 2, zRear + DIMS.wallT / 2, matStucco);
-  addBox(groupFloor2, floorW, DIMS.roofBottom - r2WinTop, DIMS.wallT, floorX, (DIMS.roofBottom + r2WinTop) / 2, zRear + DIMS.wallT / 2, matArchConcrete);
+  const r2RearW = floorW - DIMS.wallT;
+  const r2RearCX = xLeft + DIMS.wallT + r2RearW / 2;
+  addBox(groupFloor2, r2RearW, r2WinBot - DIMS.f1Top, DIMS.wallT, r2RearCX, (r2WinBot + DIMS.f1Top) / 2, zRear + DIMS.wallT / 2, matStucco);
+  addBox(groupFloor2, r2RearW, DIMS.roofBottom - r2WinTop, DIMS.wallT, r2RearCX, (DIMS.roofBottom + r2WinTop) / 2, zRear + DIMS.wallT / 2, matArchConcrete);
   for (let i = 0; i < 4; i++) {
     addWindowUnit(groupFloor2, bayW - 0.55, r2WinTop - r2WinBot, bayXs[i], (r2WinBot + r2WinTop) / 2, zRear + 0.1, matBlackSteel, matGlass, false, true);
     if (i < 3) {
@@ -945,7 +949,7 @@ export function createBuilding(textures) {
   addBox(groupFloor2, DIMS.wallT, 1.65, 0.72, xRight - DIMS.wallT / 2, DIMS.f1Top + 1.82, zRear + eastSolidLen - 0.36, matBoardConcrete);
   const eastWin2 = addWindowUnit(groupFloor2, eastSolidLen - 1.44, 1.65, xRight - 0.08, DIMS.f1Top + 1.82, zRear + eastSolidLen / 2, matBlackSteel, matGlass, false, true);
   eastWin2.rotation.y = Math.PI / 2;
-  addBox(groupFloor2, xRight - stairX0, DIMS.f2Height, DIMS.wallT, stairCenterX, DIMS.f1Top + DIMS.f2Height / 2, zRear + DIMS.wallT / 2, matBoardConcrete);
+  addBox(groupFloor2, rearStairW, DIMS.f2Height, DIMS.wallT, rearStairCX, DIMS.f1Top + DIMS.f2Height / 2, zRear + DIMS.wallT / 2, matBoardConcrete);
 
   // Front Travertine Pilasters & Glazing (Level 2)
   for (let i = 0; i <= 4; i++) {
