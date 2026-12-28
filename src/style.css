@@ -55,10 +55,10 @@ body.walk-mode #btn-reset-cam {
   display: none;
 }
 .walk-exit-btn {
-  display: none;
+  display: none !important;
 }
 body.walk-mode .walk-exit-btn {
-  display: inline-flex;
+  display: inline-flex !important;
 }
 body.walk-mode .walk-exit-btn span {
   display: inline;
@@ -665,6 +665,10 @@ body.ui-hidden .hud-top-actions, body.ui-hidden .walk-hud { display: none; }
 }
 
 @media (hover: none), (pointer: coarse), (max-width: 820px) {
+  #btn-toggle-ui,
+  #btn-auto-orbit {
+    display: none;
+  }
   .walk-hint-desktop {
     display: none;
   }
