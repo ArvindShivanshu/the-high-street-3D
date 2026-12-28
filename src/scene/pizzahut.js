@@ -432,9 +432,12 @@ export function buildFloor3PizzaHut({
   const dCX = (dLeft + diningEndX) / 2;
   const dW = diningEndX - dLeft;
 
-  // Exposed red brick accent walls (Rear & West) + neon Pizza Hut hat silhouettes
+  // Exposed red brick accent walls (Rear & West — trimmed behind westWin3 so the window opens cleanly into Dining!)
   addBox(groupFloor3, dW, h3 - 0.85, 0.08, dCX, y3 + (h3 - 0.85) / 2, zRear + 0.28, matBrickWall);
-  addBox(groupFloor3, 0.08, h3 - 0.3, D - 0.55, dLeft, y3 + (h3 - 0.3) / 2, 0, matBrickWall);
+  const westBrickRearZ = zRear + 0.28;
+  const westBrickFrontZ = zFront - westFrontLen + 0.05;
+  const westBrickLen = westBrickFrontZ - westBrickRearZ;
+  addBox(groupFloor3, 0.08, h3 - 0.3, westBrickLen, dLeft, y3 + (h3 - 0.3) / 2, (westBrickRearZ + westBrickFrontZ) / 2, matBrickWall);
 
   const hatTex = makeNeonHatTexture();
   const hatMat = new THREE.MeshBasicMaterial({ map: hatTex, transparent: true, depthWrite: false });
