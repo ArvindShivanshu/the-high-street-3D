@@ -249,7 +249,6 @@ export function createSite(textures) {
     root.add(g);
   }
   block(-22, -14.8, 0, 3, 6, ctxStone);
-  block(-6, -24, 0, 2, 6, ctxBrick);
   block(15.5, -21, 0, 3, 6, ctxStone);
   for (const side of [-1, 1]) {
     block(29 * side, -4, -side * Math.PI / 2, 3, 6, ctxBrick);

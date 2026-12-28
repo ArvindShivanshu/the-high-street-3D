@@ -20,45 +20,43 @@ An interactive Three.js 3D architectural visualization of **THE HIGH STREET**, a
 
 ---
 
-## Screenshots & Reference Gallery
+## Live 3D Screenshots
 
-### Hero & Exterior Elevations
+Captured directly from the running interactive Three.js app at `1280×720`:
 
-| Front Hero 3/4 (Dusk) | 3-Storey Pizza Hut Hero |
+### Exterior & Elevations
+
+| Hero 3/4 (Blue Hour Dusk) | Front Elevation |
 | :---: | :---: |
-| ![Front Hero 3/4 Dusk](user/01-front-hero-3-4-dusk.jpg) | ![3-Storey Pizza Hut Hero](user/13-3storey-pizza-hut-hero.jpg) |
+| ![Live Hero 3/4](screenshots/01-hero-3-4.jpg) | ![Live Front Elevation](screenshots/02-front-elevation.jpg) |
 
-| Front Elevation (Dusk) | Rear Service Elevation |
+| East Stair Side | West Side |
 | :---: | :---: |
-| ![Front Elevation Dusk](user/04-front-elevation-dusk.jpg) | ![Rear Service Elevation](user/07-rear-service-elevation.jpg) |
+| ![Live East Stair Side](screenshots/03-stair-side-east.jpg) | ![Live West Side](screenshots/04-west-side.jpg) |
 
-| East Side Staircase | West Side Elevation |
+| Rear Service Court | Rooftop Solar & MEP |
 | :---: | :---: |
-| ![East Side Staircase](user/05-east-side-staircase.jpg) | ![West Side Elevation](user/06-west-side-elevation.jpg) |
+| ![Live Rear Service Court](screenshots/05-rear-court.jpg) | ![Live Rooftop Solar & MEP](screenshots/06-rooftop-solar-mep.jpg) |
 
 ---
 
-### Floor Cutaways & Interiors
+### Floor Cutaways, Section & Walk Mode
 
-| Ground Floor Cutaway | First Floor Cutaway |
+| Ground Floor Plan | First Floor Plan |
 | :---: | :---: |
-| ![Ground Floor Cutaway](user/02-ground-floor-cutaway.jpg) | ![First Floor Cutaway](user/03-first-floor-cutaway.jpg) |
+| ![Live Ground Floor Plan](screenshots/07-ground-floor-plan.jpg) | ![Live First Floor Plan](screenshots/08-first-floor-plan.jpg) |
 
-| Pizza Hut Floor Cutaway (L3) | Pizza Hut Interior |
+| Pizza Hut (Floor 3) | Cross Section Cutaway |
 | :---: | :---: |
-| ![Pizza Hut Floor Cutaway](user/14-pizza-hut-floor-cutaway.jpg) | ![Pizza Hut Interior](user/17-pizza-hut-interior.jpg) |
+| ![Live Pizza Hut Floor 3](screenshots/09-pizza-hut-l3.jpg) | ![Live Cross Section Cutaway](screenshots/10-section-cutaway.jpg) |
 
-| Rooftop Solar & MEP | Cross Section Render |
-| :---: | :---: |
-| ![Rooftop Solar & MEP](user/08-rooftop-solar-mep.jpg) | ![Cross Section Render](user/09-cross-section-render.jpg) |
-
-| 3-Storey Staircase Section |
+| Interactive Walk Mode |
 | :---: |
-| ![3-Storey Staircase Section](user/15-3storey-staircase-section.jpg) |
+| ![Live Walk Mode](screenshots/11-walk-mode.jpg) |
 
 ---
 
-### Architectural Blueprints & RCP Sheets
+## Reference Renders & Architectural Blueprints
 
 | Floor Plans (A-101) | Elevations (A-201) |
 | :---: | :---: |

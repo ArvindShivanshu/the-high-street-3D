@@ -1609,6 +1609,7 @@ export function createBuilding(textures) {
   const sideLedLen = roofLedZ - sideLedStartZ;
   addBox(groupRoof, 0.045, 0.024, sideLedLen, roofLedLeftX + 0.022, DIMS.roofBottom - 0.015, sideLedStartZ + sideLedLen / 2, matWarmLED, false, false);
   addBox(groupRoof, 0.045, 0.024, sideLedLen, roofLedRightX - 0.022, DIMS.roofBottom - 0.015, sideLedStartZ + sideLedLen / 2, matWarmLED, false, false);
+  addBox(groupRoof, W - 0.52, 0.032, 0.065, buildCX, DIMS.roofBottom - 0.018, roofLedZ, matWarmLED, false, false);
 
   // Dark charcoal parapet walls around roof perimeter
   const pH = DIMS.parapetHeight;
