@@ -47,6 +47,23 @@ body.walk-mode #canvas-container:active {
   cursor: none;
 }
 
+/* In Walk Mode hide Walk, Studio, Orbit, and Reset buttons; show only Exit */
+body.walk-mode #btn-walk-mode,
+body.walk-mode #btn-toggle-ui,
+body.walk-mode #btn-auto-orbit,
+body.walk-mode #btn-reset-cam {
+  display: none;
+}
+.walk-exit-btn {
+  display: none;
+}
+body.walk-mode .walk-exit-btn {
+  display: inline-flex;
+}
+body.walk-mode .walk-exit-btn span {
+  display: inline;
+}
+
 /* Loading Screen */
 #loader {
   position: fixed;

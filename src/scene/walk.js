@@ -28,6 +28,8 @@ export function createWalkWorld(building, site) {
   const stair = building.stair;
   const { front, back, left, right, upper } = stair;
 
+  const level3 = upper + (upper - 0.04); // 7.050 m (Pizza Hut Level 3)
+
   // Bake world bounds once before static geometry is batched for rendering.
   // Keep only the moving panels live. Frames, fixed panes and furniture stay solid.
   function collect(object) {
@@ -42,7 +44,7 @@ export function createWalkWorld(building, site) {
     if (object.isMesh) {
       const box = new THREE.Box3().setFromObject(object);
       const size = box.getSize(new THREE.Vector3());
-      if (box.min.y > upper + 2.9 || box.max.y < 0.1) return;
+      if (box.min.y > level3 + 2.9 || box.max.y < 0.1) return;
       if (Math.max(size.x, size.y, size.z) < 0.24) return;
       cameraBoxes.push(box);
       if (!object.userData.surface && box.max.y > 0.27) obstacles.push(box);
@@ -60,8 +62,6 @@ export function createWalkWorld(building, site) {
     }
   }
   syncDoors();
-
-  const level3 = upper + (upper - 0.04); // 7.050 m (Pizza Hut Level 3)
 
   function elevation(x, z, y) {
     if (x >= left && x <= right && z <= front && z >= back) {

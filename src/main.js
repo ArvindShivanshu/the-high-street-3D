@@ -463,6 +463,7 @@ async function init() {
 
   // ---- Walk Mode Controls ----
   const walkBtn = document.getElementById('btn-walk-mode');
+  const walkExitBtn = document.getElementById('btn-walk-exit');
   const walkHud = document.getElementById('walk-hud');
   const walkBadge = document.getElementById('walk-badge');
   const walkViewBtn = document.getElementById('btn-walk-view');
@@ -492,6 +493,7 @@ async function init() {
     controls.enabled = !walkMode;
     camTransition.active = false;
     if (walkBtn) walkBtn.classList.toggle('active', walkMode);
+    if (walkExitBtn) walkExitBtn.hidden = !walkMode;
     if (walkHud) walkHud.hidden = !walkMode;
     if (touchControls) touchControls.hidden = !walkMode;
     cameraDock.hidden = walkMode;
@@ -533,6 +535,7 @@ async function init() {
   }
 
   if (walkBtn) walkBtn.addEventListener('click', () => setWalkMode(!walkMode));
+  if (walkExitBtn) walkExitBtn.addEventListener('click', () => setWalkMode(false));
   if (walkViewBtn) walkViewBtn.addEventListener('click', toggleFirstPerson);
 
   function updateWalkCamera(speed = 0, elapsed = 0, dt = 0, sprinting = false) {

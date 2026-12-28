@@ -51,13 +51,16 @@
       <button class="chip-btn" id="btn-reset-cam" title="Reset Camera (R)">
         <span data-lucide="rotate-ccw"></span>
       </button>
+      <button class="chip-btn walk-exit-btn" id="btn-walk-exit" title="Exit Walk Mode (Esc)" hidden>
+        <span data-lucide="x"></span>
+        <span>Exit</span>
+      </button>
     </div>
 
     <!-- Walk Mode Hint Pill (shown only in Walk Mode) -->
     <div class="walk-hud" id="walk-hud" hidden>
       <span class="walk-badge" id="walk-badge">WALK MODE</span>
       <span class="walk-hint-desktop"><kbd>WASD</kbd> Move &nbsp;·&nbsp; <kbd>Shift</kbd> Run &nbsp;·&nbsp; <kbd>Q</kbd> Auto-Run &nbsp;·&nbsp; <kbd>Space</kbd> Jump &nbsp;·&nbsp; <kbd>V</kbd> View &nbsp;·&nbsp; <kbd>Esc</kbd> Exit</span>
-      <button class="walk-toggle-view" id="btn-walk-view">3rd Person</button>
     </div>
 
     <!-- Mobile / Touch Walk Controls (shown on touch devices in Walk Mode) -->
