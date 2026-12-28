@@ -1640,7 +1640,7 @@ export function createBuilding(textures) {
     addBox(groupRoof, 0.078, signBoxH + 0.06, 0.075, buildCX + side * (signFasciaW / 2 - 0.039), DIMS.roofTop + (signBoxH + 0.06) / 2, zFront + 0.0525 + signFwd, matBlackSteel);
     addBox(groupRoof, wingW, 0.065, 0.32, buildCX + side * (W - wingW) / 2, pY + pH / 2 - 0.0325, zFront - 0.16, matBlackSteel);
     // Side return parapet walls closing the gap cleanly between the forward sign fascia board and front parapet wings
-    const retStartZ = zFront - 0.16;
+    const retStartZ = zFront - 0.32;
     const retEndZ = zFront - 0.12 + signFwd - 0.18;
     const retLen = retEndZ - retStartZ;
     if (retLen > 0.05) {
