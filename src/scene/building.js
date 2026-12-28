@@ -594,17 +594,24 @@ export function createBuilding(textures) {
     const x = xLeft + DIMS.wallT + i * bayW;
     addPottedPlant(groupGround, x, 0, zFront + 0.36, i % 2 ? 0.87 : 1.06, matPotDark);
   }
-  // Interior dividing walls (Ground Floor: Shops 1-4 + Stair/WC)
+  // Interior dividing walls (Ground Floor: Shops 1-4 + Public WC Corridor)
   for (let i = 1; i <= 4; i++) {
     const wx = xLeft + DIMS.wallT + i * bayW;
-    if (i === 4) {
-      // WC access from the fourth shop, under the upper stair landing.
-      addBox(groupGround, 0.16, 3.08, 4.46, wx, 1.74, 0.54, matArchConcrete);
-      addBox(groupGround, 0.16, 0.94, 1.2, wx, 2.81, -2.26, matArchConcrete);
-    } else addBox(groupGround, 0.16, 3.08, D - 0.4, wx, 1.74, 0, matPlaster);
+    addBox(groupGround, 0.16, 3.08, D - 0.4, wx, 1.74, 0, i === 4 ? matArchConcrete : matPlaster);
   }
-  // Ground Floor WC enclosure wall & upgraded fixtures (trimmed to inner face of East wall so it doesn't poke through the window)
-  addBox(groupGround, rearStairW, 3.08, 0.14, rearStairCX, 1.74, -1.56, matStucco);
+  // Ground Floor WC enclosure wall & upgraded fixtures (trimmed to inner face of East wall)
+  // Leaves a doorway opening at x = stairX0 + 0.55 so the public corridor beside the stairs enters directly!
+  const wcDoorW = 0.86;
+  const wcDoorCX = stairX0 + 0.55;
+  const wcDoorL = wcDoorCX - wcDoorW / 2;
+  const wcDoorR = wcDoorCX + wcDoorW / 2;
+  const rearStairEnd = xRight - DIMS.wallT;
+  if (wcDoorL > stairX0 + 0.02) {
+    addBox(groupGround, wcDoorL - stairX0, 3.08, 0.14, (stairX0 + wcDoorL) / 2, 1.74, -1.56, matStucco);
+  }
+  addBox(groupGround, rearStairEnd - wcDoorR, 3.08, 0.14, (wcDoorR + rearStairEnd) / 2, 1.74, -1.56, matStucco);
+  // Header above WC door
+  addBox(groupGround, wcDoorW, 0.9, 0.14, wcDoorCX, 2.83, -1.56, matStucco);
   // Tiled WC floor & grey stone feature wall behind toilet
   const matWcTile = new THREE.MeshStandardMaterial({ color: '#9a9e9e', roughness: 0.48, metalness: 0.06 });
   addBox(groupGround, xRight - stairX0 - 0.18, 0.02, 1.24, stairCenterX, 0.195, -2.24, matWcTile, false, true);
@@ -613,30 +620,29 @@ export function createBuilding(textures) {
   addBox(groupGround, 0.4, 0.72, 0.19, 7.8, 0.56, -2.67, matMarbleWhite);
   addBox(groupGround, 0.43, 0.04, 0.22, 7.8, 0.94, -2.67, matMarbleWhite);
   addBox(groupGround, 0.12, 0.06, 0.02, 7.8, 0.82, -2.56, matBrushedSteel, false, false);
-  // Sliding privacy panel runs parallel to the shop wall.
+  // Auto-opening sliding walnut WC door facing straight down the public corridor!
   const wcTrack = new THREE.Group();
-  wcTrack.position.set(stairX0 - 0.122, 1.27, -2.25);
-  wcTrack.rotation.y = Math.PI / 2;
+  wcTrack.position.set(wcDoorCX, 1.27, -1.46);
   const wcPanel = new THREE.Group();
   wcPanel.userData = { startX: 0, direction: -1 };
-  addBox(wcPanel, 1.13, 2.14, 0.05, 0, 0, 0, matWalnutSmooth);
-  addBox(wcPanel, 0.027, 0.24, 0.032, 0.43, 0, -0.04, matBrushedSteel);
+  addBox(wcPanel, wcDoorW + 0.04, 2.14, 0.05, 0, 0, 0, matWalnutSmooth);
+  addBox(wcPanel, 0.027, 0.26, 0.032, wcDoorW / 2 - 0.12, 0, 0.042, matBrushedSteel);
   wcTrack.add(wcPanel);
   groupGround.add(wcTrack);
-  autoDoors.push({ group: wcTrack, leaves: [wcPanel], width: 1.1, travel: 1.13,
+  autoDoors.push({ group: wcTrack, leaves: [wcPanel], width: wcDoorW, travel: wcDoorW + 0.06,
     floorOffset: 1.07, hold: 0, openAmount: 0 });
   const bowl = addCyl(groupGround, 0.2, 0.16, 0.4, 24, 7.8, 0.4, -2.32, matMarbleWhite);
   bowl.scale.z = 1.36;
   const seatG = addCyl(groupGround, 0.205, 0.205, 0.035, 24, 7.8, 0.61, -2.32, matMarbleWhite);
   seatG.scale.z = 1.32;
-  // Wash basin, chrome faucet, backlit mirror & ceiling downlight
-  addBox(groupGround, 0.48, 0.13, 0.28, stairX0 + 0.55, 0.92, -1.78, matMarbleWhite);
-  addBox(groupGround, 0.48, 0.34, 0.26, stairX0 + 0.55, 0.68, -1.77, matWalnutSmooth);
-  addCyl(groupGround, 0.02, 0.02, 0.18, 10, stairX0 + 0.55, 1.08, -1.71, matBrushedSteel);
-  addBox(groupGround, 0.025, 0.02, 0.12, stairX0 + 0.55, 1.16, -1.76, matBrushedSteel);
-  // Wall mirror above sink (facing into WC)
-  addBox(groupGround, 0.52, 0.72, 0.025, stairX0 + 0.55, 1.56, -1.65, matWarmLED, false, false);
-  addBox(groupGround, 0.46, 0.66, 0.03, stairX0 + 0.55, 1.56, -1.66, new THREE.MeshStandardMaterial({ color: '#c4c8cb', roughness: 0.1, metalness: 0.9 }), false, false);
+  // Wash basin, vanity, chrome faucet & backlit mirror tucked along rear wall beside toilet (keeps doorway wide open!)
+  addBox(groupGround, 0.54, 0.13, 0.34, stairX0 + 0.96, 0.92, -2.58, matMarbleWhite);
+  addBox(groupGround, 0.52, 0.34, 0.32, stairX0 + 0.96, 0.68, -2.59, matWalnutSmooth);
+  addCyl(groupGround, 0.02, 0.02, 0.18, 10, stairX0 + 0.96, 1.08, -2.68, matBrushedSteel);
+  addBox(groupGround, 0.025, 0.02, 0.12, stairX0 + 0.96, 1.16, -2.62, matBrushedSteel);
+  // Wall mirror above sink (facing forward into WC)
+  addBox(groupGround, 0.56, 0.72, 0.025, stairX0 + 0.96, 1.56, -2.75, matWarmLED, false, false);
+  addBox(groupGround, 0.5, 0.66, 0.03, stairX0 + 0.96, 1.56, -2.74, new THREE.MeshStandardMaterial({ color: '#c4c8cb', roughness: 0.1, metalness: 0.9 }), false, false);
   // Toilet paper holder & subtle warm ceiling light
   addCyl(groupGround, 0.055, 0.055, 0.11, 12, 8.12, 0.68, -2.35, matMarbleWhite, false, false).rotation.x = Math.PI / 2;
   addCyl(groupGround, 0.08, 0.08, 0.025, 14, stairCenterX, 3.04, -2.2, matWarmLED, false, false);
@@ -1210,8 +1216,34 @@ export function createBuilding(textures) {
   for (const [layer, bottom, top] of [[groupGround, 0, DIMS.f1Top], [groupFloor2, DIMS.f1Top, DIMS.roofBottom]]) {
     const h = top - bottom, cy = bottom + h / 2;
     if (layer === groupGround) {
-      addBox(layer, DIMS.galleryWidth, h - 0.24, 4.52, stairX0 + DIMS.galleryWidth / 2,
-        (h - 0.24) / 2, 0.79, matFlutedWood);
+      // Open public washroom corridor beside the staircase (matches 02-ground-floor-cutaway.jpg)
+      // Thin fluted wood divider between corridor & exterior staircase
+      addBox(layer, 0.08, h - 0.24, 4.52, stairEdge - 0.04, (h - 0.24) / 2, 0.79, matFlutedWood);
+      // Warm soffit header + subtle W.C. sign frame at the front entrance
+      addBox(layer, DIMS.galleryWidth, 0.46, 0.14, stairX0 + DIMS.galleryWidth / 2, h - 0.47, zFront - 0.06, matBlackSteel);
+      addBox(layer, DIMS.galleryWidth - 0.16, 0.025, 0.06, stairX0 + DIMS.galleryWidth / 2, h - 0.7, zFront - 0.06, matWarmLED, false, false);
+      // Recessed corridor ceiling downlights guiding straight to the W.C. door
+      for (const cz of [2.1, 0.85, -0.45]) {
+        addCyl(layer, 0.065, 0.065, 0.02, 12, stairX0 + DIMS.galleryWidth / 2, h - 0.28, cz, matWarmLED, false, false);
+      }
+      // Illuminated "W.C." entrance blade sign facing the street
+      const wcSignCanvas = document.createElement('canvas');
+      wcSignCanvas.width = 256;
+      wcSignCanvas.height = 96;
+      const wctx = wcSignCanvas.getContext('2d');
+      wctx.fillStyle = '#181b21';
+      wctx.fillRect(0, 0, 256, 96);
+      wctx.fillStyle = '#ffe5b8';
+      wctx.font = 'bold 42px sans-serif';
+      wctx.textAlign = 'center';
+      wctx.textBaseline = 'middle';
+      wctx.fillText('W.C.', 128, 48);
+      const wcSignMesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.48, 0.18),
+        new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(wcSignCanvas) })
+      );
+      wcSignMesh.position.set(stairX0 + DIMS.galleryWidth / 2, h - 0.47, zFront + 0.02);
+      layer.add(wcSignMesh);
     } else {
       addBox(layer, 0.04, h, 5.54, stairX0 + 0.1, cy, 0, matFlutedWood);
     }

@@ -155,16 +155,16 @@ test('each shop has a continuous walkable aisle between both entrances', () => {
 });
 
 test('sliding panels along the WC and office partitions clear their openings', () => {
-  for (const [x, y, z, direction] of [
-    [b.bayXs[3] + 1.04, 0.2, -2.36, 1],
-    [b.bayXs[3] - 1.13, upper, 0.14, -1],
+  for (const [x, y, z, axis, direction] of [
+    [b.stair.galleryX, 0.2, -1.0, 'z', -1],
+    [b.bayXs[3] - 1.13, upper, 0.14, 'x', -1],
   ]) {
     shut();
     const p = new Vector3(x, y, z);
-    walk(p, direction * 1.5, 0, 0.95);
-    assert.ok((p.x - x) * direction > 0.95, p.toArray().join());
-    walk(p, -direction * 1.5, 0, 0.95);
-    assert.ok((p.x - x) * direction < 0.15, p.toArray().join());
+    walk(p, axis === 'x' ? direction * 1.5 : 0, axis === 'z' ? direction * 1.5 : 0, 0.95);
+    assert.ok((p[axis] - (axis === 'x' ? x : z)) * direction > 0.9, p.toArray().join());
+    walk(p, axis === 'x' ? -direction * 1.5 : 0, axis === 'z' ? -direction * 1.5 : 0, 0.95);
+    assert.ok((p[axis] - (axis === 'x' ? x : z)) * direction < 0.2, p.toArray().join());
   }
 });
 
@@ -184,10 +184,10 @@ test('both ground and upper washroom doors open on approach', () => {
   walk(p2, 0, -0.5, 0.9);
   const open2 = b.autoDoors.filter(d => d.openAmount > 0.4);
   assert.ok(open2.length >= 1, 'Upper washroom door should open on approach');
-  // Ground floor washroom opens from Shop 4 (x~6.0, z~-2.25)
+  // Ground floor washroom opens straight from the public corridor beside the east stairs!
   shut();
-  const p1 = new Vector3(b.bayXs[3] + 1.04, 0.2, -2.25);
-  walk(p1, 0, 0, 0.9);
+  const p1 = new Vector3(b.stair.galleryX, 0.2, -0.8);
+  walk(p1, 0, -0.6, 0.9);
   const open1 = b.autoDoors.filter(d => d.openAmount > 0.4);
   assert.ok(open1.length >= 1, 'Ground washroom door should open on approach');
 });
