@@ -1285,6 +1285,8 @@ export function createBuilding(textures) {
       addBox(layer, 0.14, h, 0.032, xRight - 0.06, cy, end + i * (louverEndZ - end) / eastFinCount, matBlackSteel);
     }
     if (layer === groupFloor2) {
+      // Extend fluted wood back wall full height on Level 2 to eliminate top sky gap behind louvers
+      addBox(layer, 0.04, h + 0.16, 5.54, stairX0 + 0.1, cy + 0.08, 0, matFlutedWood);
       // Front black louver grill spans the full staircase+gallery bay (stairX0..xRight) flush at balcony end!
       const frontGrillW = xRight - stairX0;
       const frontFinCount = 18;

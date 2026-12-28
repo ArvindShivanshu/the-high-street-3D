@@ -324,9 +324,9 @@ export function buildFloor3PizzaHut({
   const louvH3 = louvTop3 - louvBot3;
   const louvCY3 = (louvBot3 + louvTop3) / 2;
 
-  // Matching fluted wood divider wall beside the stairs on Level 3 (same as Ground & Level 2!)
-  addBox(groupFloor3, 0.08, h3 - 0.02, 4.52, stairEdge - 0.04, cy3, 0.79, matFlutedWood);
-  addBox(groupFloor3, 0.04, h3, 5.54, stairX0 + 0.1, cy3, 0, matFlutedWood);
+  // Matching full-height fluted wood divider wall beside the stairs on Level 3 (zero top sky gap!)
+  addBox(groupFloor3, 0.08, louvH3, 4.52, stairEdge - 0.04, louvCY3, 0.79, matFlutedWood);
+  addBox(groupFloor3, 0.04, louvH3, 5.54, stairX0 + 0.1, louvCY3, 0, matFlutedWood);
   addBox(groupFloor3, 0.16, h3, D - 0.4, stairX0, cy3, 0, matPlaster);
   const end = zRear + eastSolidLen;
   const louverEndZ = zFront + DIMS.balconyDepth - 0.04;
