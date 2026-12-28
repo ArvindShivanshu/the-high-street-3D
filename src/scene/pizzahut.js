@@ -170,7 +170,7 @@ export function buildFloor3PizzaHut({
   npcHumans,
 }) {
   const {
-    matTravertine, matBoardConcrete, matArchConcrete, matStucco, matPlaster,
+    matTravertine, matBoardConcrete, matArchConcrete, matStucco, matPlaster, matStairClad,
     matFlutedWood, matBlackSteel, matBrushedSteel, matWalnutSmooth, matOak,
     matTerrazzo, matMarbleWhite, matGlass, matBalustradeGlass, matWarmLED,
     mirror,
@@ -351,9 +351,28 @@ export function buildFloor3PizzaHut({
   eastWin3.rotation.y = Math.PI / 2;
   const rearStairW = xRight - DIMS.wallT - stairX0;
   addBox(groupFloor3, rearStairW, roofBottom3 - wallBot3, DIMS.wallT, stairX0 + rearStairW / 2, (roofBottom3 + wallBot3) / 2, zRear + DIMS.wallT / 2, matBoardConcrete);
-  // Warm plaster interior lining on East stairwell wall & rear landing wall (Level 3)
-  addBox(groupFloor3, 0.025, h3 - 0.04, eastExtLen3, xRight - DIMS.wallT - 0.015, yBase + h3 / 2, zRear + eastSolidLen + eastExtLen3 / 2, matPlaster, false, true);
-  addBox(groupFloor3, rearStairW - 0.04, h3 - 0.04, 0.025, stairX0 + rearStairW / 2, yBase + h3 / 2, zRear + DIMS.wallT + 0.015, matPlaster, false, true);
+  // Seamless durable stone-panel interior cladding across ENTIRE East stairwell wall (around eastWin3) & rear landing (Level 3)
+  const addClad3 = (w, h, d, cx, cy, cz) => {
+    const m = addSeamlessBox(groupFloor3, w, h, d, cx, cy, cz, matStairClad, 0.35);
+    m.castShadow = false;
+    m.userData.decorative = true;
+    return m;
+  };
+  const cxClad3 = xRight - DIMS.wallT - 0.016;
+  const solidStart3 = zRear + DIMS.wallT;
+  const solidInner3 = eastSolidLen - DIMS.wallT;
+  // Below & above eastWin3
+  addClad3(0.028, 1.0, solidInner3, cxClad3, yBase + 0.5, solidStart3 + solidInner3 / 2);
+  addClad3(0.028, h3 - 2.65, solidInner3, cxClad3, yBase + (h3 + 2.65) / 2, solidStart3 + solidInner3 / 2);
+  // Rear & front piers beside eastWin3
+  const rearPierLen3 = 0.72 - DIMS.wallT;
+  addClad3(0.028, 1.65, rearPierLen3, cxClad3, yBase + 1.82, solidStart3 + rearPierLen3 / 2);
+  addClad3(0.028, 1.65, 0.72, cxClad3, yBase + 1.82, zRear + eastSolidLen - 0.36);
+  // Forward full-height section
+  addClad3(0.028, h3, eastExtLen3, cxClad3, yBase + h3 / 2, zRear + eastSolidLen + eastExtLen3 / 2);
+  // Rear landing wall cladding + protective dark steel skirting baseboard
+  addClad3(rearStairW - 0.02, h3, 0.028, stairX0 + rearStairW / 2, yBase + h3 / 2, zRear + DIMS.wallT + 0.016);
+  addBox(groupFloor3, rearStairW - 0.02, 0.14, 0.036, stairX0 + rearStairW / 2, yBase + 0.07, zRear + DIMS.wallT + 0.02, matBlackSteel, false, true).userData.decorative = true;
 
   // Upper staircase screen, louvers & 2nd flight (Level 2 → Level 3)
   // Extend louvers down to meet Level 2 top rail with ZERO horizontal gap!
@@ -399,11 +418,11 @@ export function buildFloor3PizzaHut({
     if (i % 2 === 0) addBox(groupFloor3, 0.045, 0.05, 0.095, stairEdge + 0.025, DIMS.f1Top + sh + 0.22, sz, matWarmLED, false, false);
   }
   // Smooth continuous poured-concrete diagonal soffit hiding step undersides cleanly from Stair 1 below!
-  const soffitLen3 = Math.hypot(run3, rise3) + 0.18;
+  const soffitLen3 = Math.hypot(run3, rise3) + 0.02;
   const soffitAngle3 = Math.atan2(rise3, run3);
   const soffit3 = addBox(
     groupFloor3,
-    stairTreadW3 + 0.04,
+    stairTreadW3 + 0.02,
     0.16,
     soffitLen3,
     stair.flightX,
@@ -415,6 +434,21 @@ export function buildFloor3PizzaHut({
   );
   soffit3.rotation.x = soffitAngle3;
   soffit3.userData.decorative = true;
+  // Matte-charcoal steel diagonal stringer guard trim along the stone-clad East wall
+  const eastTrim3 = addBox(
+    groupFloor3,
+    0.04,
+    0.18,
+    soffitLen3,
+    xRight - DIMS.wallT - 0.022,
+    DIMS.f1Top + rise3 / 2 - 0.19,
+    (stair.front + stair.back) / 2,
+    matBlackSteel,
+    false,
+    true
+  );
+  eastTrim3.rotation.x = soffitAngle3;
+  eastTrim3.userData.decorative = true;
   // Matching wall-mounted brushed steel handrail + 6 standoff brackets along Stair 2 (same as Stair 1!)
   const rail3 = addCyl(groupFloor3, 0.025, 0.025, Math.hypot(run3, rise3), 12, stairEdge + 0.09, DIMS.f1Top + 1.0 + rise3 / 2, (stair.front + stair.back) / 2, matBrushedSteel);
   rail3.rotation.x = -Math.atan2(run3, rise3);

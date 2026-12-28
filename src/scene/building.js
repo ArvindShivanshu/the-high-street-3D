@@ -367,6 +367,56 @@ export function createBuilding(textures) {
   const wallMap = new THREE.CanvasTexture(wallCanvas);
   wallMap.colorSpace = THREE.SRGBColorSpace;
   const matPlaster = new THREE.MeshStandardMaterial({ map: wallMap, roughness: 0.95 });
+
+  // Durable large-format honed stone/slate stairwell wall panel cladding (replaces plain plaster)
+  const cladCanvas = document.createElement('canvas');
+  cladCanvas.width = 512;
+  cladCanvas.height = 512;
+  const cladCtx = cladCanvas.getContext('2d');
+  cladCtx.fillStyle = '#433e38';
+  cladCtx.fillRect(0, 0, 512, 512);
+  const panelTones = ['#8e857a', '#867d72', '#948b80', '#80776d', '#8b8277', '#90877c', '#7d756b', '#898076'];
+  const rows = 4;
+  const cols = 2;
+  const gap = 5;
+  const rowH = 512 / rows;
+  const colW = 512 / cols;
+  for (let r = 0; r < rows; r++) {
+    const offset = (r % 2) * (colW / 2);
+    for (let c = -1; c <= cols; c++) {
+      const px = Math.round(c * colW + offset) + gap;
+      const py = Math.round(r * rowH) + gap;
+      const pw = Math.round(colW) - gap * 2;
+      const ph = Math.round(rowH) - gap * 2;
+      const tone = panelTones[(r * 3 + c + 4) % panelTones.length];
+      cladCtx.fillStyle = tone;
+      cladCtx.fillRect(px, py, pw, ph);
+      // Subtle top bevel highlight & bottom shadow for crisp architectural depth
+      cladCtx.fillStyle = '#a79e93';
+      cladCtx.fillRect(px, py, pw, 2);
+      cladCtx.fillStyle = '#5e574f';
+      cladCtx.fillRect(px, py + ph - 2, pw, 2);
+      // Fine architectural horizontal micro-texture striations (hides scuffs)
+      cladCtx.fillStyle = '#6f675e22';
+      for (let s = 8; s < ph - 4; s += 10) {
+        cladCtx.fillRect(px + 2, py + s, pw - 4, 2);
+      }
+      // Subtle vertical stone grain accents
+      cladCtx.fillStyle = '#b4ab9f18';
+      for (let v = 16; v < pw - 6; v += 36) {
+        cladCtx.fillRect(px + v, py + 4, 6, ph - 8);
+      }
+    }
+  }
+  const cladMap = new THREE.CanvasTexture(cladCanvas);
+  cladMap.colorSpace = THREE.SRGBColorSpace;
+  cladMap.wrapS = THREE.RepeatWrapping;
+  cladMap.wrapT = THREE.RepeatWrapping;
+  const matStairClad = new THREE.MeshStandardMaterial({
+    map: cladMap,
+    roughness: 0.78,
+    metalness: 0.05,
+  });
   const matGlass = new THREE.MeshPhysicalMaterial({
     color: '#dbe8f5',
     transparent: true,
@@ -605,13 +655,17 @@ export function createBuilding(textures) {
   // Smooth arch concrete section (stopped cleanly under Level 2 slab — no Z-fighting!)
   addBox(groupGround, DIMS.wallT, slabBot, westRearLen, xLeft + DIMS.wallT / 2, slabBot / 2, zRear + westRearLen / 2, matArchConcrete);
 
-  // Right (East) Wall — Seamless world-UV board-formed concrete exterior + smooth warm plaster interior lining
+  // Right (East) Wall — Seamless world-UV board-formed concrete exterior + durable stone-panel interior cladding
   const eastSolidLen = 3.25;
   const eastMainEndZ = stair.front;
   const eastFullLen = eastMainEndZ - zRear;
   addSeamlessBox(groupGround, DIMS.wallT, DIMS.f1Top, eastFullLen, xRight - DIMS.wallT / 2, DIMS.f1Top / 2, zRear + eastFullLen / 2, matBoardConcrete);
-  // Warm smooth plaster finish on the interior stairwell wall (distinct from exterior concrete!)
-  addBox(groupGround, 0.025, DIMS.f1Top - 0.18, eastFullLen - DIMS.wallT, xRight - DIMS.wallT - 0.015, DIMS.f1Top / 2 + 0.06, zRear + DIMS.wallT + (eastFullLen - DIMS.wallT) / 2, matPlaster, false, true);
+  // Seamless durable stone-panel interior cladding on East stairwell wall (full length, no seam)
+  const gEastClad = addSeamlessBox(groupGround, 0.028, DIMS.f1Top - 0.14, eastFullLen - DIMS.wallT, xRight - DIMS.wallT - 0.016, DIMS.f1Top / 2 + 0.06, zRear + DIMS.wallT + (eastFullLen - DIMS.wallT) / 2, matStairClad, 0.35);
+  gEastClad.castShadow = false;
+  gEastClad.userData.decorative = true;
+  // Protective dark steel skirting baseboard along Ground East stairwell wall
+  addBox(groupGround, 0.036, 0.14, eastFullLen - DIMS.wallT, xRight - DIMS.wallT - 0.02, 0.27, zRear + DIMS.wallT + (eastFullLen - DIMS.wallT) / 2, matBlackSteel, false, true).userData.decorative = true;
   const matFrostedGlass = new THREE.MeshStandardMaterial({
     color: '#c8cfd4',
     roughness: 0.86,
@@ -624,6 +678,9 @@ export function createBuilding(textures) {
   const rearStairW = xRight - DIMS.wallT - stairX0;
   const rearStairCX = stairX0 + rearStairW / 2;
   addBox(groupGround, rearStairW, DIMS.f1Top, DIMS.wallT, rearStairCX, DIMS.f1Top / 2, zRear + DIMS.wallT / 2, matBoardConcrete);
+  const gRearClad = addSeamlessBox(groupGround, rearStairW - 0.02, DIMS.f1Top - 0.14, 0.028, rearStairCX, DIMS.f1Top / 2 + 0.06, zRear + DIMS.wallT + 0.016, matStairClad, 0.35);
+  gRearClad.castShadow = false;
+  gRearClad.userData.decorative = true;
 
   // Front Travertine Pilasters & Fluted Wood Transoms (Ground Floor)
   for (let i = 0; i <= 4; i++) {
@@ -1002,9 +1059,28 @@ export function createBuilding(textures) {
   const eastWin2 = addWindowUnit(groupFloor2, eastSolidLen - 1.44, 1.65, xRight - 0.08, DIMS.f1Top + 1.82, zRear + eastSolidLen / 2, matBlackSteel, matGlass, false, true);
   eastWin2.rotation.y = Math.PI / 2;
   addBox(groupFloor2, rearStairW, DIMS.f2Height, DIMS.wallT, rearStairCX, DIMS.f1Top + DIMS.f2Height / 2, zRear + DIMS.wallT / 2, matBoardConcrete);
-  // Warm plaster interior lining on East stairwell wall & rear landing wall (Level 2)
-  addBox(groupFloor2, 0.025, DIMS.f2Height - 0.04, eastExtLen, xRight - DIMS.wallT - 0.015, DIMS.f1Top + DIMS.f2Height / 2, zRear + eastSolidLen + eastExtLen / 2, matPlaster, false, true);
-  addBox(groupFloor2, rearStairW - 0.04, DIMS.f2Height - 0.04, 0.025, rearStairCX, DIMS.f1Top + DIMS.f2Height / 2, zRear + DIMS.wallT + 0.015, matPlaster, false, true);
+  // Seamless durable stone-panel interior cladding across ENTIRE East stairwell wall (around eastWin2) & rear landing (Level 2)
+  const addClad2 = (w, h, d, cx, cy, cz) => {
+    const m = addSeamlessBox(groupFloor2, w, h, d, cx, cy, cz, matStairClad, 0.35);
+    m.castShadow = false;
+    m.userData.decorative = true;
+    return m;
+  };
+  const cxClad2 = xRight - DIMS.wallT - 0.016;
+  const solidStart2 = zRear + DIMS.wallT;
+  const solidInner2 = eastSolidLen - DIMS.wallT;
+  // Below & above eastWin2
+  addClad2(0.028, 1.0, solidInner2, cxClad2, DIMS.f1Top + 0.5, solidStart2 + solidInner2 / 2);
+  addClad2(0.028, DIMS.f2Height - 2.65, solidInner2, cxClad2, DIMS.f1Top + (DIMS.f2Height + 2.65) / 2, solidStart2 + solidInner2 / 2);
+  // Rear & front piers beside eastWin2
+  const rearPierLen2 = 0.72 - DIMS.wallT;
+  addClad2(0.028, 1.65, rearPierLen2, cxClad2, DIMS.f1Top + 1.82, solidStart2 + rearPierLen2 / 2);
+  addClad2(0.028, 1.65, 0.72, cxClad2, DIMS.f1Top + 1.82, zRear + eastSolidLen - 0.36);
+  // Forward full-height section
+  addClad2(0.028, DIMS.f2Height, eastExtLen, cxClad2, DIMS.f1Top + DIMS.f2Height / 2, zRear + eastSolidLen + eastExtLen / 2);
+  // Rear landing wall cladding + protective dark steel skirting baseboard
+  addClad2(rearStairW - 0.02, DIMS.f2Height, 0.028, rearStairCX, DIMS.f1Top + DIMS.f2Height / 2, zRear + DIMS.wallT + 0.016);
+  addBox(groupFloor2, rearStairW - 0.02, 0.14, 0.036, rearStairCX, DIMS.f1Top + 0.07, zRear + DIMS.wallT + 0.02, matBlackSteel, false, true).userData.decorative = true;
 
   // Front Travertine Pilasters & Glazing (Level 2)
   for (let i = 0; i <= 4; i++) {
@@ -1641,7 +1717,7 @@ export function createBuilding(textures) {
     westRearLen,
     textures,
     mats: {
-      matTravertine, matBoardConcrete, matArchConcrete, matStucco, matPlaster,
+      matTravertine, matBoardConcrete, matArchConcrete, matStucco, matPlaster, matStairClad,
       matFlutedWood, matBlackSteel, matBrushedSteel, matWalnutSmooth, matOak,
       matTerrazzo, matMarbleWhite, matGlass, matBalustradeGlass, matWarmLED,
       mirror,
