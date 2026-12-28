@@ -72,9 +72,9 @@ Generated directly from the current 3-storey live model geometry (`58'-9" × 20'
 | :---: | :---: |
 | ![Blueprint Pizza Hut A-104](blueprints/a104-pizza-hut-layout.jpg) | ![RCP Ground Floor RCP-101](blueprints/a101-rcp-ground.jpg) |
 
-| First Floor RCP (RCP-102) |
-| :---: |
-| ![RCP First Floor RCP-102](blueprints/a102-rcp-first.jpg) |
+| First Floor RCP (RCP-102) | Monochrome CAD Sheet (A-103) |
+| :---: | :---: |
+| ![RCP First Floor RCP-102](blueprints/a102-rcp-first.jpg) | ![Monochrome CAD RCP Sheet A-103](blueprints/a105-cad-rcp-pizza-hut.jpg) |
 
 ---
 
