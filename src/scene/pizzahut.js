@@ -282,36 +282,38 @@ export function buildFloor3PizzaHut({
     }
   }
 
+  // Extend Level 3 rear & east perimeter walls down to DIMS.roofBottom (closes 15 cm horizontal gap!)
+  const wallBot3 = DIMS.roofBottom;
   const r3WinBot = yBase + 2.48;
   const r3WinTop = yBase + 3.08;
   const r3RearW = floorW - DIMS.wallT;
   const r3RearCX = xLeft + DIMS.wallT + r3RearW / 2;
-  addBox(groupFloor3, r3RearW, r3WinBot - yBase, DIMS.wallT, r3RearCX, (r3WinBot + yBase) / 2, zRear + DIMS.wallT / 2, matStucco);
+  addBox(groupFloor3, r3RearW, r3WinBot - wallBot3, DIMS.wallT, r3RearCX, (r3WinBot + wallBot3) / 2, zRear + DIMS.wallT / 2, matStucco);
   addBox(groupFloor3, r3RearW, roofBottom3 - r3WinTop, DIMS.wallT, r3RearCX, (roofBottom3 + r3WinTop) / 2, zRear + DIMS.wallT / 2, matArchConcrete);
   for (let i = 0; i < 4; i++) {
     addWindowUnit(groupFloor3, bayW - 0.55, r3WinTop - r3WinBot, bayXs[i], (r3WinBot + r3WinTop) / 2, zRear + 0.1, matBlackSteel, matGlass, false, true);
-    if (i < 3) addBox(groupFloor3, 0.58, h3, 0.14, bayXs[i] + bayW / 2, yBase + h3 / 2, zRear - 0.04, matFlutedWood);
+    if (i < 3) addBox(groupFloor3, 0.58, roofBottom3 - wallBot3, 0.14, bayXs[i] + bayW / 2, (roofBottom3 + wallBot3) / 2, zRear - 0.04, matFlutedWood);
   }
 
-  // West wall
-  addBox(groupFloor3, DIMS.wallT, 1.0, westFrontLen, xLeft + DIMS.wallT / 2, yBase + 0.5, zFront - westFrontLen / 2, matTravertine);
+  // West wall (continuous down to slab top — flush exterior)
+  addBox(groupFloor3, DIMS.wallT, (yBase + 1.0) - wallBot3, westFrontLen, xLeft + DIMS.wallT / 2, (yBase + 1.0 + wallBot3) / 2, zFront - westFrontLen / 2, matTravertine);
   addBox(groupFloor3, DIMS.wallT, h3 - 2.95, westFrontLen, xLeft + DIMS.wallT / 2, yBase + (h3 + 2.95) / 2, zFront - westFrontLen / 2, matTravertine);
   addBox(groupFloor3, DIMS.wallT, 1.95, 0.48, xLeft + DIMS.wallT / 2, yBase + 1.97, zFront - 0.24, matTravertine);
   addBox(groupFloor3, DIMS.wallT, 1.95, 0.48, xLeft + DIMS.wallT / 2, yBase + 1.97, zFront - westFrontLen + 0.24, matTravertine);
   const westWin3 = addWindowUnit(groupFloor3, westFrontLen - 0.96, 1.95, xLeft + 0.08, yBase + 1.97, zFront - westFrontLen / 2, matBlackSteel, matGlass, false, true);
   westWin3.rotation.y = Math.PI / 2;
-  addBox(groupFloor3, DIMS.wallT + 0.08, h3, westWoodLen, xLeft + DIMS.wallT / 2 - 0.02, yBase + h3 / 2, zFront - westFrontLen - westWoodLen / 2, matFlutedWood);
-  addBox(groupFloor3, DIMS.wallT, h3, westRearLen, xLeft + DIMS.wallT / 2, yBase + h3 / 2, zRear + westRearLen / 2, matArchConcrete);
+  addBox(groupFloor3, DIMS.wallT + 0.08, roofBottom3 - wallBot3, westWoodLen, xLeft + DIMS.wallT / 2 - 0.02, (roofBottom3 + wallBot3) / 2, zFront - westFrontLen - westWoodLen / 2, matFlutedWood);
+  addBox(groupFloor3, DIMS.wallT, roofBottom3 - wallBot3, westRearLen, xLeft + DIMS.wallT / 2, (roofBottom3 + wallBot3) / 2, zRear + westRearLen / 2, matArchConcrete);
 
-  // East wall & rear stair enclosure
-  addBox(groupFloor3, DIMS.wallT, 1.0, eastSolidLen, xRight - DIMS.wallT / 2, yBase + 0.5, zRear + eastSolidLen / 2, matBoardConcrete);
+  // East wall & rear stair enclosure (extended down to DIMS.roofBottom — zero gap or light leak!)
+  addBox(groupFloor3, DIMS.wallT, (yBase + 1.0) - wallBot3, eastSolidLen, xRight - DIMS.wallT / 2, (yBase + 1.0 + wallBot3) / 2, zRear + eastSolidLen / 2, matBoardConcrete);
   addBox(groupFloor3, DIMS.wallT, h3 - 2.65, eastSolidLen, xRight - DIMS.wallT / 2, yBase + (h3 + 2.65) / 2, zRear + eastSolidLen / 2, matBoardConcrete);
   addBox(groupFloor3, DIMS.wallT, 1.65, 0.72, xRight - DIMS.wallT / 2, yBase + 1.82, zRear + 0.36, matBoardConcrete);
   addBox(groupFloor3, DIMS.wallT, 1.65, 0.72, xRight - DIMS.wallT / 2, yBase + 1.82, zRear + eastSolidLen - 0.36, matBoardConcrete);
   const eastWin3 = addWindowUnit(groupFloor3, eastSolidLen - 1.44, 1.65, xRight - 0.08, yBase + 1.82, zRear + eastSolidLen / 2, matBlackSteel, matGlass, false, true);
   eastWin3.rotation.y = Math.PI / 2;
   const rearStairW = xRight - DIMS.wallT - stairX0;
-  addBox(groupFloor3, rearStairW, h3, DIMS.wallT, stairX0 + rearStairW / 2, yBase + h3 / 2, zRear + DIMS.wallT / 2, matBoardConcrete);
+  addBox(groupFloor3, rearStairW, roofBottom3 - wallBot3, DIMS.wallT, stairX0 + rearStairW / 2, (roofBottom3 + wallBot3) / 2, zRear + DIMS.wallT / 2, matBoardConcrete);
 
   // Upper staircase screen, louvers & 2nd flight (Level 2 → Level 3)
   // Extend louvers down to meet Level 2 top rail with ZERO horizontal gap!
