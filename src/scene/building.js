@@ -9,8 +9,9 @@ const FT = 0.3048;
 
 // Dimensions based on A-101 and A-201. The circulation bay includes a public return gallery.
 export const DIMS = {
-  totalWidth: 55 * FT,      // 16.764 m
-  stairWidth: 1.12,         // stair flight and outer screen
+  totalWidth: 55 * FT + 0.60, // 17.364 m (widened +0.60m on East side only for wider stairs)
+  stairExtra: 0.60,         // East-only width addition
+  stairWidth: 1.72,         // 5'-8" generous commercial staircase width (was 1.12m)
   galleryWidth: 1.10,       // public passage alongside the stair
   depth: 20 * FT,           // 6.096 m
   balconyDepth: 4 * FT,     // 1.219 m cantilever overhang
@@ -444,15 +445,16 @@ export function createBuilding(textures) {
   root.add(groupGround, groupFloor2, groupFloor3, groupRoof, groupStair);
 
   // Coordinate helpers:
-  // Centered on X: [-W/2 .. +W/2], Front face at z = +D/2, Rear face at z = -D/2
-  const W = DIMS.totalWidth;       // 16.764 m
+  // Extend ONLY the East side (+0.60m) so xLeft, all 4 shops, galleryX & stairEdge stay locked identically!
+  const baseW = 55 * FT;           // 16.764 m original width
+  const W = DIMS.totalWidth;       // 17.364 m widened total width
   const D = DIMS.depth;            // 6.096 m
-  const xLeft = -W / 2;
-  const xRight = W / 2;
+  const xLeft = -baseW / 2;
+  const xRight = baseW / 2 + DIMS.stairExtra;
   const zFront = D / 2;
   const zRear = -D / 2;
 
-  // Keep the 55-foot envelope and redistribute the four equal shop bays.
+  // Keep all four shop bays unchanged; all extra width goes straight into the East staircase!
   const stairEdge = xRight - DIMS.stairWidth;
   const stairX0 = stairEdge - DIMS.galleryWidth;
   const stairCenterX = (stairX0 + xRight) / 2;
@@ -461,7 +463,7 @@ export function createBuilding(textures) {
   const stair = {
     left: stairEdge, right: xRight, front: 2.88, back: -1.44,
     upper: DIMS.f1Top + 0.04, count: 18, facade: zFront,
-    flightX: stairEdge + 0.48, galleryX: stairX0 + 0.64,
+    flightX: stairEdge + (DIMS.stairWidth - DIMS.wallT) / 2, galleryX: stairX0 + 0.64,
     landingZ: -2.09, balconyZ: zFront + DIMS.balconyDepth / 2,
   };
 
@@ -471,10 +473,10 @@ export function createBuilding(textures) {
   // =========================================================================
   // 1. GROUND FLOOR STRUCTURE & SHELL (Sheet A-101 & A-201)
   // =========================================================================
-  // Raised plinth / foundation slab
-  addBox(groupGround, W + 0.08, 0.16, D + 0.08, 0, 0.08, 0, matArchConcrete, true, true);
+  // Raised plinth / foundation slab (aligned to xLeft..xRight)
+  addBox(groupGround, W + 0.08, 0.16, D + 0.08, (xLeft + xRight) / 2, 0.08, 0, matArchConcrete, true, true);
   // Interior terrazzo floor
-  addBox(groupGround, W - 0.3, 0.04, D - 0.3, 0, 0.18, 0, matTerrazzo, false, true);
+  addBox(groupGround, W - 0.3, 0.04, D - 0.3, (xLeft + xRight) / 2, 0.18, 0, matTerrazzo, false, true);
 
   // Rear structural wall (with clerestory ribbon windows & 4 numbered service doors!)
   // Lower rear wall (behind Shop 1-4)
@@ -603,11 +605,13 @@ export function createBuilding(textures) {
   // Smooth arch concrete section (stopped cleanly under Level 2 slab — no Z-fighting!)
   addBox(groupGround, DIMS.wallT, slabBot, westRearLen, xLeft + DIMS.wallT / 2, slabBot / 2, zRear + westRearLen / 2, matArchConcrete);
 
-  // Right (East) Wall — Seamless world-UV board-formed concrete from zRear to stair.front
+  // Right (East) Wall — Seamless world-UV board-formed concrete exterior + smooth warm plaster interior lining
   const eastSolidLen = 3.25;
   const eastMainEndZ = stair.front;
   const eastFullLen = eastMainEndZ - zRear;
   addSeamlessBox(groupGround, DIMS.wallT, DIMS.f1Top, eastFullLen, xRight - DIMS.wallT / 2, DIMS.f1Top / 2, zRear + eastFullLen / 2, matBoardConcrete);
+  // Warm smooth plaster finish on the interior stairwell wall (distinct from exterior concrete!)
+  addBox(groupGround, 0.025, DIMS.f1Top - 0.18, eastFullLen - DIMS.wallT, xRight - DIMS.wallT - 0.015, DIMS.f1Top / 2 + 0.06, zRear + DIMS.wallT + (eastFullLen - DIMS.wallT) / 2, matPlaster, false, true);
   const matFrostedGlass = new THREE.MeshStandardMaterial({
     color: '#c8cfd4',
     roughness: 0.86,
@@ -998,6 +1002,9 @@ export function createBuilding(textures) {
   const eastWin2 = addWindowUnit(groupFloor2, eastSolidLen - 1.44, 1.65, xRight - 0.08, DIMS.f1Top + 1.82, zRear + eastSolidLen / 2, matBlackSteel, matGlass, false, true);
   eastWin2.rotation.y = Math.PI / 2;
   addBox(groupFloor2, rearStairW, DIMS.f2Height, DIMS.wallT, rearStairCX, DIMS.f1Top + DIMS.f2Height / 2, zRear + DIMS.wallT / 2, matBoardConcrete);
+  // Warm plaster interior lining on East stairwell wall & rear landing wall (Level 2)
+  addBox(groupFloor2, 0.025, DIMS.f2Height - 0.04, eastExtLen, xRight - DIMS.wallT - 0.015, DIMS.f1Top + DIMS.f2Height / 2, zRear + eastSolidLen + eastExtLen / 2, matPlaster, false, true);
+  addBox(groupFloor2, rearStairW - 0.04, DIMS.f2Height - 0.04, 0.025, rearStairCX, DIMS.f1Top + DIMS.f2Height / 2, zRear + DIMS.wallT + 0.015, matPlaster, false, true);
 
   // Front Travertine Pilasters & Glazing (Level 2)
   for (let i = 0; i <= 4; i++) {
@@ -1354,11 +1361,12 @@ export function createBuilding(textures) {
   const run = stair.front - stair.back;
   const tread = run / stair.count;
   const sx = stair.flightX;
+  const stairTreadW = DIMS.stairWidth - DIMS.wallT - 0.04;
   for (let i = 0; i < stair.count; i++) {
     const h = rise * (i + 1) / stair.count;
     const z = stair.front - (i + 0.5) * tread;
-    addBox(groupStair, 0.96, h, tread, sx, 0.2 + h / 2, z, matArchConcrete).userData.surface = true;
-    addBox(groupStair, 0.97, 0.026, tread + 0.018, sx, 0.19 + h, z, matTravertine).userData.surface = true;
+    addBox(groupStair, stairTreadW, h, tread, sx, 0.2 + h / 2, z, matArchConcrete).userData.surface = true;
+    addBox(groupStair, stairTreadW + 0.01, 0.026, tread + 0.018, sx, 0.19 + h, z, matTravertine).userData.surface = true;
     if (i % 2 === 0) addBox(groupStair, 0.045, 0.05, 0.095, stairEdge + 0.025, 0.4 + h, z, matWarmLED).userData.decorative = true;
   }
   const rail = addCyl(groupStair, 0.025, 0.025, Math.hypot(run, rise), 12, stairEdge + 0.09, 1.2 + rise / 2, 0.72, matBrushedSteel);
@@ -1371,8 +1379,9 @@ export function createBuilding(textures) {
   // =========================================================================
   // 4. ROOF SLAB, PARAPET, SIGNAGE, SOLAR ARRAYS & MEP YARD (Images 1, 4, 8)
   // =========================================================================
-  // Deep cantilevered concrete roof slab
-  addBox(groupRoof, W + 0.32, 0.22, D + DIMS.balconyDepth + 0.08, 0, DIMS.roofBottom + 0.11, DIMS.balconyDepth / 2, matArchConcrete, true, true);
+  // Deep cantilevered concrete roof slab (centered across widened xLeft..xRight)
+  const buildCX = (xLeft + xRight) / 2;
+  addBox(groupRoof, W + 0.32, 0.22, D + DIMS.balconyDepth + 0.08, buildCX, DIMS.roofBottom + 0.11, DIMS.balconyDepth / 2, matArchConcrete, true, true);
   // Recessed warm linear soffit LED strip across roof overhang (replaced with Pizza Hut red LED on Level 3!)
   const roofLedZ = zFront + DIMS.balconyDepth - 0.28;
   const roofLedRightX = xRight - 0.26;

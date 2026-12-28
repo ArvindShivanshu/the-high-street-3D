@@ -351,6 +351,9 @@ export function buildFloor3PizzaHut({
   eastWin3.rotation.y = Math.PI / 2;
   const rearStairW = xRight - DIMS.wallT - stairX0;
   addBox(groupFloor3, rearStairW, roofBottom3 - wallBot3, DIMS.wallT, stairX0 + rearStairW / 2, (roofBottom3 + wallBot3) / 2, zRear + DIMS.wallT / 2, matBoardConcrete);
+  // Warm plaster interior lining on East stairwell wall & rear landing wall (Level 3)
+  addBox(groupFloor3, 0.025, h3 - 0.04, eastExtLen3, xRight - DIMS.wallT - 0.015, yBase + h3 / 2, zRear + eastSolidLen + eastExtLen3 / 2, matPlaster, false, true);
+  addBox(groupFloor3, rearStairW - 0.04, h3 - 0.04, 0.025, stairX0 + rearStairW / 2, yBase + h3 / 2, zRear + DIMS.wallT + 0.015, matPlaster, false, true);
 
   // Upper staircase screen, louvers & 2nd flight (Level 2 → Level 3)
   // Extend louvers down to meet Level 2 top rail with ZERO horizontal gap!
@@ -386,12 +389,13 @@ export function buildFloor3PizzaHut({
   const rise3 = y3 - (DIMS.f1Top + 0.04);
   const run3 = stair.front - stair.back;
   const tread3 = run3 / stair.count;
+  const stairTreadW3 = DIMS.stairWidth - DIMS.wallT - 0.04;
   for (let i = 0; i < stair.count; i++) {
     const sh = rise3 * (i + 1) / stair.count;
     const sz = stair.front - (i + 0.5) * tread3;
     // Individual step body tucked cleanly behind smooth diagonal concrete soffit below!
-    addBox(groupFloor3, 0.96, 0.24, tread3 + 0.02, stair.flightX, DIMS.f1Top + sh - 0.12, sz, matArchConcrete).userData.surface = true;
-    addBox(groupFloor3, 0.97, 0.026, tread3 + 0.018, stair.flightX, DIMS.f1Top + sh + 0.013, sz, matTravertine).userData.surface = true;
+    addBox(groupFloor3, stairTreadW3, 0.24, tread3 + 0.02, stair.flightX, DIMS.f1Top + sh - 0.12, sz, matArchConcrete).userData.surface = true;
+    addBox(groupFloor3, stairTreadW3 + 0.01, 0.026, tread3 + 0.018, stair.flightX, DIMS.f1Top + sh + 0.013, sz, matTravertine).userData.surface = true;
     if (i % 2 === 0) addBox(groupFloor3, 0.045, 0.05, 0.095, stairEdge + 0.025, DIMS.f1Top + sh + 0.22, sz, matWarmLED, false, false);
   }
   // Smooth continuous poured-concrete diagonal soffit hiding step undersides cleanly from Stair 1 below!
@@ -399,7 +403,7 @@ export function buildFloor3PizzaHut({
   const soffitAngle3 = Math.atan2(rise3, run3);
   const soffit3 = addBox(
     groupFloor3,
-    1.0,
+    stairTreadW3 + 0.04,
     0.16,
     soffitLen3,
     stair.flightX,
