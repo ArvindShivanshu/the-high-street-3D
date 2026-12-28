@@ -1037,13 +1037,8 @@ export function createBuilding(textures) {
     }
   });
 
-  // Left (West) Wall (Level 2)
-  addBox(groupFloor2, DIMS.wallT, 1.0, westFrontLen - 0.37, xLeft + DIMS.wallT / 2, DIMS.f1Top + 0.5, zFront - 0.37 - (westFrontLen - 0.37) / 2, matTravertine);
-  addBox(groupFloor2, DIMS.wallT, DIMS.f2Height - 2.95 + 0.16, westFrontLen - 0.37, xLeft + DIMS.wallT / 2, DIMS.f1Top + (DIMS.f2Height + 2.95 + 0.16) / 2, zFront - 0.37 - (westFrontLen - 0.37) / 2, matTravertine);
-  addBox(groupFloor2, DIMS.wallT, 1.95, 0.11, xLeft + DIMS.wallT / 2, DIMS.f1Top + 1.97, zFront - 0.425, matTravertine);
-  addBox(groupFloor2, DIMS.wallT, 1.95, 0.48, xLeft + DIMS.wallT / 2, DIMS.f1Top + 1.97, zFront - westFrontLen + 0.24, matTravertine);
-  const westWin2 = addWindowUnit(groupFloor2, westFrontLen - 0.96, 1.95, xLeft + 0.08, DIMS.f1Top + 1.97, zFront - westFrontLen / 2, matBlackSteel, matGlass, false, true);
-  westWin2.rotation.y = Math.PI / 2;
+  // Left (West) Wall (Level 2) — solid travertine (westWin2 removed, trimmed behind corner pilaster i=0)
+  addBox(groupFloor2, DIMS.wallT, DIMS.f2Height + 0.16, westFrontLen - 0.37, xLeft + DIMS.wallT / 2, DIMS.f1Top + (DIMS.f2Height + 0.16) / 2, zFront - 0.37 - (westFrontLen - 0.37) / 2, matTravertine);
   addBox(groupFloor2, DIMS.wallT + 0.08, DIMS.f2Height + 0.16, westWoodLen, xLeft + DIMS.wallT / 2 - 0.02, DIMS.f1Top + (DIMS.f2Height + 0.16) / 2, zFront - westFrontLen - westWoodLen / 2, matFlutedWood);
   addBox(groupFloor2, DIMS.wallT, DIMS.f2Height + 0.16, westRearLen, xLeft + DIMS.wallT / 2, DIMS.f1Top + (DIMS.f2Height + 0.16) / 2, zRear + westRearLen / 2, matArchConcrete);
 

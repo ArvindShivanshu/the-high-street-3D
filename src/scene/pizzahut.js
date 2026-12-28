@@ -349,13 +349,8 @@ export function buildFloor3PizzaHut({
     if (i < 3) addBox(groupFloor3, 0.58, roofBottom3 - wallBot3, 0.14, bayXs[i] + bayW / 2, (roofBottom3 + wallBot3) / 2, zRear - 0.04, matFlutedWood);
   }
 
-  // West wall starts cleanly at yBase and trims behind corner pilaster i=0 (zFront - 0.37) — zero Z-fighting!
-  addBox(groupFloor3, DIMS.wallT, 1.0, westFrontLen - 0.37, xLeft + DIMS.wallT / 2, yBase + 0.5, zFront - 0.37 - (westFrontLen - 0.37) / 2, matTravertine);
-  addBox(groupFloor3, DIMS.wallT, h3 - 2.95, westFrontLen - 0.37, xLeft + DIMS.wallT / 2, yBase + (h3 + 2.95) / 2, zFront - 0.37 - (westFrontLen - 0.37) / 2, matTravertine);
-  addBox(groupFloor3, DIMS.wallT, 1.95, 0.11, xLeft + DIMS.wallT / 2, yBase + 1.97, zFront - 0.425, matTravertine);
-  addBox(groupFloor3, DIMS.wallT, 1.95, 0.48, xLeft + DIMS.wallT / 2, yBase + 1.97, zFront - westFrontLen + 0.24, matTravertine);
-  const westWin3 = addWindowUnit(groupFloor3, westFrontLen - 0.96, 1.95, xLeft + 0.08, yBase + 1.97, zFront - westFrontLen / 2, matBlackSteel, matGlass, false, true);
-  westWin3.rotation.y = Math.PI / 2;
+  // West wall starts cleanly at yBase — solid travertine (westWin3 removed, trimmed behind corner pilaster i=0)
+  addBox(groupFloor3, DIMS.wallT, h3, westFrontLen - 0.37, xLeft + DIMS.wallT / 2, yBase + h3 / 2, zFront - 0.37 - (westFrontLen - 0.37) / 2, matTravertine);
   addBox(groupFloor3, DIMS.wallT + 0.08, roofBottom3 - wallBot3, westWoodLen, xLeft + DIMS.wallT / 2 - 0.02, (roofBottom3 + wallBot3) / 2, zFront - westFrontLen - westWoodLen / 2, matFlutedWood);
   addBox(groupFloor3, DIMS.wallT, h3, westRearLen, xLeft + DIMS.wallT / 2, yBase + h3 / 2, zRear + westRearLen / 2, matArchConcrete);
 
