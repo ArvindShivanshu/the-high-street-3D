@@ -3,6 +3,7 @@ import { foliage } from './landscape.js';
 import { updateDoors } from './walk.js';
 import { createHuman } from './human.js';
 import { buildFloor3PizzaHut } from './pizzahut.js';
+import { buildReflectedCeilings } from './rcp.js';
 
 const FT = 0.3048;
 
@@ -1533,6 +1534,21 @@ export function createBuilding(textures) {
   npcHumans.push({
     human: stroller,
     patrol: { xMin: -7.5, xMax: 5.5, dir: 1, speed: 1.08, z: 5.1 },
+  });
+
+  // ---- Build Reflected Ceiling Plan Lighting & HVAC (Sheets A-101 & A-102) ----
+  buildReflectedCeilings({
+    groupGround,
+    groupFloor2,
+    DIMS,
+    bayXs,
+    stair,
+    stairX0,
+    xLeft,
+    xRight,
+    zFront,
+    zRear,
+    mats: { matBlackSteel, matWarmLED, matMarbleWhite },
   });
 
   // ---- Build Third Floor: Modern Pizza Hut Dine-In Restaurant ----
