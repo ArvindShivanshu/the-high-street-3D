@@ -256,10 +256,11 @@ export function createSite(textures) {
     block(29 * side, 14, -side * Math.PI / 2, 4, 5, ctxStone);
     for (let i = 0; i < 4; i++) addCourtyardTree(root, side * (9.6 + i * 4), 0, -12, 1.13 + 0.08 * i, matTrunk);
   }
-  // Low planted borders along both side elevations.
+  // Low planted borders along both side elevations (East shifted outward to clear widened stair/gallery).
   for (const side of [-1, 1]) {
-    addPlanterWithGrasses(root, side * 9.22, -1.52, 0.86, 2.95, matConcrete, matSoil);
-    addPlanterWithGrasses(root, side * 9.22, 1.38, 0.86, 2.55, matConcrete, matSoil);
+    const px = side === 1 ? 9.85 : -9.22;
+    addPlanterWithGrasses(root, px, -1.52, 0.86, 2.95, matConcrete, matSoil);
+    addPlanterWithGrasses(root, px, 1.38, 0.86, 2.55, matConcrete, matSoil);
   }
   // Parked sedan for realistic architectural scale
   addSedanSilhouette(root, -18.5, 11.4, 0.04);

@@ -9,10 +9,10 @@ const FT = 0.3048;
 
 // Dimensions based on A-101 and A-201. The circulation bay includes a public return gallery.
 export const DIMS = {
-  totalWidth: 55 * FT + 0.60, // 17.364 m (widened +0.60m on East side only for wider stairs)
-  stairExtra: 0.60,         // East-only width addition
+  totalWidth: 55 * FT + 1.15, // 17.914 m (widened on East side only for wider stairs & gallery)
+  stairExtra: 1.15,         // East-only width addition
   stairWidth: 1.72,         // 5'-8" generous commercial staircase width (was 1.12m)
-  galleryWidth: 1.10,       // public passage alongside the stair
+  galleryWidth: 1.65,       // generous public passage & WC corridor alongside the stair (all 3 floors)
   depth: 20 * FT,           // 6.096 m
   balconyDepth: 4 * FT,     // 1.219 m cantilever overhang
   f1Height: 11 * FT,        // 3.353 m clear
@@ -513,7 +513,7 @@ export function createBuilding(textures) {
   const stair = {
     left: stairEdge, right: xRight, front: 2.88, back: -1.44,
     upper: DIMS.f1Top + 0.04, count: 15, facade: zFront,
-    flightX: stairEdge + (DIMS.stairWidth - DIMS.wallT) / 2, galleryX: stairX0 + 0.64,
+    flightX: stairEdge + (DIMS.stairWidth - DIMS.wallT) / 2, galleryX: stairX0 + DIMS.galleryWidth / 2,
     landingZ: -2.09, balconyZ: zFront + DIMS.balconyDepth / 2,
   };
 
@@ -701,8 +701,8 @@ export function createBuilding(textures) {
   }
   // Ground Floor WC enclosure wall & upgraded fixtures (trimmed to inner face of East wall)
   // Leaves a doorway opening at x = stairX0 + 0.55 so the public corridor beside the stairs enters directly!
-  const wcDoorW = 0.86;
-  const wcDoorCX = stairX0 + 0.55;
+  const wcDoorW = 0.96;
+  const wcDoorCX = stairX0 + DIMS.galleryWidth / 2;
   const wcDoorL = wcDoorCX - wcDoorW / 2;
   const wcDoorR = wcDoorCX + wcDoorW / 2;
   const rearStairEnd = xRight - DIMS.wallT;
