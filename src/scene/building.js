@@ -995,7 +995,7 @@ export function createBuilding(textures) {
   addSeamlessBox(groupFloor2, DIMS.wallT, 1.65, 0.72, xRight - DIMS.wallT / 2, DIMS.f1Top + 1.82, zRear + eastSolidLen - 0.36, matBoardConcrete);
   const eastExtLen = eastWallFullD - eastSolidLen;
   addSeamlessBox(groupFloor2, DIMS.wallT, DIMS.f2Height, eastExtLen, xRight - DIMS.wallT / 2, DIMS.f1Top + DIMS.f2Height / 2, zRear + eastSolidLen + eastExtLen / 2, matBoardConcrete);
-  const eastWin2 = addWindowUnit(groupFloor2, eastSolidLen - 1.44, 1.65, xRight - 0.08, DIMS.f1Top + 1.82, zRear + eastSolidLen / 2, matBlackSteel, matFrostedGlass, false, true);
+  const eastWin2 = addWindowUnit(groupFloor2, eastSolidLen - 1.44, 1.65, xRight - 0.08, DIMS.f1Top + 1.82, zRear + eastSolidLen / 2, matBlackSteel, matGlass, false, true);
   eastWin2.rotation.y = Math.PI / 2;
   addBox(groupFloor2, rearStairW, DIMS.f2Height, DIMS.wallT, rearStairCX, DIMS.f1Top + DIMS.f2Height / 2, zRear + DIMS.wallT / 2, matBoardConcrete);
 

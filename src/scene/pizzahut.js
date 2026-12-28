@@ -347,7 +347,7 @@ export function buildFloor3PizzaHut({
     emissive: '#ffdca8',
     emissiveIntensity: 0.14,
   });
-  const eastWin3 = addWindowUnit(groupFloor3, eastSolidLen - 1.44, 1.65, xRight - 0.08, yBase + 1.82, zRear + eastSolidLen / 2, matBlackSteel, matFrostedGlass, false, true);
+  const eastWin3 = addWindowUnit(groupFloor3, eastSolidLen - 1.44, 1.65, xRight - 0.08, yBase + 1.82, zRear + eastSolidLen / 2, matBlackSteel, matGlass, false, true);
   eastWin3.rotation.y = Math.PI / 2;
   const rearStairW = xRight - DIMS.wallT - stairX0;
   addBox(groupFloor3, rearStairW, roofBottom3 - wallBot3, DIMS.wallT, stairX0 + rearStairW / 2, (roofBottom3 + wallBot3) / 2, zRear + DIMS.wallT / 2, matBoardConcrete);
