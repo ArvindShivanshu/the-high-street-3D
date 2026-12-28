@@ -277,13 +277,13 @@ export function buildFloor3PizzaHut({
   // Subtle RED LED soffit glow strip under roof overhang right above Pizza Hut
   addBox(groupFloor3, W - 0.56, 0.032, 0.065, 0, roofBottom3 - 0.018, zFront + DIMS.balconyDepth - 0.28, matRedNeon, false, false);
 
-  // Illuminated red PIZZA HUT logo centered directly beneath "THE HIGH STREET" & flush on the transom band
+  // Illuminated red PIZZA HUT logo centered directly above Bay 2 double-door entrance on the transom band
   const phSignTex = makePizzaHutSignTexture();
   const phSignMesh = new THREE.Mesh(
-    new THREE.PlaneGeometry(1.95, 0.34),
+    new THREE.PlaneGeometry(2.05, 0.33),
     new THREE.MeshBasicMaterial({ map: phSignTex, transparent: true, depthWrite: false })
   );
-  phSignMesh.position.set(0, roofBottom3 - 0.175, zFront + 0.08);
+  phSignMesh.position.set(bayXs[2], roofBottom3 - 0.17, zFront + 0.08);
   groupFloor3.add(phSignMesh);
 
   // Glass balustrade + brushed steel spigots & top rail (flush westEdge = xLeft)
@@ -536,8 +536,7 @@ export function buildFloor3PizzaHut({
   addCyl(groupFloor3, 0.036, 0.15, 0.73, 10, diningEndX - 1.55, y3 + 0.365, 1.9, matBlackSteel);
   addDiningChair(groupFloor3, diningEndX - 1.55, y3, 1.4, 0, matOak);
   addDiningChair(groupFloor3, diningEndX - 1.55, y3, 2.4, Math.PI, matOak);
-  // Low divider screen + Beverage / Wait Station along front-right of dining area
-  addBox(groupFloor3, 0.08, 1.25, 2.05, diningEndX + 0.02, y3 + 0.625, 1.85, matWalnutSmooth);
+  // Beverage / Wait Station along front-right of dining area (open transition into light kitchen tile)
   addBox(groupFloor3, 1.15, 0.92, 0.48, diningEndX - 0.62, y3 + 0.46, 2.38, matWalnutSmooth);
   addBox(groupFloor3, 1.18, 0.04, 0.52, diningEndX - 0.62, y3 + 0.94, 2.38, matMarbleWhite);
   addBox(groupFloor3, 0.42, 0.52, 0.34, diningEndX - 0.62, y3 + 1.22, 2.38, matBlackSteel);
@@ -646,6 +645,11 @@ export function buildFloor3PizzaHut({
   addBox(groupFloor3, wcLeftSegW, h3 - 0.22, 0.1, wcL + wcLeftSegW / 2, y3 + (h3 - 0.22) / 2, wcFZ, matPlaster);
   addBox(groupFloor3, 0.2, h3 - 0.22, 0.1, wcR - 0.1, y3 + (h3 - 0.22) / 2, wcFZ, matPlaster);
   addBox(groupFloor3, wcDoorW3, h3 - 2.34, 0.1, wcR - 0.2 - wcDoorW3 / 2, y3 + 2.12 + (h3 - 2.34) / 2, wcFZ, matPlaster);
+  // White restroom door with brushed steel lever handle (matches clean top-view cutaway)
+  const wcDoorCX3 = wcR - 0.2 - wcDoorW3 / 2;
+  const wcDoorLeaf = addBox(groupFloor3, wcDoorW3 - 0.04, 2.1, 0.045, wcDoorCX3, y3 + 1.05, wcFZ + 0.01, matMarbleWhite, false, true);
+  wcDoorLeaf.userData.decorative = true;
+  addBox(groupFloor3, 0.11, 0.025, 0.06, wcDoorCX3 - wcDoorW3 * 0.34, y3 + 1.02, wcFZ + 0.05, matBrushedSteel, false, false).userData.decorative = true;
   // Toilet, vanity sink, illuminated mirror & WC ceiling downlight
   addBox(groupFloor3, 0.38, 0.66, 0.18, wcCX + 0.34, y3 + 0.34, wcRZ + 0.14, matMarbleWhite);
   addCyl(groupFloor3, 0.19, 0.15, 0.38, 18, wcCX + 0.34, y3 + 0.2, wcRZ + 0.44, matMarbleWhite);
@@ -663,7 +667,7 @@ export function buildFloor3PizzaHut({
     groupFloor3.add(p);
     glowLights.push(p);
   });
-  const redBounce = new THREE.PointLight('#ff4b42', 3.6, 5.4, 1.8);
+  const redBounce = new THREE.PointLight('#ff4b42', 5.2, 6.2, 1.65);
   redBounce.position.set(dCX, y3 + 2.0, zRear + 1.25);
   groupFloor3.add(redBounce);
   glowLights.push(redBounce);

@@ -88,8 +88,8 @@ const CAMERA_PRESETS = {
   },
   plan3: {
     label: 'Pizza Hut (Floor 3)',
-    pos: new THREE.Vector3(9.5, 22.8, 15.8),
-    target: new THREE.Vector3(0.0, 7.6, 0.4),
+    pos: new THREE.Vector3(0.3, 21.8, 9.2),
+    target: new THREE.Vector3(0.3, 7.4, 0.3),
     cutaway: 'floor3',
   },
 };
