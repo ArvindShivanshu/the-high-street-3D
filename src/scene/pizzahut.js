@@ -389,11 +389,28 @@ export function buildFloor3PizzaHut({
   for (let i = 0; i < stair.count; i++) {
     const sh = rise3 * (i + 1) / stair.count;
     const sz = stair.front - (i + 0.5) * tread3;
-    // Sloped concrete stair waist (0.26m thick) gives full 3.2m headroom on Stair 1 below!
-    addBox(groupFloor3, 0.96, 0.26, tread3 + 0.04, stair.flightX, DIMS.f1Top + sh - 0.13, sz, matArchConcrete).userData.surface = true;
+    // Individual step body tucked cleanly behind smooth diagonal concrete soffit below!
+    addBox(groupFloor3, 0.96, 0.24, tread3 + 0.02, stair.flightX, DIMS.f1Top + sh - 0.12, sz, matArchConcrete).userData.surface = true;
     addBox(groupFloor3, 0.97, 0.026, tread3 + 0.018, stair.flightX, DIMS.f1Top + sh + 0.013, sz, matTravertine).userData.surface = true;
     if (i % 2 === 0) addBox(groupFloor3, 0.045, 0.05, 0.095, stairEdge + 0.025, DIMS.f1Top + sh + 0.22, sz, matWarmLED, false, false);
   }
+  // Smooth continuous poured-concrete diagonal soffit hiding step undersides cleanly from Stair 1 below!
+  const soffitLen3 = Math.hypot(run3, rise3) + 0.18;
+  const soffitAngle3 = Math.atan2(rise3, run3);
+  const soffit3 = addBox(
+    groupFloor3,
+    1.0,
+    0.16,
+    soffitLen3,
+    stair.flightX,
+    DIMS.f1Top + rise3 / 2 - 0.2,
+    (stair.front + stair.back) / 2,
+    matArchConcrete,
+    true,
+    true
+  );
+  soffit3.rotation.x = soffitAngle3;
+  soffit3.userData.decorative = true;
   // Matching wall-mounted brushed steel handrail + 6 standoff brackets along Stair 2 (same as Stair 1!)
   const rail3 = addCyl(groupFloor3, 0.025, 0.025, Math.hypot(run3, rise3), 12, stairEdge + 0.09, DIMS.f1Top + 1.0 + rise3 / 2, (stair.front + stair.back) / 2, matBrushedSteel);
   rail3.rotation.x = -Math.atan2(run3, rise3);
