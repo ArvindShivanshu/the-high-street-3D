@@ -639,39 +639,98 @@ export function createBuilding(textures) {
     });
   });
 
-  // Wall-mounted split-AC outdoor condensers attached to every shop/bay across all 3 floors
-  const matAcBody = new THREE.MeshStandardMaterial({ color: '#d7dadf', roughness: 0.48, metalness: 0.25 });
-  const matAcGrille = new THREE.MeshStandardMaterial({ color: '#2b2f35', roughness: 0.75, metalness: 0.3 });
+  // Realistic wall-mounted split-AC outdoor condensers attached to every shop/bay across all 3 floors
+  const matAcBody = new THREE.MeshStandardMaterial({ color: '#dcdfe4', roughness: 0.42, metalness: 0.28 });
+  const matAcTrim = new THREE.MeshStandardMaterial({ color: '#b9bec6', roughness: 0.46, metalness: 0.35 });
+  const matAcGrille = new THREE.MeshStandardMaterial({ color: '#24282e', roughness: 0.72, metalness: 0.32 });
+  const matAcWire = new THREE.MeshStandardMaterial({ color: '#8f969f', roughness: 0.35, metalness: 0.75 });
+  const matAcBlade = new THREE.MeshStandardMaterial({ color: '#1b1e23', roughness: 0.55, metalness: 0.2 });
+  const matAcPipeCover = new THREE.MeshStandardMaterial({ color: '#cbc8c1', roughness: 0.62, metalness: 0.08 });
   const addWallACCondenser = (parent, x, y, large = false) => {
     const g = new THREE.Group();
     g.position.set(x, y, zRear);
     g.userData.decorative = true;
-    const cw = large ? 0.92 : 0.78;
-    const ch = large ? 0.64 : 0.56;
-    const cd = 0.30;
-    // Steel L-brackets flush against rear wall
-    [-cw * 0.32, cw * 0.32].forEach((bx) => {
-      addBox(g, 0.04, 0.34, 0.04, bx, -ch / 2 - 0.08, -0.02, matBlackSteel, false, false);
-      addBox(g, 0.04, 0.04, cd + 0.06, bx, -ch / 2 - 0.02, -cd / 2 - 0.02, matBlackSteel, false, false);
+    const cw = large ? 0.94 : 0.80;
+    const ch = large ? 0.66 : 0.58;
+    const cd = 0.32;
+    const bodyZ = -cd / 2 - 0.04;
+    const frontZ = -cd - 0.04;
+
+    // Bolted steel wall-mount L-brackets with 45° diagonal brace & rubber vibration pads
+    [-cw * 0.33, cw * 0.33].forEach((bx) => {
+      addBox(g, 0.036, 0.36, 0.03, bx, -ch / 2 - 0.14, -0.015, matBlackSteel, false, false);
+      addBox(g, 0.036, 0.03, cd + 0.06, bx, -ch / 2 - 0.025, -cd / 2 - 0.02, matBlackSteel, false, false);
+      const brace = addBox(g, 0.022, 0.022, 0.34, bx, -ch / 2 - 0.13, -0.14, matBlackSteel, false, false);
+      brace.rotation.x = 0.72;
+      // Rubber anti-vibration foot pad
+      addBox(g, 0.055, 0.022, 0.06, bx, -ch / 2 - 0.002, bodyZ, matAcBlade, false, false);
     });
-    // Condenser cabinet
-    addBox(g, cw, ch, cd, 0, 0, -cd / 2 - 0.04, matAcBody, true, true);
-    // Dark recessed fan grille & spinning fan blade facing outward (-Z)
+
+    // Main sheet-metal chassis + crisp overhanging top lid + recessed base pan
+    addBox(g, cw, ch - 0.04, cd, 0, 0, bodyZ, matAcBody, true, true);
+    addBox(g, cw + 0.024, 0.028, cd + 0.02, 0, ch / 2 - 0.008, bodyZ, matAcTrim, true, true);
+    addBox(g, cw + 0.012, 0.028, cd + 0.01, 0, -ch / 2 + 0.012, bodyZ, matAcTrim, false, true);
+
+    // Front recessed circular fan housing
     const fx = -cw * 0.14;
-    const fz = -cd - 0.048;
     const fr = large ? 0.23 : 0.20;
-    const shroud = addCyl(g, fr, fr, 0.02, 16, fx, 0.01, fz, matAcGrille, false, false);
-    shroud.rotation.x = Math.PI / 2;
-    const fan = addCyl(g, fr - 0.03, fr - 0.03, 0.026, 8, fx, 0.01, fz - 0.008, matBlackSteel, false, false);
-    fan.rotation.x = Math.PI / 2;
-    fan.userData.animated = true;
-    rotatingFans.push({ mesh: fan, axis: 'y' });
-    // Right-side louver vents & insulated refrigerant conduit rising neatly into wall above
-    for (let s = 0; s < 5; s++) {
-      addBox(g, cw * 0.24, 0.022, 0.015, cw * 0.28, -ch * 0.26 + s * (ch * 0.13), -cd - 0.045, matAcGrille, false, false);
+    const cavity = addCyl(g, fr, fr, 0.018, 24, fx, 0.005, frontZ - 0.005, matAcGrille, false, false);
+    cavity.rotation.x = Math.PI / 2;
+    const bezel = new THREE.Mesh(new THREE.TorusGeometry(fr, 0.014, 10, 24), matAcTrim);
+    bezel.position.set(fx, 0.005, frontZ - 0.012);
+    g.add(bezel);
+
+    // Animated 3-blade spinning fan rotor inside the shroud
+    const fanGroup = new THREE.Group();
+    fanGroup.position.set(fx, 0.005, frontZ - 0.014);
+    const hub = addCyl(fanGroup, 0.042, 0.042, 0.02, 12, 0, 0, 0, matAcBlade, false, false);
+    hub.rotation.x = Math.PI / 2;
+    for (let b = 0; b < 3; b++) {
+      const ang = (b * Math.PI * 2) / 3;
+      const bladeWrap = new THREE.Group();
+      bladeWrap.rotation.z = ang;
+      const blade = addBox(bladeWrap, 0.068, fr - 0.04, 0.008, 0.02, (fr - 0.04) * 0.5 + 0.02, 0, matAcBlade, false, false);
+      blade.rotation.y = 0.35;
+      fanGroup.add(bladeWrap);
     }
-    addCyl(g, 0.022, 0.022, 0.65, 8, cw / 2 + 0.05, 0.24, -0.09, matBlackSteel, false, false);
-    addBox(g, 0.10, 0.05, 0.05, cw / 2 + 0.02, -0.06, -0.09, matBlackSteel, false, false);
+    fanGroup.userData.animated = true;
+    rotatingFans.push({ mesh: fanGroup, axis: 'z' });
+    g.add(fanGroup);
+
+    // Protective wire safety grille (concentric rings + crossbars in front of spinning blades)
+    [fr * 0.42, fr * 0.72, fr * 0.96].forEach((rr) => {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(rr, 0.0045, 6, 20), matAcWire);
+      ring.position.set(fx, 0.005, frontZ - 0.024);
+      g.add(ring);
+    });
+    for (let c = 0; c < 4; c++) {
+      const bar = addBox(g, fr * 1.94, 0.006, 0.006, fx, 0.005, frontZ - 0.024, matAcWire, false, false);
+      bar.rotation.z = (c * Math.PI) / 4;
+    }
+
+    // Right-side service panel seam, recessed dark louver vents & small brand badge
+    addBox(g, 0.008, ch - 0.06, 0.01, cw * 0.14, 0, frontZ - 0.006, matAcGrille, false, false);
+    for (let s = 0; s < 6; s++) {
+      addBox(g, cw * 0.22, 0.016, 0.012, cw * 0.31, -ch * 0.24 + s * (ch * 0.095), frontZ - 0.005, matAcGrille, false, false);
+    }
+    // Small brushed badge & recessed hand grip on side panel
+    addBox(g, 0.085, 0.028, 0.008, cw * 0.31, ch * 0.31, frontZ - 0.006, matAcWire, false, false);
+    addBox(g, 0.02, 0.11, 0.07, cw / 2 + 0.004, 0.02, bodyZ, matAcGrille, false, false);
+
+    // Side copper coil intake louver slats
+    for (let s = 0; s < 7; s++) {
+      addBox(g, 0.01, 0.016, cd - 0.06, -cw / 2 - 0.003, -ch * 0.3 + s * (ch * 0.1), bodyZ, matAcGrille, false, false);
+    }
+
+    // Side service valve block + PVC insulated refrigerant line trunking curving into wall
+    addBox(g, 0.065, 0.12, 0.09, cw / 2 + 0.032, -ch * 0.2, bodyZ + 0.04, matAcTrim, false, false);
+    addBox(g, 0.052, 0.36, 0.052, cw / 2 + 0.042, 0.06, -0.045, matAcPipeCover, false, false);
+    addBox(g, 0.052, 0.052, 0.09, cw / 2 + 0.042, -0.1, -0.07, matAcPipeCover, false, false);
+    // Wall flange escutcheon plate
+    addBox(g, 0.09, 0.09, 0.016, cw / 2 + 0.042, 0.23, -0.008, matAcTrim, false, false);
+    // Subtle black condensate drain hose tucked below valve
+    addCyl(g, 0.01, 0.01, 0.16, 6, cw / 2 + 0.04, -ch * 0.36, -0.06, matAcBlade, false, false);
+
     parent.add(g);
   };
   // Ground Floor: 1 condenser beside each of the 4 shop service doors (well clear of door swings)
