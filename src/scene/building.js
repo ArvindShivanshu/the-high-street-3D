@@ -804,7 +804,7 @@ export function createBuilding(textures) {
     parent.add(g);
   };
   // Ground Floor: 1 condenser beside each of the 4 shop service doors (well clear of door swings)
-  bayXs.forEach((bx) => addWallACCondenser(groupGround, bx - 0.65, 1.68, false));
+  bayXs.forEach((bx) => addWallACCondenser(groupGround, bx - 0.65, 2.02, false));
   // First Floor (Level 2): 1 condenser mounted cleanly below each rear transom window
   bayXs.forEach((bx) => addWallACCondenser(groupFloor2, bx, DIMS.f1Top + 1.52, false));
   // Third Floor (Pizza Hut): 2 dining condensers + 2 heavy-duty kitchen condensers
