@@ -886,8 +886,9 @@ export function createBuilding(textures) {
   addBox(groupFloor2, floorW, 0.04, DIMS.balconyDepth, floorX,
     DIMS.f1Top + 0.02, zFront + DIMS.balconyDepth / 2, matTerrazzo).userData.surface = true;
   addBox(groupFloor2, balWidth - 0.4, 0.024, 0.05, balCenter, DIMS.f1Top - DIMS.slabThick - 0.01, balFrontZ - 0.08, matWarmLED, false, false);
-  const guardLength = balFrontZ - stair.back;
-  const guardZ = (balFrontZ + stair.back) / 2;
+  // Leave z = stair.front..balFrontZ open so you can step smoothly onto Stair 2 (up to Pizza Hut Level 3)
+  const guardLength = stair.front - stair.back;
+  const guardZ = (stair.front + stair.back) / 2;
   addBox(groupFloor2, 0.036, DIMS.balustradeH, guardLength, stairEdge - 0.025,
     stair.upper + DIMS.balustradeH / 2, guardZ, matBalustradeGlass, false, false);
   addBox(groupFloor2, 0.046, 0.038, guardLength, stairEdge - 0.025, stair.upper + DIMS.balustradeH, guardZ, matBlackSteel);
@@ -1272,8 +1273,9 @@ export function createBuilding(textures) {
       wcSignMesh.position.set(stairX0 + DIMS.galleryWidth / 2, h - 0.72, zFront + 0.025);
       layer.add(wcSignMesh);
     } else {
-      // First-floor fluted wood divider wall alongside the stairs (matching Ground Floor)
-      addBox(layer, 0.08, h - 0.02, 4.52, stairEdge - 0.04, cy, 0.79, matFlutedWood);
+      // First-floor fluted wood divider wall alongside the stairs (leaves a 1.3m front entry gap for Stair 2!)
+      const divLen = 3.22;
+      addBox(layer, 0.08, h - 0.02, divLen, stairEdge - 0.04, cy, zRear + 1.56 + divLen / 2, matFlutedWood);
       addBox(layer, 0.04, h, 5.54, stairX0 + 0.1, cy, 0, matFlutedWood);
     }
     const end = zRear + eastSolidLen;
@@ -1281,10 +1283,10 @@ export function createBuilding(textures) {
       addBox(layer, 0.14, h, 0.032, xRight - 0.06, cy, end + i * (zFront - end) / 23, matBlackSteel);
     }
     if (layer === groupFloor2) {
-      for (let i = 0; i < 9; i++) addBox(layer, 0.033, h, 0.14, stairEdge + 0.025 + i * 0.124, cy, zFront - 0.06, matBlackSteel);
-      // Clean top horizontal steel header rail tying the front louver fins into the roof slab
+      // Keep the front stair entrance open on Level 2 so you can walk straight up Stair 2 to Pizza Hut!
+      // Clean top horizontal steel header rail tying the east louvers into the Level 3 transition
       addBox(layer, DIMS.stairWidth + 0.04, 0.08, 0.18, stairEdge + DIMS.stairWidth / 2, top - 0.04, zFront - 0.06, matBlackSteel);
-      // Full-height fluted walnut trim pilaster lining the left edge of the staircase bay (matches 04-front-elevation-dusk.jpg)
+      // Full-height fluted walnut trim pilaster lining the left edge of the staircase bay
       addBox(layer, 0.24, h, 0.24, stairX0 + 0.1, cy, zFront - 0.12, matFlutedWood);
     }
   }
