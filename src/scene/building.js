@@ -612,32 +612,7 @@ export function createBuilding(textures) {
     addCyl(groupGround, 0.09, 0.09, 0.105, 16, x, 0.76, zRear - 0.11, matPotDark).rotation.x = Math.PI / 2;
     addCyl(groupGround, 0.07, 0.07, 0.01, 16, x, 0.76, zRear - 0.17, matPotLight).rotation.x = Math.PI / 2;
   }
-  // Ground-level rear HVAC louvered cages (Image 7)
-  const hvacXs = [bayXs[0] - 1.15, bayXs[2] - 0.84];
-  hvacXs.forEach((hx, idx) => {
-    const cageW = idx === 1 ? 1.85 : 1.05;
-    const cageH = 1.48;
-    const cageD = 0.85;
-    // Frame + vertical louvers
-    addBox(groupGround, cageW, 0.05, cageD, hx, cageH, zRear - cageD / 2, matBlackSteel);
-    const numFins = Math.floor(cageW / 0.14);
-    for (let f = 0; f <= numFins; f++) {
-      addBox(groupGround, 0.025, cageH, 0.05, hx - cageW / 2 + (f * cageW) / numFins, cageH / 2, zRear - cageD, matBlackSteel);
-    }
-    for (const side of [-1, 1]) {
-      for (let i = 0; i < 7; i++) addBox(groupGround, 0.05, cageH, 0.035, hx + side * cageW / 2, cageH / 2, zRear - i * cageD / 7, matBlackSteel);
-    }
-    addBox(groupGround, cageW, 0.04, 0.05, hx, 0.04, zRear - cageD, matBlackSteel);
-    // Condenser units inside
-    const units = idx === 1 ? [-0.46, 0.46] : [0];
-    units.forEach((ux) => {
-      addBox(groupGround, 0.68, 1.08, 0.52, hx + ux, 0.56, zRear - 0.42, new THREE.MeshStandardMaterial({ color: '#45494e', roughness: 0.6, metalness: 0.5 }));
-      const fan = addCyl(groupGround, 0.22, 0.22, 0.04, 10, hx + ux, 0.72, zRear - 0.69, matBlackSteel, false, false);
-      fan.rotation.x = Math.PI / 2;
-      fan.userData.animated = true;
-      rotatingFans.push({ mesh: fan, axis: 'y' });
-    });
-  });
+  // Ground-level rear wall AC condensers replace the old boxy cages (every shop now has its own unit)
 
   // Realistic wall-mounted split-AC outdoor condensers attached to every shop/bay across all 3 floors
   const makeAcFrontTexture = () => {
@@ -803,8 +778,8 @@ export function createBuilding(textures) {
 
     parent.add(g);
   };
-  // Ground Floor: 1 condenser beside each of the 4 shop service doors (well clear of door swings)
-  bayXs.forEach((bx) => addWallACCondenser(groupGround, bx - 0.65, 2.02, false));
+  // Ground Floor: 1 condenser beside each of the 4 shop service doors (clear of door tracks & exhaust vents)
+  bayXs.forEach((bx) => addWallACCondenser(groupGround, bx - 0.48, 1.68, false));
   // First Floor (Level 2): 1 condenser mounted cleanly below each rear transom window
   bayXs.forEach((bx) => addWallACCondenser(groupFloor2, bx, DIMS.f1Top + 1.52, false));
   // Third Floor (Pizza Hut): 2 dining condensers + 2 heavy-duty kitchen condensers
