@@ -661,7 +661,7 @@ export function createBuilding(textures) {
   const eastFullLen = eastMainEndZ - zRear;
   addSeamlessBox(groupGround, DIMS.wallT, DIMS.f1Top, eastFullLen, xRight - DIMS.wallT / 2, DIMS.f1Top / 2, zRear + eastFullLen / 2, matBoardConcrete);
   // Seamless durable stone-panel interior cladding on East stairwell wall (full length, no seam)
-  const gEastClad = addSeamlessBox(groupGround, 0.028, DIMS.f1Top - 0.14, eastFullLen - DIMS.wallT, xRight - DIMS.wallT - 0.016, DIMS.f1Top / 2 + 0.06, zRear + DIMS.wallT + (eastFullLen - DIMS.wallT) / 2, matStairClad, 0.35);
+  const gEastClad = addSeamlessBox(groupGround, 0.028, DIMS.f1Top - 0.14, eastFullLen - DIMS.wallT, xRight - DIMS.wallT - 0.016, DIMS.f1Top / 2 + 0.06, zRear + DIMS.wallT + (eastFullLen - DIMS.wallT) / 2, matStairClad, 1.05);
   gEastClad.castShadow = false;
   gEastClad.userData.decorative = true;
   // Protective dark steel skirting baseboard along Ground East stairwell wall
@@ -678,7 +678,7 @@ export function createBuilding(textures) {
   const rearStairW = xRight - DIMS.wallT - stairX0;
   const rearStairCX = stairX0 + rearStairW / 2;
   addBox(groupGround, rearStairW, DIMS.f1Top, DIMS.wallT, rearStairCX, DIMS.f1Top / 2, zRear + DIMS.wallT / 2, matBoardConcrete);
-  const gRearClad = addSeamlessBox(groupGround, rearStairW - 0.02, DIMS.f1Top - 0.14, 0.028, rearStairCX, DIMS.f1Top / 2 + 0.06, zRear + DIMS.wallT + 0.016, matStairClad, 0.35);
+  const gRearClad = addSeamlessBox(groupGround, rearStairW - 0.02, DIMS.f1Top - 0.14, 0.028, rearStairCX, DIMS.f1Top / 2 + 0.06, zRear + DIMS.wallT + 0.016, matStairClad, 1.05);
   gRearClad.castShadow = false;
   gRearClad.userData.decorative = true;
 
@@ -1061,7 +1061,7 @@ export function createBuilding(textures) {
   addBox(groupFloor2, rearStairW, DIMS.f2Height, DIMS.wallT, rearStairCX, DIMS.f1Top + DIMS.f2Height / 2, zRear + DIMS.wallT / 2, matBoardConcrete);
   // Seamless durable stone-panel interior cladding across ENTIRE East stairwell wall (around eastWin2) & rear landing (Level 2)
   const addClad2 = (w, h, d, cx, cy, cz) => {
-    const m = addSeamlessBox(groupFloor2, w, h, d, cx, cy, cz, matStairClad, 0.35);
+    const m = addSeamlessBox(groupFloor2, w, h, d, cx, cy, cz, matStairClad, 1.05);
     m.castShadow = false;
     m.userData.decorative = true;
     return m;

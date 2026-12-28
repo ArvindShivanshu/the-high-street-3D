@@ -273,13 +273,13 @@ export function buildFloor3PizzaHut({
   // Subtle RED LED soffit glow strip under roof overhang right above Pizza Hut
   addBox(groupFloor3, W - 0.56, 0.032, 0.065, 0, roofBottom3 - 0.018, zFront + DIMS.balconyDepth - 0.28, matRedNeon, false, false);
 
-  // Illuminated red PIZZA HUT logo centered beneath "THE HIGH STREET"
+  // Illuminated red PIZZA HUT logo centered directly beneath "THE HIGH STREET" & flush on the transom band
   const phSignTex = makePizzaHutSignTexture();
   const phSignMesh = new THREE.Mesh(
-    new THREE.PlaneGeometry(3.3, 0.62),
+    new THREE.PlaneGeometry(1.95, 0.34),
     new THREE.MeshBasicMaterial({ map: phSignTex, transparent: true, depthWrite: false })
   );
-  phSignMesh.position.set(-0.65, roofBottom3 - 0.2, zFront + 0.06);
+  phSignMesh.position.set(0, roofBottom3 - 0.175, zFront + 0.08);
   groupFloor3.add(phSignMesh);
 
   // Glass balustrade + brushed steel spigots & top rail (flush westEdge = xLeft)
@@ -353,7 +353,7 @@ export function buildFloor3PizzaHut({
   addBox(groupFloor3, rearStairW, roofBottom3 - wallBot3, DIMS.wallT, stairX0 + rearStairW / 2, (roofBottom3 + wallBot3) / 2, zRear + DIMS.wallT / 2, matBoardConcrete);
   // Seamless durable stone-panel interior cladding across ENTIRE East stairwell wall (around eastWin3) & rear landing (Level 3)
   const addClad3 = (w, h, d, cx, cy, cz) => {
-    const m = addSeamlessBox(groupFloor3, w, h, d, cx, cy, cz, matStairClad, 0.35);
+    const m = addSeamlessBox(groupFloor3, w, h, d, cx, cy, cz, matStairClad, 1.05);
     m.castShadow = false;
     m.userData.decorative = true;
     return m;
