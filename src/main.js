@@ -485,6 +485,36 @@ async function init() {
     stopMoving();
   }
 
+  const isTouchDevice = () => window.matchMedia?.('(pointer: coarse)').matches || 'ontouchstart' in window;
+  const lockLandscape = async () => {
+    if (!isTouchDevice()) return;
+    try {
+      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+        await document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
+      }
+      await screen.orientation?.lock?.('landscape');
+    } catch {}
+  };
+  const unlockLandscape = () => {
+    if (!isTouchDevice()) return;
+    try {
+      screen.orientation?.unlock?.();
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    } catch {}
+  };
+
+  // Portrait phone rotate prompt dismiss button
+  const rotatePrompt = document.getElementById('rotate-prompt');
+  const rotateDismissBtn = document.getElementById('btn-rotate-dismiss');
+  if (rotateDismissBtn && rotatePrompt) {
+    rotateDismissBtn.addEventListener('click', () => {
+      rotatePrompt.classList.add('dismissed');
+      lockLandscape();
+    });
+  }
+
   function setWalkMode(enabled) {
     if (walkMode === enabled) return;
     walkMode = enabled;
@@ -515,8 +545,10 @@ async function init() {
       lastPointerY = null;
       player.root.visible = !firstPerson;
       updateWalkCamera(0);
+      lockLandscape();
     } else {
       document.body.classList.remove('walk-mode');
+      unlockLandscape();
       if (document.pointerLockElement === renderer.domElement) {
         document.exitPointerLock?.();
       }

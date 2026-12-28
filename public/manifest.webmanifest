@@ -1,0 +1,9 @@
+{
+  "name": "THE HIGH STREET — 3D Visualization",
+  "short_name": "High Street 3D",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0d121a",
+  "theme_color": "#0d121a",
+  "start_url": "/"
+}
