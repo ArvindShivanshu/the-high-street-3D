@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>THE HIGH STREET — Interactive 3D Architectural Visualization</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="canvas-container"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loader">
+      <div class="loader-inner">
+        <div class="loader-brand">THE HIGH STREET</div>
+        <div class="loader-sub">PBR Materials · HDRI · Planar Reflections · Color Grading</div>
+        <div class="loader-bar-track">
+          <div class="loader-bar-fill" id="loader-bar"></div>
+        </div>
+        <div class="loader-status" id="loader-status">Synthesizing architectural PBR textures…</div>
+      </div>
+    </div>
+
+    <!-- Top-Left Editorial Branding -->
+    <header class="hud-brand">
+      <div class="brand-kicker">3D ARCHITECTURAL VISUALIZATION</div>
+      <h1 class="brand-title">THE HIGH STREET</h1>
+      <div class="brand-meta" id="active-view-label">Hero Perspective · Blue Hour Dusk</div>
+    </header>
+
+    <!-- Top-Right Quick Bar -->
+    <div class="hud-top-actions">
+      <button class="chip-btn" id="btn-walk-mode" title="Enter Walk Mode (W)">
+        <span data-lucide="footprints"></span>
+        <span>Walk</span>
+      </button>
+      <button class="chip-btn" id="btn-toggle-ui" title="Toggle Studio Panel">
+        <span data-lucide="sliders-horizontal"></span>
+        <span>Studio</span>
+      </button>
+      <button class="chip-btn" id="btn-auto-orbit" title="Toggle Auto Orbit">
+        <span data-lucide="orbit"></span>
+        <span>Orbit</span>
+      </button>
+      <button class="chip-btn" id="btn-reset-cam" title="Reset Camera (R)">
+        <span data-lucide="rotate-ccw"></span>
+      </button>
+    </div>
+
+    <!-- Walk Mode Hint Pill (shown only in Walk Mode) -->
+    <div class="walk-hud" id="walk-hud" hidden>
+      <span class="walk-badge">WALK MODE</span>
+      <span><kbd>WASD</kbd> Move &nbsp;·&nbsp; <kbd>Shift</kbd> Run &nbsp;·&nbsp; <kbd>Mouse</kbd> Look &nbsp;·&nbsp; <kbd>V</kbd> 1st/3rd Person &nbsp;·&nbsp; <kbd>Esc</kbd> Exit</span>
+      <button class="walk-toggle-view" id="btn-walk-view">3rd Person</button>
+    </div>
+
+    <!-- Right Collapsible Studio Controls Panel -->
+    <aside class="studio-panel collapsed" id="studio-panel">
+      <div class="panel-scroll">
+        <!-- View / Cutaway Mode -->
+        <section class="panel-section">
+          <div class="section-label">Structure &amp; Cutaway</div>
+          <div class="segmented-grid cols-2" id="cutaway-modes">
+            <button class="seg-btn active" data-mode="full">Full Building</button>
+            <button class="seg-btn" data-mode="rooftop">Roof &amp; MEP</button>
+            <button class="seg-btn" data-mode="floor2">First Floor</button>
+            <button class="seg-btn" data-mode="floor1">Ground Plan</button>
+            <button class="seg-btn" data-mode="section">Section A–A</button>
+          </div>
+        </section>
+
+        <!-- HDRI Lighting Moods -->
+        <section class="panel-section">
+          <div class="section-label">HDRI Lighting Mood</div>
+          <div class="segmented-grid cols-2" id="mood-modes">
+            <button class="seg-btn active" data-mood="dusk">Blue Hour</button>
+            <button class="seg-btn" data-mood="golden">Golden Hour</button>
+            <button class="seg-btn" data-mood="day">Daylight</button>
+            <button class="seg-btn" data-mood="night">Midnight</button>
+          </div>
+        </section>
+
+        <!-- Color Grading Presets -->
+        <section class="panel-section">
+          <div class="section-label">Color Grading LUT</div>
+          <div class="segmented-grid cols-2" id="lut-modes">
+            <button class="seg-btn active" data-lut="dusk_cinema">Dusk Cinema</button>
+            <button class="seg-btn" data-lut="natural">Natural PBR</button>
+            <button class="seg-btn" data-lut="warm_editorial">Warm Editorial</button>
+            <button class="seg-btn" data-lut="crisp_arch">Crisp Arch</button>
+          </div>
+        </section>
+
+        <!-- Render Pipeline Toggles -->
+        <section class="panel-section">
+          <div class="section-label">Rendering Pipeline</div>
+          <label class="toggle-row">
+            <span>Planar Reflection</span>
+            <input type="checkbox" id="chk-reflection" />
+            <span class="toggle-switch"></span>
+          </label>
+          <label class="toggle-row">
+            <span>Atmospheric Particles</span>
+            <input type="checkbox" id="chk-particles" />
+            <span class="toggle-switch"></span>
+          </label>
+          <label class="toggle-row">
+            <span>Soft Shadows (PCF)</span>
+            <input type="checkbox" id="chk-shadows" checked />
+            <span class="toggle-switch"></span>
+          </label>
+          <label class="toggle-row">
+            <span>Color Grading &amp; Bloom</span>
+            <input type="checkbox" id="chk-post" checked />
+            <span class="toggle-switch"></span>
+          </label>
+        </section>
+
+        <!-- Fine Sliders -->
+        <section class="panel-section">
+          <div class="section-label">Optics &amp; Grading</div>
+
+          <div class="slider-row">
+            <div class="slider-head"><span>Exposure</span><span id="val-exposure">1.05</span></div>
+            <input type="range" id="rng-exposure" min="0.55" max="1.65" step="0.01" value="1.05" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-head"><span>Bloom Glow</span><span id="val-bloom">0.13</span></div>
+            <input type="range" id="rng-bloom" min="0" max="1.0" step="0.01" value="0.13" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-head"><span>Reflection Mix</span><span id="val-reflection">0.46</span></div>
+            <input type="range" id="rng-reflection" min="0" max="0.95" step="0.01" value="0.46" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-head"><span>Saturation</span><span id="val-saturation">0.97</span></div>
+            <input type="range" id="rng-saturation" min="0.4" max="1.6" step="0.01" value="0.97" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-head"><span>Contrast</span><span id="val-contrast">1.02</span></div>
+            <input type="range" id="rng-contrast" min="0.7" max="1.45" step="0.01" value="1.02" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-head"><span>Temperature</span><span id="val-temp">0.04</span></div>
+            <input type="range" id="rng-temp" min="-0.3" max="0.3" step="0.01" value="0.04" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-head"><span>Particle Density</span><span id="val-particles">1.00</span></div>
+            <input type="range" id="rng-particles" min="0.1" max="1.6" step="0.05" value="1.0" />
+          </div>
+        </section>
+
+        <!-- Keyboard Hint -->
+        <section class="panel-section hints">
+          <div><kbd>Drag</kbd> Orbit &nbsp; <kbd>Right-Drag</kbd> Pan &nbsp; <kbd>Scroll</kbd> Zoom</div>
+          <div><kbd>1</kbd>–<kbd>9</kbd> Cameras &nbsp; <kbd>R</kbd> Reset &nbsp; <kbd>H</kbd> UI</div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Bottom Camera Presets Dock -->
+    <nav class="camera-dock" id="camera-dock" aria-label="Camera presets">
+      <button class="cam-btn active" data-cam="hero">Hero 3/4</button>
+      <button class="cam-btn" data-cam="front">Front</button>
+      <button class="cam-btn" data-cam="east">Stair Side</button>
+      <button class="cam-btn" data-cam="west">West Side</button>
+      <button class="cam-btn" data-cam="rear">Rear Court</button>
+      <button class="cam-btn" data-cam="roof">Rooftop</button>
+      <button class="cam-btn" data-cam="plan1">Ground</button>
+      <button class="cam-btn" data-cam="plan2">First Floor</button>
+      <button class="cam-btn" data-cam="section">Section</button>
+    </nav>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

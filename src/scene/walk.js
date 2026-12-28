@@ -1,0 +1,112 @@
+import * as THREE from 'three';
+
+const radius = 0.265;
+const clamp = THREE.MathUtils.clamp;
+
+// The sensor is a narrow rectangle in the doorway's own coordinate system.
+// Only the active walker's feet are supplied. Keep the threshold safe on exit.
+export function updateDoors(doors, dt, walker) {
+  for (const door of doors) {
+    const { group, width, leaves, travel } = door;
+    const p = walker && group.worldToLocal(walker.clone());
+    const aligned = p && Math.abs(p.y + door.floorOffset) < 0.45;
+    const near = aligned && Math.abs(p.x) < width / 2 + 0.16 && Math.abs(p.z) < 1.25;
+    const occupied = aligned && Math.abs(p.x) < width / 2 + radius && Math.abs(p.z) < 0.52;
+    door.hold = near || occupied ? 0.65 : Math.max(0, door.hold - dt);
+    door.openAmount = clamp(door.openAmount + dt * (door.hold > 0 ? 2.85 : -1.65), 0, 1);
+    const offset = travel * THREE.MathUtils.smoothstep(door.openAmount, 0, 1);
+    for (const leaf of leaves) {
+      leaf.position.x = leaf.userData.startX + leaf.userData.direction * offset;
+    }
+  }
+}
+
+export function createWalkWorld(building, site) {
+  const obstacles = [];
+  const cameraBoxes = [];
+  const moving = [];
+  const stair = building.stair;
+  const { front, back, left, right, upper } = stair;
+
+  // Bake world bounds once before static geometry is batched for rendering.
+  // Keep only the moving panels live. Frames, fixed panes and furniture stay solid.
+  function collect(object) {
+    if (object.name === 'HUMAN_AVATAR' || object.userData.decorative) return;
+    if (object.userData.direction) {
+      const box = new THREE.Box3();
+      moving.push({ object, box });
+      obstacles.push(box);
+      cameraBoxes.push(box);
+      return;
+    }
+    if (object.isMesh) {
+      const box = new THREE.Box3().setFromObject(object);
+      const size = box.getSize(new THREE.Vector3());
+      if (box.min.y > upper + 2.9 || box.max.y < 0.1) return;
+      if (Math.max(size.x, size.y, size.z) < 0.24) return;
+      cameraBoxes.push(box);
+      if (!object.userData.surface && box.max.y > 0.27) obstacles.push(box);
+    }
+    object.children.forEach(collect);
+  }
+  for (const root of [building.root, site.root]) {
+    root.updateMatrixWorld(true);
+    collect(root);
+  }
+  function syncDoors() {
+    for (const { object, box } of moving) {
+      object.updateWorldMatrix(true, true);
+      box.setFromObject(object);
+    }
+  }
+  syncDoors();
+
+  function elevation(x, z, y) {
+    if (x >= left && x <= right && z <= front && z >= back) {
+      return THREE.MathUtils.lerp(0.2, upper, clamp((front - z) / (front - back) + 0.5 / stair.count, 0, 1));
+    }
+    if (y > upper - 0.35) return upper;
+    if (Math.abs(x) <= right && Math.abs(z) <= stair.facade + 0.04) return 0.2;
+    return z > 7.78 ? -0.055 : 0;
+  }
+
+  function clear(x, y, z) {
+    if (x < -18 || x > 18 || z < -12 || z > 14) return false;
+    for (const { min, max } of obstacles) {
+      if (max.y <= y + 0.11 || min.y >= y + 1.79) continue;
+      if (x < min.x - radius || x > max.x + radius || z < min.z - radius || z > max.z + radius) continue;
+      const dx = x - clamp(x, min.x, max.x);
+      const dz = z - clamp(z, min.z, max.z);
+      if (dx * dx + dz * dz < radius * radius) return false;
+    }
+    return true;
+  }
+
+  // Small independent axis steps keep sprinting from tunnelling through a pane
+  // and preserve motion parallel to the wall on an oblique approach.
+  function move(p, dx, dz) {
+    const steps = Math.ceil(Math.hypot(dx, dz) / 0.035);
+    for (let i = 0; i < steps; i++) {
+      for (const axis of ['x', 'z']) {
+        const x = axis === 'x' ? p.x + dx / steps : p.x;
+        const z = axis === 'z' ? p.z + dz / steps : p.z;
+        const y = elevation(x, z, p.y);
+        if (Math.abs(p.y - y) <= 0.26 && clear(x, y, z)) p.set(x, y, z);
+      }
+    }
+  }
+
+  const ray = new THREE.Ray();
+  const hit = new THREE.Vector3();
+  const padded = new THREE.Box3();
+  function cameraDistance(eye, direction, limit) {
+    ray.set(eye, direction);
+    for (const box of cameraBoxes) {
+      padded.copy(box).expandByScalar(0.115);
+      if (padded.containsPoint(eye)) return 0;
+      if (ray.intersectBox(padded, hit)) limit = Math.min(limit, eye.distanceTo(hit));
+    }
+    return limit;
+  }
+  return { move, clear, cameraDistance, syncDoors };
+}
