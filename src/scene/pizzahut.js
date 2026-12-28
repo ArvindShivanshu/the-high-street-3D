@@ -304,7 +304,7 @@ export function buildFloor3PizzaHut({
   // 2. ENVELOPE WALLS, GLAZING & UPPER STAIR FLIGHT
   // =========================================================================
   for (let i = 0; i <= 4; i++) {
-    const px = i === 0 ? xLeft + 0.28 : xLeft + DIMS.wallT + i * bayW;
+    const px = i === 0 ? xLeft + 0.26 : xLeft + DIMS.wallT + i * bayW;
     addBox(groupFloor3, 0.52, h3, 0.42, px, yBase + h3 / 2, zFront - 0.16, matTravertine);
     if (i < 4) {
       addBox(groupFloor3, bayW - 0.48, 0.34, 0.24, bayXs[i], roofBottom3 - 0.17, zFront - 0.14, matTravertine);
