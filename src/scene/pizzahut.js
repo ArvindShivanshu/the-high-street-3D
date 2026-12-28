@@ -10,6 +10,28 @@ function addBox(parent, w, h, d, x, y, z, mat, cast = true, receive = true) {
   return m;
 }
 
+function addSeamlessBox(parent, w, h, d, x, y, z, mat, scale = 0.28) {
+  const geo = new THREE.BoxGeometry(w, h, d);
+  const pos = geo.attributes.position;
+  const norm = geo.attributes.normal;
+  const uv = geo.attributes.uv;
+  for (let i = 0; i < pos.count; i++) {
+    const wx = pos.getX(i) + x;
+    const wy = pos.getY(i) + y;
+    const wz = pos.getZ(i) + z;
+    if (Math.abs(norm.getX(i)) > 0.5) uv.setXY(i, wz * scale, wy * scale);
+    else if (Math.abs(norm.getZ(i)) > 0.5) uv.setXY(i, wx * scale, wy * scale);
+    else uv.setXY(i, wx * scale, wz * scale);
+  }
+  uv.needsUpdate = true;
+  const m = new THREE.Mesh(geo, mat);
+  m.position.set(x, y, z);
+  m.castShadow = true;
+  m.receiveShadow = true;
+  parent.add(m);
+  return m;
+}
+
 function addCyl(parent, rt, rb, h, seg, x, y, z, mat, cast = true, receive = true) {
   const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat);
   m.position.set(x, y, z);
@@ -311,13 +333,13 @@ export function buildFloor3PizzaHut({
   addBox(groupFloor3, DIMS.wallT + 0.08, roofBottom3 - wallBot3, westWoodLen, xLeft + DIMS.wallT / 2 - 0.02, (roofBottom3 + wallBot3) / 2, zFront - westFrontLen - westWoodLen / 2, matFlutedWood);
   addBox(groupFloor3, DIMS.wallT, roofBottom3 - wallBot3, westRearLen, xLeft + DIMS.wallT / 2, (roofBottom3 + wallBot3) / 2, zRear + westRearLen / 2, matArchConcrete);
 
-  // East wall stops cleanly at stair.front (grill covers front landing beyond) + frosted privacy window
-  addBox(groupFloor3, DIMS.wallT, (yBase + 1.0) - wallBot3, eastSolidLen, xRight - DIMS.wallT / 2, (yBase + 1.0 + wallBot3) / 2, zRear + eastSolidLen / 2, matBoardConcrete);
-  addBox(groupFloor3, DIMS.wallT, h3 - 2.65, eastSolidLen, xRight - DIMS.wallT / 2, yBase + (h3 + 2.65) / 2, zRear + eastSolidLen / 2, matBoardConcrete);
-  addBox(groupFloor3, DIMS.wallT, 1.65, 0.72, xRight - DIMS.wallT / 2, yBase + 1.82, zRear + 0.36, matBoardConcrete);
-  addBox(groupFloor3, DIMS.wallT, 1.65, 0.72, xRight - DIMS.wallT / 2, yBase + 1.82, zRear + eastSolidLen - 0.36, matBoardConcrete);
+  // East wall stops cleanly at stair.front — seamless world-UV board-formed concrete + frosted privacy window
+  addSeamlessBox(groupFloor3, DIMS.wallT, (yBase + 1.0) - wallBot3, eastSolidLen, xRight - DIMS.wallT / 2, (yBase + 1.0 + wallBot3) / 2, zRear + eastSolidLen / 2, matBoardConcrete);
+  addSeamlessBox(groupFloor3, DIMS.wallT, h3 - 2.65, eastSolidLen, xRight - DIMS.wallT / 2, yBase + (h3 + 2.65) / 2, zRear + eastSolidLen / 2, matBoardConcrete);
+  addSeamlessBox(groupFloor3, DIMS.wallT, 1.65, 0.72, xRight - DIMS.wallT / 2, yBase + 1.82, zRear + 0.36, matBoardConcrete);
+  addSeamlessBox(groupFloor3, DIMS.wallT, 1.65, 0.72, xRight - DIMS.wallT / 2, yBase + 1.82, zRear + eastSolidLen - 0.36, matBoardConcrete);
   const eastExtLen3 = stair.front - (zRear + eastSolidLen);
-  addBox(groupFloor3, DIMS.wallT, roofBottom3 - wallBot3, eastExtLen3, xRight - DIMS.wallT / 2, (roofBottom3 + wallBot3) / 2, zRear + eastSolidLen + eastExtLen3 / 2, matBoardConcrete);
+  addSeamlessBox(groupFloor3, DIMS.wallT, roofBottom3 - wallBot3, eastExtLen3, xRight - DIMS.wallT / 2, (roofBottom3 + wallBot3) / 2, zRear + eastSolidLen + eastExtLen3 / 2, matBoardConcrete);
   const matFrostedGlass = new THREE.MeshStandardMaterial({
     color: '#c8cfd4',
     roughness: 0.86,
