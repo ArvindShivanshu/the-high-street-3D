@@ -639,6 +639,48 @@ export function createBuilding(textures) {
     });
   });
 
+  // Wall-mounted split-AC outdoor condensers attached to every shop/bay across all 3 floors
+  const matAcBody = new THREE.MeshStandardMaterial({ color: '#d7dadf', roughness: 0.48, metalness: 0.25 });
+  const matAcGrille = new THREE.MeshStandardMaterial({ color: '#2b2f35', roughness: 0.75, metalness: 0.3 });
+  const addWallACCondenser = (parent, x, y, large = false) => {
+    const g = new THREE.Group();
+    g.position.set(x, y, zRear);
+    g.userData.decorative = true;
+    const cw = large ? 0.92 : 0.78;
+    const ch = large ? 0.64 : 0.56;
+    const cd = 0.30;
+    // Steel L-brackets flush against rear wall
+    [-cw * 0.32, cw * 0.32].forEach((bx) => {
+      addBox(g, 0.04, 0.34, 0.04, bx, -ch / 2 - 0.08, -0.02, matBlackSteel, false, false);
+      addBox(g, 0.04, 0.04, cd + 0.06, bx, -ch / 2 - 0.02, -cd / 2 - 0.02, matBlackSteel, false, false);
+    });
+    // Condenser cabinet
+    addBox(g, cw, ch, cd, 0, 0, -cd / 2 - 0.04, matAcBody, true, true);
+    // Dark recessed fan grille & spinning fan blade facing outward (-Z)
+    const fx = -cw * 0.14;
+    const fz = -cd - 0.048;
+    const fr = large ? 0.23 : 0.20;
+    const shroud = addCyl(g, fr, fr, 0.02, 16, fx, 0.01, fz, matAcGrille, false, false);
+    shroud.rotation.x = Math.PI / 2;
+    const fan = addCyl(g, fr - 0.03, fr - 0.03, 0.026, 8, fx, 0.01, fz - 0.008, matBlackSteel, false, false);
+    fan.rotation.x = Math.PI / 2;
+    fan.userData.animated = true;
+    rotatingFans.push({ mesh: fan, axis: 'y' });
+    // Right-side louver vents & insulated refrigerant conduit rising neatly into wall above
+    for (let s = 0; s < 5; s++) {
+      addBox(g, cw * 0.24, 0.022, 0.015, cw * 0.28, -ch * 0.26 + s * (ch * 0.13), -cd - 0.045, matAcGrille, false, false);
+    }
+    addCyl(g, 0.022, 0.022, 0.65, 8, cw / 2 + 0.05, 0.24, -0.09, matBlackSteel, false, false);
+    addBox(g, 0.10, 0.05, 0.05, cw / 2 + 0.02, -0.06, -0.09, matBlackSteel, false, false);
+    parent.add(g);
+  };
+  // Ground Floor: 1 condenser beside each of the 4 shop service doors (well clear of door swings)
+  bayXs.forEach((bx) => addWallACCondenser(groupGround, bx - 0.65, 1.68, false));
+  // First Floor (Level 2): 1 condenser mounted cleanly below each rear transom window
+  bayXs.forEach((bx) => addWallACCondenser(groupFloor2, bx, DIMS.f1Top + 1.52, false));
+  // Third Floor (Pizza Hut): 2 dining condensers + 2 heavy-duty kitchen condensers
+  bayXs.forEach((bx, i) => addWallACCondenser(groupFloor3, bx, DIMS.f1Top + DIMS.roofShift + 1.52, i >= 2));
+
   // Left (West) Wall — Travertine front + fluted wood accent band + smooth architectural concrete rear (Image 6)
   const westFrontLen = 2.6;
   const westWoodLen = 1.0;
