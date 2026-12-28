@@ -34,44 +34,44 @@ function setProgress(pct, msg) {
 const CAMERA_PRESETS = {
   hero: {
     label: 'Hero Perspective',
-    pos: new THREE.Vector3(11.65, 2.67, 20.6),
-    target: new THREE.Vector3(1.05, 3.76, 1.5),
+    pos: new THREE.Vector3(12.8, 4.4, 24.5),
+    target: new THREE.Vector3(0.4, 5.4, 1.0),
     cutaway: 'full',
   },
   front: {
     label: 'Front Elevation',
-    pos: new THREE.Vector3(0.0, 3.1, 21.4),
-    target: new THREE.Vector3(0.0, 3.7, 0.0),
+    pos: new THREE.Vector3(0.0, 5.2, 26.8),
+    target: new THREE.Vector3(0.0, 5.4, 0.0),
     cutaway: 'full',
   },
   east: {
     label: 'Staircase Elevation',
-    pos: new THREE.Vector3(24.8, 3.7, 0.72),
-    target: new THREE.Vector3(2.5, 3.6, 0.2),
+    pos: new THREE.Vector3(28.5, 5.5, 0.72),
+    target: new THREE.Vector3(2.5, 5.3, 0.2),
     cutaway: 'full',
   },
   west: {
     label: 'West Elevation',
-    pos: new THREE.Vector3(-24.8, 3.7, 0.72),
-    target: new THREE.Vector3(-2.0, 3.6, 0.2),
+    pos: new THREE.Vector3(-28.5, 5.5, 0.72),
+    target: new THREE.Vector3(-2.0, 5.3, 0.2),
     cutaway: 'full',
   },
   rear: {
     label: 'Rear Service Court',
-    pos: new THREE.Vector3(-0.4, 3.2, -21.9),
-    target: new THREE.Vector3(0.0, 3.4, -0.5),
+    pos: new THREE.Vector3(-0.4, 5.0, -26.5),
+    target: new THREE.Vector3(0.0, 5.1, -0.5),
     cutaway: 'full',
   },
   roof: {
     label: 'Rooftop Solar & MEP',
-    pos: new THREE.Vector3(-10.5, 20.5, 14.4),
-    target: new THREE.Vector3(-0.5, 6.8, -0.2),
+    pos: new THREE.Vector3(-12.0, 24.8, 16.5),
+    target: new THREE.Vector3(-0.5, 10.4, -0.2),
     cutaway: 'rooftop',
   },
   section: {
     label: 'Section A–A',
-    pos: new THREE.Vector3(14.4, 4.25, 0.5),
-    target: new THREE.Vector3(-2.42, 4.14, 0.5),
+    pos: new THREE.Vector3(16.8, 5.8, 0.5),
+    target: new THREE.Vector3(-2.42, 5.6, 0.5),
     cutaway: 'section',
   },
   plan1: {
@@ -85,6 +85,12 @@ const CAMERA_PRESETS = {
     pos: new THREE.Vector3(7.5, 19.6, 13.5),
     target: new THREE.Vector3(0.0, 4.2, 0.4),
     cutaway: 'floor2',
+  },
+  plan3: {
+    label: 'Pizza Hut (Floor 3)',
+    pos: new THREE.Vector3(9.5, 22.8, 15.8),
+    target: new THREE.Vector3(0.0, 7.6, 0.4),
+    cutaway: 'floor3',
   },
 };
 
@@ -204,7 +210,7 @@ async function init() {
   contactShade(site.root, 0, 32, 14, 0, 0.5);
   contactShade(building.groupGround, 0.2, 14.8, 5.78, -0.76, 0);
   contactShade(building.groupFloor2, building.stair.upper, 14.8, 5.78, -0.76, 0);
-  for (const layer of [site.root, building.groupGround, building.groupFloor2, building.groupRoof, building.groupStair]) {
+  for (const layer of [site.root, building.groupGround, building.groupFloor2, building.groupFloor3, building.groupRoof, building.groupStair]) {
     batchStatic(layer);
   }
   const eye = new THREE.Vector3();

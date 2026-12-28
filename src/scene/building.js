@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { foliage } from './landscape.js';
 import { updateDoors } from './walk.js';
 import { createHuman } from './human.js';
+import { buildFloor3PizzaHut } from './pizzahut.js';
 
 const FT = 0.3048;
 
@@ -16,11 +17,13 @@ export const DIMS = {
   slabThick: 0.24,          // crisp architectural fascia slab edge (slightly bold for visual clarity)
   f1Top: 11.5 * FT,         // 3.505 m finished floor level 2
   f2Height: 11 * FT,        // 3.353 m clear
-  roofBottom: 22.5 * FT,    // 6.858 m
+  f2Top: 23.0 * FT,         // 7.010 m finished floor level 3 (Pizza Hut)
+  roofShift: 11.5 * FT,     // 3.505 m lift for roof slab & crown signage
+  roofBottom: 22.5 * FT,    // 6.858 m (Level 2 ceiling slab underside)
   roofTop: 23.0 * FT,       // 7.010 m
   parapetHeight: 3.5 * FT,  // 1.067 m
   balustradeH: 3.5 * FT,    // 1.067 m
-  totalHeight: 26.5 * FT,   // 8.077 m (crown sign slightly raised)
+  totalHeight: 38.0 * FT,   // 11.582 m (3-storey crown sign top)
   wallT: 0.24,
 };
 
@@ -402,10 +405,13 @@ export function createBuilding(textures) {
   groupGround.name = 'GroundFloorGroup';
   const groupFloor2 = new THREE.Group();
   groupFloor2.name = 'SecondFloorGroup';
+  const groupFloor3 = new THREE.Group();
+  groupFloor3.name = 'ThirdFloorPizzaHutGroup';
   const groupStair = new THREE.Group();
   const groupRoof = new THREE.Group();
   groupRoof.name = 'RoofGroup';
-  root.add(groupGround, groupFloor2, groupRoof, groupStair);
+  groupRoof.position.y = DIMS.roofShift;
+  root.add(groupGround, groupFloor2, groupFloor3, groupRoof, groupStair);
 
   // Coordinate helpers:
   // Centered on X: [-W/2 .. +W/2], Front face at z = +D/2, Rear face at z = -D/2
@@ -1305,11 +1311,10 @@ export function createBuilding(textures) {
   // =========================================================================
   // Deep cantilevered concrete roof slab
   addBox(groupRoof, W + 0.32, 0.22, D + DIMS.balconyDepth + 0.08, 0, DIMS.roofBottom + 0.11, DIMS.balconyDepth / 2, matArchConcrete, true, true);
-  // Recessed warm linear soffit LED strip across entire roof overhang
+  // Recessed warm linear soffit LED strip across roof overhang (replaced with Pizza Hut red LED on Level 3!)
   const roofLedZ = zFront + DIMS.balconyDepth - 0.28;
   const roofLedRightX = xRight - 0.26;
   const roofLedLeftX = xLeft + 0.26;
-  addBox(groupRoof, roofLedRightX - roofLedLeftX, 0.024, 0.045, (roofLedLeftX + roofLedRightX) / 2, DIMS.roofBottom - 0.015, roofLedZ, matWarmLED, false, false);
   // Side overhang LED strips trimmed flush with front LED strip (no protruding corner T-cap)
   const sideLedStartZ = zFront - 0.02;
   const sideLedLen = roofLedZ - sideLedStartZ;
@@ -1530,10 +1535,42 @@ export function createBuilding(textures) {
     patrol: { xMin: -7.5, xMax: 5.5, dir: 1, speed: 1.08, z: 5.1 },
   });
 
+  // ---- Build Third Floor: Modern Pizza Hut Dine-In Restaurant ----
+  buildFloor3PizzaHut({
+    groupFloor3,
+    DIMS,
+    stair,
+    bayXs,
+    bayW,
+    xLeft,
+    xRight,
+    zFront,
+    zRear,
+    stairX0,
+    stairEdge,
+    stairCenterX,
+    eastSolidLen,
+    westFrontLen,
+    westWoodLen,
+    westRearLen,
+    textures,
+    mats: {
+      matTravertine, matBoardConcrete, matArchConcrete, matStucco, matPlaster,
+      matFlutedWood, matBlackSteel, matBrushedSteel, matWalnutSmooth, matOak,
+      matTerrazzo, matMarbleWhite, matGlass, matBalustradeGlass, matWarmLED,
+      mirror,
+    },
+    addWindowUnit,
+    autoDoors,
+    glowLights,
+    npcHumans,
+  });
+
   function setCutawayMode(mode) {
-    groupGround.visible = mode !== 'floor2';
+    groupGround.visible = mode !== 'floor2' && mode !== 'floor3';
     groupFloor2.visible = mode !== 'floor1';
-    groupRoof.visible = mode !== 'floor2' && mode !== 'floor1';
+    groupFloor3.visible = mode === 'full' || mode === 'rooftop' || mode === 'floor3' || mode === 'section';
+    groupRoof.visible = mode === 'full' || mode === 'rooftop' || mode === 'section';
     for (const { human } of npcHumans) human.root.visible = mode === 'full';
   }
 
@@ -1577,7 +1614,7 @@ export function createBuilding(textures) {
   }
 
   return {
-    root, stair, bayXs, groupGround, groupFloor2, groupRoof, groupStair,
+    root, stair, bayXs, groupGround, groupFloor2, groupFloor3, groupRoof, groupStair,
     setCutawayMode,
     applyMood,
     update,

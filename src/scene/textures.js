@@ -557,6 +557,111 @@ export function createPBRTextures() {
     c.stroke();
   }
 
+  // 11. Warm Exposed Red Brick Wall (Pizza Hut dining hall feature wall)
+  const rbkColor = makeCanvas(512, 512);
+  const rbkHeight = makeCanvas(512, 512);
+  {
+    const c = rbkColor.getContext('2d');
+    const h = rbkHeight.getContext('2d');
+    c.fillStyle = '#c5b9aa'; // warm mortar
+    c.fillRect(0, 0, 512, 512);
+    h.fillStyle = '#404040';
+    h.fillRect(0, 0, 512, 512);
+
+    const rows = 16;
+    const cols = 6;
+    const bh = 512 / rows;
+    const bw = 512 / cols;
+    for (let r = 0; r < rows; r++) {
+      const off = (r % 2) * (bw * 0.5);
+      for (let col = -1; col <= cols; col++) {
+        const bx = col * bw + off + 3;
+        const by = r * bh + 3;
+        const rr = 148 + (rand() - 0.5) * 44;
+        const gg = 72 + (rand() - 0.5) * 26;
+        const bb = 50 + (rand() - 0.5) * 18;
+        c.fillStyle = `rgb(${Math.round(rr)},${Math.round(gg)},${Math.round(bb)})`;
+        c.fillRect(bx, by, bw - 6, bh - 6);
+        const hv = 185 + Math.round((rand() - 0.5) * 35);
+        h.fillStyle = `rgb(${hv},${hv},${hv})`;
+        h.fillRect(bx, by, bw - 6, bh - 6);
+      }
+    }
+    for (let i = 0; i < 1600; i++) {
+      c.fillStyle = rand() > 0.5 ? 'rgba(255,220,190,0.08)' : 'rgba(35,16,10,0.12)';
+      c.fillRect(rand() * 512, rand() * 512, 3, 2);
+    }
+  }
+  const rbkNormal = heightToNormal(rbkHeight, 3.0);
+
+  // 12. Warm Honey Oak Plank Flooring (Pizza Hut dining hall)
+  const oakColor = makeCanvas(512, 512);
+  const oakRough = makeCanvas(512, 512);
+  {
+    const c = oakColor.getContext('2d');
+    const r = oakRough.getContext('2d');
+    const planks = 8;
+    const pw = 512 / planks;
+    for (let p = 0; p < planks; p++) {
+      const x = p * pw;
+      const tone = (rand() - 0.5) * 22;
+      c.fillStyle = `rgb(${182 + tone},${140 + tone * 0.75},${98 + tone * 0.5})`;
+      c.fillRect(x, 0, pw, 512);
+      r.fillStyle = `rgb(${120 + Math.round((rand() - 0.5) * 24)},${120},${120})`;
+      r.fillRect(x, 0, pw, 512);
+      for (let g = 0; g < 18; g++) {
+        c.fillStyle = rand() > 0.5 ? 'rgba(110,72,40,0.12)' : 'rgba(232,196,154,0.1)';
+        c.fillRect(x + rand() * pw, 0, 1.5, 512);
+      }
+      c.fillStyle = 'rgba(72,48,26,0.45)';
+      c.fillRect(x, 0, 2, 512);
+      const jointY = Math.round(((p * 173) % 420) + 40);
+      c.fillRect(x, jointY, pw, 2);
+    }
+  }
+
+  // 13. Digital Pizza Hut Menu Board (4 panels)
+  const pMenuCanvas = makeCanvas(1024, 224);
+  {
+    const c = pMenuCanvas.getContext('2d');
+    c.fillStyle = '#181414';
+    c.fillRect(0, 0, 1024, 224);
+    for (let i = 0; i < 4; i++) {
+      const px = i * 256 + 10;
+      c.fillStyle = i % 2 === 0 ? '#231816' : '#1d1614';
+      c.fillRect(px, 12, 236, 200);
+      // Red top accent strip
+      c.fillStyle = '#d92626';
+      c.fillRect(px, 12, 236, 10);
+      // Stylized glowing pizza circle graphic
+      const cx = px + 68;
+      const cy = 112;
+      c.fillStyle = '#d98f3f';
+      c.beginPath();
+      c.arc(cx, cy, 46, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = '#f2c155';
+      c.beginPath();
+      c.arc(cx, cy, 38, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = '#c42e24';
+      [[-16, -12], [14, -14], [0, 2], [-12, 18], [16, 14]].forEach(([dx, dy]) => {
+        c.beginPath();
+        c.arc(cx + dx, cy + dy, 7, 0, Math.PI * 2);
+        c.fill();
+      });
+      // Menu lines
+      c.fillStyle = '#fff1d9';
+      c.font = 'bold 16px sans-serif';
+      c.fillText(['SUPREME', 'PEPPERONI', 'MARGHERITA', 'MEAT LOVERS'][i], px + 124, 72);
+      c.fillStyle = 'rgba(255,235,210,0.75)';
+      c.font = '13px monospace';
+      c.fillText('$14.99', px + 124, 102);
+      c.fillText('$17.99', px + 124, 128);
+      c.fillText('COMBO +$5', px + 124, 162);
+    }
+  }
+
   return {
     travertine: {
       map: configureTexture(travColor, { repeatX: 1.5, repeatY: 1.5 }),
@@ -591,6 +696,14 @@ export function createPBRTextures() {
       map: configureTexture(brColor, { repeatX: 7, repeatY: 4 }),
       normalMap: configureTexture(brNormal, { repeatX: 7, repeatY: 4, srgb: false }),
     },
+    brickWall: {
+      map: configureTexture(rbkColor, { repeatX: 3.2, repeatY: 1.8 }),
+      normalMap: configureTexture(rbkNormal, { repeatX: 3.2, repeatY: 1.8, srgb: false }),
+    },
+    oakPlank: {
+      map: configureTexture(oakColor, { repeatX: 4.5, repeatY: 2.2 }),
+      roughnessMap: configureTexture(oakRough, { repeatX: 4.5, repeatY: 2.2, srgb: false }),
+    },
     asphalt: {
       map: configureTexture(asColor, { repeatX: 10, repeatY: 3 }),
       roughnessMap: configureTexture(asRough, { repeatX: 10, repeatY: 3, srgb: false }),
@@ -600,6 +713,7 @@ export function createPBRTextures() {
       roughnessMap: configureTexture(solRough, { repeatX: 1, repeatY: 1, srgb: false }),
     },
     menuBoard: configureTexture(menuCanvas, { repeatX: 1, repeatY: 1 }),
+    pizzaMenu: configureTexture(pMenuCanvas, { repeatX: 1, repeatY: 1 }),
     artwork: configureTexture(artCanvas, { repeatX: 1, repeatY: 1 }),
   };
 }
