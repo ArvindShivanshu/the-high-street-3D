@@ -874,8 +874,8 @@ export function createBuilding(textures) {
   // continuous front balcony, outside the full-height tenancy wall.
   const balFrontZ = zFront + DIMS.balconyDepth - 0.1;
   const westEdge = xLeft;
-  const balWidth = stairEdge - westEdge;
-  const balCenter = (westEdge + stairEdge) / 2;
+  const balWidth = stairX0 - westEdge;
+  const balCenter = (westEdge + stairX0) / 2;
   const galleryEnd = zFront + DIMS.balconyDepth;
   const galleryZ = (galleryEnd + stair.back) / 2;
   const galleryD = galleryEnd - stair.back;
@@ -897,13 +897,7 @@ export function createBuilding(textures) {
   }
   addBox(groupFloor2, floorW - 0.15, 0.04, D - 0.3, floorX + 0.075, DIMS.f1Top + 0.02, 0, matTerrazzo, false, true).userData.surface = true;
 
-  // Extend front landing slab across Stair 2 front (stairEdge..xRight) so the front glass rail rests solidly on concrete!
-  addBox(groupFloor2, DIMS.stairWidth, DIMS.slabThick, DIMS.balconyDepth, stairEdge + DIMS.stairWidth / 2,
-    DIMS.f1Top - DIMS.slabThick / 2, zFront + DIMS.balconyDepth / 2, matArchConcrete).userData.surface = true;
-  addBox(groupFloor2, DIMS.stairWidth, 0.04, DIMS.balconyDepth, stairEdge + DIMS.stairWidth / 2,
-    DIMS.f1Top + 0.02, zFront + DIMS.balconyDepth / 2, matTerrazzo).userData.surface = true;
-
-  // Front glass balustrade runs cleanly from xLeft to stairEdge; the extended East louver grill encloses the stair side!
+  // Front glass balustrade ends cleanly at stairX0 where the full-height black louver screen begins!
   addBox(groupFloor2, balWidth, DIMS.balustradeH, 0.04, balCenter, stair.upper + DIMS.balustradeH / 2, balFrontZ, matBalustradeGlass, false, false);
   addBox(groupFloor2, balWidth + 0.04, 0.045, 0.07, balCenter, stair.upper + DIMS.balustradeH + 0.02, balFrontZ, matBrushedSteel, false, false);
   // Flush west return balustrade closing the left end of the front balcony (no side wraparound)
