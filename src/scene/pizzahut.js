@@ -484,37 +484,48 @@ export function buildFloor3PizzaHut({
   addBox(groupFloor3, 0.56, 0.44, D - 1.5, dLeft + 0.34, y3 + 0.22, 0.0, matRedLeather);
   addBox(groupFloor3, 0.14, 0.68, D - 1.5, dLeft + 0.1, y3 + 0.74, 0.0, matRedLeather);
 
-  // 3 rear booth tables (facing booth bench with 2 oak chairs each)
+  // 3 rear booth tables (facing rear booth bench with 2 oak chairs each)
   for (let i = 0; i < 3; i++) {
-    const tx = dLeft + 1.7 + i * 2.48;
+    const tx = dLeft + 1.95 + i * 2.38;
     addBox(groupFloor3, 1.05, 0.05, 0.68, tx, y3 + 0.75, zRear + 1.24, matCharcoalCounter);
     addCyl(groupFloor3, 0.04, 0.16, 0.73, 10, tx, y3 + 0.365, zRear + 1.24, matBlackSteel);
     [-0.28, 0.28].forEach((ox) => addDiningChair(groupFloor3, tx + ox, y3, zRear + 1.76, Math.PI, matOak));
   }
 
+  // 3 West-wall booth tables (facing West L-booth bench with 2 oak chairs each — Sheet A-104!)
+  [-0.95, 0.45, 1.85].forEach((tz) => {
+    addBox(groupFloor3, 0.68, 0.05, 0.92, dLeft + 0.98, y3 + 0.75, tz, matCharcoalCounter);
+    addCyl(groupFloor3, 0.04, 0.15, 0.73, 10, dLeft + 0.98, y3 + 0.365, tz, matBlackSteel);
+    [-0.24, 0.24].forEach((oz) => addDiningChair(groupFloor3, dLeft + 1.5, y3, tz + oz, -Math.PI / 2, matOak));
+  });
+
   // Center row: 2 x 4-top dining tables + Host Stand (Sheet A-104!)
-  add4TopTable(groupFloor3, dLeft + 2.15, y3, 0.12, matCharcoalCounter, matBlackSteel, matOak);
-  add4TopTable(groupFloor3, dLeft + 4.85, y3, 0.12, matCharcoalCounter, matBlackSteel, matOak);
-  // Host Stand near entrance
-  addBox(groupFloor3, 0.68, 1.04, 0.48, diningEndX - 0.95, y3 + 0.52, 0.18, matWalnutSmooth);
-  addBox(groupFloor3, 0.72, 0.04, 0.52, diningEndX - 0.95, y3 + 1.06, 0.18, matOak);
+  add4TopTable(groupFloor3, dLeft + 3.05, y3, 0.12, matCharcoalCounter, matBlackSteel, matOak);
+  add4TopTable(groupFloor3, dLeft + 5.4, y3, 0.12, matCharcoalCounter, matBlackSteel, matOak);
+  // Host Stand near dining/entrance transition
+  addBox(groupFloor3, 0.68, 1.04, 0.48, diningEndX - 0.85, y3 + 0.52, 0.18, matWalnutSmooth);
+  addBox(groupFloor3, 0.72, 0.04, 0.52, diningEndX - 0.85, y3 + 1.06, 0.18, matOak);
 
   // Front window row: 2 x 4-top tables + 1 x 2-top table + Beverage/Wait Station (Sheet A-104!)
-  add4TopTable(groupFloor3, dLeft + 2.15, y3, 1.9, matCharcoalCounter, matBlackSteel, matOak, true);
-  add4TopTable(groupFloor3, dLeft + 4.85, y3, 1.9, matCharcoalCounter, matBlackSteel, matOak, true);
+  add4TopTable(groupFloor3, dLeft + 3.05, y3, 1.9, matCharcoalCounter, matBlackSteel, matOak, true);
+  add4TopTable(groupFloor3, dLeft + 5.4, y3, 1.9, matCharcoalCounter, matBlackSteel, matOak, true);
   // 2-top cafe table
-  addBox(groupFloor3, 0.62, 0.05, 0.62, diningEndX - 1.65, y3 + 0.75, 1.9, matCharcoalCounter);
-  addCyl(groupFloor3, 0.036, 0.15, 0.73, 10, diningEndX - 1.65, y3 + 0.365, 1.9, matBlackSteel);
-  addDiningChair(groupFloor3, diningEndX - 1.65, y3, 1.4, 0, matOak);
-  addDiningChair(groupFloor3, diningEndX - 1.65, y3, 2.4, Math.PI, matOak);
-  // Beverage / Wait Station along front-right of dining area
+  addBox(groupFloor3, 0.62, 0.05, 0.62, diningEndX - 1.55, y3 + 0.75, 1.9, matCharcoalCounter);
+  addCyl(groupFloor3, 0.036, 0.15, 0.73, 10, diningEndX - 1.55, y3 + 0.365, 1.9, matBlackSteel);
+  addDiningChair(groupFloor3, diningEndX - 1.55, y3, 1.4, 0, matOak);
+  addDiningChair(groupFloor3, diningEndX - 1.55, y3, 2.4, Math.PI, matOak);
+  // Low divider screen + Beverage / Wait Station along front-right of dining area
+  addBox(groupFloor3, 0.08, 1.25, 2.05, diningEndX + 0.02, y3 + 0.625, 1.85, matWalnutSmooth);
   addBox(groupFloor3, 1.15, 0.92, 0.48, diningEndX - 0.62, y3 + 0.46, 2.38, matWalnutSmooth);
   addBox(groupFloor3, 1.18, 0.04, 0.52, diningEndX - 0.62, y3 + 0.94, 2.38, matMarbleWhite);
   addBox(groupFloor3, 0.42, 0.52, 0.34, diningEndX - 0.62, y3 + 1.22, 2.38, matBlackSteel);
+  // Drink dispenser nozzles & cup stack
+  addCyl(groupFloor3, 0.05, 0.05, 0.18, 8, diningEndX - 0.95, y3 + 1.05, 2.38, matBrushedSteel);
+  addCyl(groupFloor3, 0.05, 0.05, 0.18, 8, diningEndX - 0.28, y3 + 1.05, 2.38, matRedLeather);
 
   // Black dome pendant lights over dining area
   for (let i = 0; i < 3; i++) {
-    const px = dLeft + 1.7 + i * 2.48;
+    const px = dLeft + 1.95 + i * 2.38;
     [zRear + 1.24, 0.12, 1.9].forEach((pz) => {
       addCyl(groupFloor3, 0.01, 0.01, 0.76, 6, px, roofBottom3 - 0.38, pz, matBlackSteel, false, false);
       const dome = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), matBlackSteel);
@@ -529,72 +540,97 @@ export function buildFloor3PizzaHut({
   // =========================================================================
   // 4. SHEET A-104 ORDER / PICKUP COUNTER & PREP KITCHEN (14'-0" x 19'-0")
   // =========================================================================
-  const kLeft = diningEndX + 0.12;
-  const kRight = kitchenEndX - 0.1;
+  const wcL = stairX0 - 1.78;
+  const wcR = stairX0 - 0.08;
+  const wcW = wcR - wcL;
+  const wcCX = (wcL + wcR) / 2;
+  const wcRZ = zRear + 0.24;
+  const wcFZ = -1.48;
+  const wcD = wcFZ - wcRZ;
+
+  const kLeft = diningEndX + 0.14;
+  const kRight = wcL - 0.12;
   const kCX = (kLeft + kRight) / 2;
   const kW = kRight - kLeft;
+  const eastEquipRight = stairX0 - 0.16;
 
-  // Order / Pickup Counter with glass display case & dual POS terminals
-  addBox(groupFloor3, kW * 0.78, 0.92, 0.68, kLeft + kW * 0.39, y3 + 0.46, -0.35, matCharcoalCounter);
-  addBox(groupFloor3, kW * 0.78 + 0.04, 0.055, 0.74, kLeft + kW * 0.39, y3 + 0.95, -0.35, matOak);
-  addBox(groupFloor3, 1.0, 0.38, 0.46, kLeft + 0.7, y3 + 1.16, -0.35, matGlass, false, false);
-  addBox(groupFloor3, 0.28, 0.22, 0.04, kLeft + 1.9, y3 + 1.09, -0.3, matBlackSteel);
-  addBox(groupFloor3, 0.28, 0.22, 0.04, kLeft + 2.55, y3 + 1.09, -0.3, matBlackSteel);
+  // Order / Pickup Counter with glass pizza display case & dual POS terminals (facing front entrance!)
+  const counterW = Math.min(kW + 0.25, 3.65);
+  const counterCX = kLeft + counterW / 2;
+  addBox(groupFloor3, counterW, 0.92, 0.68, counterCX, y3 + 0.46, -0.35, matCharcoalCounter);
+  addBox(groupFloor3, counterW + 0.04, 0.055, 0.74, counterCX, y3 + 0.95, -0.35, matOak);
+  addBox(groupFloor3, 1.0, 0.38, 0.46, kLeft + 0.68, y3 + 1.16, -0.35, matGlass, false, false);
+  // Warm display tray inside glass case
+  addBox(groupFloor3, 0.86, 0.03, 0.34, kLeft + 0.68, y3 + 1.01, -0.35, matWarmLED, false, false);
+  addBox(groupFloor3, 0.28, 0.22, 0.04, kLeft + 1.78, y3 + 1.09, -0.28, matBlackSteel);
+  addBox(groupFloor3, 0.28, 0.22, 0.04, kLeft + 2.48, y3 + 1.09, -0.28, matBlackSteel);
+  // Overhead backlit 4-panel digital Pizza Hut menu boards right above Order Counter
+  const menuW = Math.min(3.45, counterW);
+  const menuMesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(menuW, 0.62),
+    new THREE.MeshBasicMaterial({ map: textures.pizzaMenu })
+  );
+  menuMesh.position.set(counterCX, y3 + 2.44, -0.28);
+  groupFloor3.add(menuMesh);
+  [-menuW * 0.35, menuW * 0.35].forEach((ox) => {
+    addCyl(groupFloor3, 0.014, 0.014, roofBottom3 - (y3 + 2.75), 6, counterCX + ox, (roofBottom3 + y3 + 2.75) / 2, -0.28, matBlackSteel, false, false);
+  });
 
-  // Brick Pizza Oven (PO) — domed copper/brick wood-fired oven with glowing fire!
-  const ovenX = kLeft + 0.88;
+  // Brick Pizza Oven (PO) — domed copper/brick wood-fired oven with stone arch & glowing fire!
+  const ovenX = kLeft + 0.85;
   const ovenZ = zRear + 0.88;
   addBox(groupFloor3, 1.18, 0.92, 1.08, ovenX, y3 + 0.46, ovenZ, matBrickWall);
   const ovenDome = new THREE.Mesh(new THREE.SphereGeometry(0.56, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.58), matCopperOven);
   ovenDome.position.set(ovenX, y3 + 0.92, ovenZ);
   groupFloor3.add(ovenDome);
-  addBox(groupFloor3, 0.4, 0.28, 0.14, ovenX, y3 + 1.08, ovenZ + 0.5, matOvenFire, false, false);
+  addBox(groupFloor3, 0.52, 0.36, 0.14, ovenX, y3 + 1.08, ovenZ + 0.48, matBrickWall);
+  addBox(groupFloor3, 0.38, 0.24, 0.12, ovenX, y3 + 1.06, ovenZ + 0.52, matOvenFire, false, false);
   addCyl(groupFloor3, 0.11, 0.11, 1.12, 12, ovenX, y3 + 1.92, ovenZ - 0.1, matBrushedSteel);
 
-  // Make-Line / Prep Table (MC) & Exhaust Hood
-  addBox(groupFloor3, kW - 1.65, 0.9, 0.68, kLeft + 1.65 + (kW - 1.65) / 2, y3 + 0.45, zRear + 0.64, matBrushedSteel);
-  addBox(groupFloor3, kW - 0.2, 0.44, 0.95, kCX, y3 + 2.38, zRear + 0.78, matBrushedSteel);
-  // 4-panel backlit digital Pizza Hut menu boards overhead
-  const menuMesh = new THREE.Mesh(
-    new THREE.PlaneGeometry(Math.min(3.5, kW - 0.3), 0.64),
-    new THREE.MeshBasicMaterial({ map: textures.pizzaMenu })
-  );
-  menuMesh.position.set(kLeft + kW * 0.42, y3 + 2.48, zRear + 1.32);
-  groupFloor3.add(menuMesh);
+  // Make-Line / Prep Table (MC) & Exhaust Hood (strictly clear of W.C. west wall!)
+  const makeW = Math.max(1.1, kRight - (kLeft + 1.56));
+  addBox(groupFloor3, makeW, 0.9, 0.68, kLeft + 1.56 + makeW / 2, y3 + 0.45, zRear + 0.64, matBrushedSteel);
+  addBox(groupFloor3, kW - 0.16, 0.44, 0.95, kCX, y3 + 2.38, zRear + 0.78, matBrushedSteel);
 
-  // Warming / Dough Station + Pizza Box Rack (right side of kitchen per Sheet A-104)
-  addBox(groupFloor3, 1.32, 0.88, 0.58, kRight - 0.72, y3 + 0.44, 0.45, matBrushedSteel);
-  // Pizza box rack stacked with cardboard boxes
-  for (let b = 0; b < 5; b++) {
-    addBox(groupFloor3, 0.44, 0.055, 0.44, kRight - 0.35, y3 + 0.92 + b * 0.068, 0.45, matCardboard, false, false);
+  // Stainless Work Table / Warming & Dough Station + Pizza Box Rack along South side of W.C. (Sheet A-104)
+  addBox(groupFloor3, 1.24, 0.88, 0.58, eastEquipRight - 1.18, y3 + 0.44, 0.52, matBrushedSteel);
+  for (let b = 0; b < 6; b++) {
+    addBox(groupFloor3, 0.44, 0.055, 0.44, eastEquipRight - 0.28, y3 + 0.92 + b * 0.068, 0.52, matCardboard, false, false);
   }
-  // Upright Stainless Refrigerator / Freezer + Mop & Hand Sink
-  addBox(groupFloor3, 0.78, 2.08, 0.72, kLeft + 2.85, y3 + 1.04, 1.95, matBrushedSteel);
-  addBox(groupFloor3, 0.56, 0.62, 0.52, kRight - 0.38, y3 + 0.31, 1.95, matBrushedSteel);
-  addCyl(groupFloor3, 0.02, 0.02, 0.22, 8, kRight - 0.38, y3 + 0.72, 1.82, matBrushedSteel);
+  addBox(groupFloor3, 0.52, 0.9, 0.52, eastEquipRight - 0.28, y3 + 0.45, 0.52, matBrushedSteel);
+
+  // Upright Stainless Refrigerator / Freezer along East wall side (keeps front double-door entrance completely open!)
+  addBox(groupFloor3, 0.72, 2.08, 0.82, eastEquipRight - 1.38, y3 + 1.04, 1.95, matBrushedSteel);
+  addBox(groupFloor3, 0.04, 0.68, 0.04, eastEquipRight - 1.76, y3 + 1.18, 1.95, matBlackSteel);
+
+  // Mop Sink & Hand Sink in front-east corner (Sheet A-104)
+  addBox(groupFloor3, 0.56, 0.62, 0.56, eastEquipRight - 0.34, y3 + 0.31, 1.95, matBrushedSteel);
+  addCyl(groupFloor3, 0.02, 0.02, 0.24, 8, eastEquipRight - 0.34, y3 + 0.72, 1.78, matBrushedSteel);
 
   // Kitchen ceiling AC cassette & recessed downlights (Sheet A-103)
   addBox(groupFloor3, 0.76, 0.045, 0.76, kCX, roofBottom3 - 0.024, 0.6, matMarbleWhite);
   addBox(groupFloor3, 0.34, 0.052, 0.34, kCX, roofBottom3 - 0.028, 0.6, matDarkVent);
 
   // =========================================================================
-  // 5. REAR-RIGHT RESTROOM (W.C.) NEXT TO STAIRCASE (Sheet A-104)
+  // 5. REAR-RIGHT ENCLOSED RESTROOM (W.C.) NEXT TO STAIRCASE (Sheet A-104)
   // =========================================================================
-  const wcL = stairX0 - 1.48;
-  const wcR = stairX0 - 0.08;
-  const wcW = wcR - wcL;
-  const wcCX = (wcL + wcR) / 2;
-  const wcRZ = zRear + 0.24;
-  const wcFZ = -1.55;
-  const wcD = wcFZ - wcRZ;
-  addBox(groupFloor3, wcW, 0.025, wcD, wcCX, y3 + 0.012, (wcRZ + wcFZ) / 2, matWcTile, false, true);
+  addBox(groupFloor3, wcW, 0.05, wcD, wcCX, y3 + 0.025, (wcRZ + wcFZ) / 2, matWcTile, false, true);
   addBox(groupFloor3, wcW, h3 - 0.22, 0.04, wcCX, y3 + (h3 - 0.22) / 2, wcRZ + 0.02, matWcTile, false, true);
-  addBox(groupFloor3, 0.08, h3 - 0.22, wcD, wcL, y3 + (h3 - 0.22) / 2, (wcRZ + wcFZ) / 2, matPlaster);
-  addBox(groupFloor3, 0.38, 0.66, 0.18, wcCX + 0.24, y3 + 0.34, wcRZ + 0.14, matMarbleWhite);
-  addCyl(groupFloor3, 0.19, 0.15, 0.38, 18, wcCX + 0.24, y3 + 0.2, wcRZ + 0.44, matMarbleWhite);
-  addBox(groupFloor3, 0.34, 0.12, 0.42, wcL + 0.24, y3 + 0.84, (wcRZ + wcFZ) / 2 + 0.1, matMarbleWhite);
-  addBox(groupFloor3, 0.025, 0.64, 0.44, wcL + 0.06, y3 + 1.48, (wcRZ + wcFZ) / 2 + 0.1, matWarmLED, false, false);
-  addBox(groupFloor3, 0.03, 0.58, 0.38, wcL + 0.07, y3 + 1.48, (wcRZ + wcFZ) / 2 + 0.1, mirror, false, false);
+  // West partition wall separating W.C. cleanly from Prep Kitchen
+  addBox(groupFloor3, 0.1, h3 - 0.22, wcD, wcL, y3 + (h3 - 0.22) / 2, (wcRZ + wcFZ) / 2, matPlaster);
+  // Front partition wall with doorway opening facing South corridor
+  const wcDoorW3 = 0.78;
+  const wcLeftSegW = wcW - wcDoorW3 - 0.2;
+  addBox(groupFloor3, wcLeftSegW, h3 - 0.22, 0.1, wcL + wcLeftSegW / 2, y3 + (h3 - 0.22) / 2, wcFZ, matPlaster);
+  addBox(groupFloor3, 0.2, h3 - 0.22, 0.1, wcR - 0.1, y3 + (h3 - 0.22) / 2, wcFZ, matPlaster);
+  addBox(groupFloor3, wcDoorW3, h3 - 2.34, 0.1, wcR - 0.2 - wcDoorW3 / 2, y3 + 2.12 + (h3 - 2.34) / 2, wcFZ, matPlaster);
+  // Toilet, vanity sink, illuminated mirror & WC ceiling downlight
+  addBox(groupFloor3, 0.38, 0.66, 0.18, wcCX + 0.34, y3 + 0.34, wcRZ + 0.14, matMarbleWhite);
+  addCyl(groupFloor3, 0.19, 0.15, 0.38, 18, wcCX + 0.34, y3 + 0.2, wcRZ + 0.44, matMarbleWhite);
+  addBox(groupFloor3, 0.34, 0.12, 0.48, wcL + 0.24, y3 + 0.84, (wcRZ + wcFZ) / 2 + 0.12, matMarbleWhite);
+  addBox(groupFloor3, 0.025, 0.64, 0.46, wcL + 0.07, y3 + 1.48, (wcRZ + wcFZ) / 2 + 0.12, matWarmLED, false, false);
+  addBox(groupFloor3, 0.03, 0.58, 0.4, wcL + 0.08, y3 + 1.48, (wcRZ + wcFZ) / 2 + 0.12, mirror, false, false);
+  addCyl(groupFloor3, 0.07, 0.07, 0.02, 12, wcCX, roofBottom3 - 0.24, (wcRZ + wcFZ) / 2, matWarmLED, false, false);
 
   // =========================================================================
   // 6. LIGHTING & AMBIENT PEOPLE
