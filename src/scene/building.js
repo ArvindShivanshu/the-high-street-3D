@@ -1297,7 +1297,19 @@ export function createBuilding(textures) {
     const louverEndZ = zFront + DIMS.balconyDepth - 0.04;
     const eastFinCount = 29;
     for (let i = 0; i <= eastFinCount; i++) {
-      addBox(layer, 0.14, h, 0.032, xRight - 0.06, cy, end + i * (louverEndZ - end) / eastFinCount, matBlackSteel);
+      const fz = end + i * (louverEndZ - end) / eastFinCount;
+      // Stop east louvers cleanly at the top of the solid concrete stair risers (no bars slicing across stairs!)
+      let finBot = bottom;
+      if (fz <= stair.front && fz >= stair.back) {
+        const t = THREE.MathUtils.clamp((stair.front - fz) / (stair.front - stair.back), 0, 1);
+        const stairBase = layer === groupGround ? 0.2 : DIMS.f1Top;
+        const stairRise = layer === groupGround ? (stair.upper - 0.2) : (DIMS.f1Top + 0.04);
+        finBot = Math.min(top - 0.05, stairBase + t * stairRise);
+      }
+      const finH = top - finBot;
+      if (finH > 0.05) {
+        addBox(layer, 0.14, finH, 0.032, xRight - 0.06, finBot + finH / 2, fz, matBlackSteel);
+      }
     }
     if (layer === groupFloor2) {
       // Extend fluted wood back wall full height on Level 2 to eliminate top sky gap behind louvers
