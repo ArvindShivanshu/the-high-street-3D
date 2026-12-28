@@ -76,14 +76,14 @@ const CAMERA_PRESETS = {
   },
   plan1: {
     label: 'Ground Floor Plan',
-    pos: new THREE.Vector3(0.1, 16.6, 11.4),
-    target: new THREE.Vector3(0.0, 1.2, 0.0),
+    pos: new THREE.Vector3(0.55, 16.2, 9.4),
+    target: new THREE.Vector3(0.55, 1.0, 0.3),
     cutaway: 'floor1',
   },
   plan2: {
     label: 'First Floor Plan',
-    pos: new THREE.Vector3(7.5, 19.6, 13.5),
-    target: new THREE.Vector3(0.0, 4.2, 0.4),
+    pos: new THREE.Vector3(0.55, 19.2, 9.4),
+    target: new THREE.Vector3(0.55, 4.2, 0.3),
     cutaway: 'floor2',
   },
   plan3: {
