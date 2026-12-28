@@ -223,8 +223,8 @@ export function buildFloor3PizzaHut({
   // 1. FLOOR SLAB, FRONT BALCONY, GLASS BALUSTRADE & RED SOFFIT GLOW
   // =========================================================================
   const balFrontZ = zFront + DIMS.balconyDepth - 0.1;
-  const balWidth = stairX0 - xLeft;
-  const balCenter = (xLeft + stairX0) / 2;
+  const balWidth = stairEdge - xLeft;
+  const balCenter = (xLeft + stairEdge) / 2;
   const galleryEnd = zFront + DIMS.balconyDepth;
   const galleryZ = (galleryEnd + stair.back) / 2;
   const galleryD = galleryEnd - stair.back;
@@ -343,16 +343,16 @@ export function buildFloor3PizzaHut({
   addBox(groupFloor3, 0.04, louvH3, 5.54, stairX0 + 0.1, louvCY3, 0, matFlutedWood);
   addBox(groupFloor3, 0.16, h3, D - 0.4, stairX0, cy3, 0, matPlaster);
   const louverEndZ = zFront + DIMS.balconyDepth - 0.04;
-  // Front black louver grill spans the full staircase+gallery bay (stairX0..xRight) flush at balcony end!
-  const frontGrillW = xRight - stairX0;
-  const frontFinCount = 18;
+  // Front black louver grill covers only the staircase bay (stairEdge..xRight), leaving balcony open!
+  const frontGrillW = xRight - stairEdge;
+  const frontFinCount = 9;
   for (let i = 0; i <= frontFinCount; i++) {
-    addBox(groupFloor3, 0.033, louvH3, 0.14, stairX0 + (i * (frontGrillW - 0.04)) / frontFinCount, louvCY3, louverEndZ, matBlackSteel);
+    addBox(groupFloor3, 0.033, louvH3, 0.14, stairEdge + (i * (frontGrillW - 0.04)) / frontFinCount, louvCY3, louverEndZ, matBlackSteel);
   }
   // Mid-height black horizontal tie beam sealing Level 2→3 transition cleanly on front
-  addBox(groupFloor3, frontGrillW + 0.06, 0.24, 0.18, stairX0 + frontGrillW / 2, DIMS.roofBottom + 0.06, louverEndZ, matBlackSteel);
+  addBox(groupFloor3, frontGrillW + 0.06, 0.24, 0.18, stairEdge + frontGrillW / 2, DIMS.roofBottom + 0.06, louverEndZ, matBlackSteel);
   // Top horizontal header rail tying front louvers into the roof overhang
-  addBox(groupFloor3, frontGrillW + 0.04, 0.08, 0.18, stairX0 + frontGrillW / 2, roofBottom3 - 0.04, louverEndZ, matBlackSteel);
+  addBox(groupFloor3, frontGrillW + 0.04, 0.08, 0.18, stairEdge + frontGrillW / 2, roofBottom3 - 0.04, louverEndZ, matBlackSteel);
   addBox(groupFloor3, 0.24, louvH3, 0.24, stairX0 + 0.1, louvCY3, zFront - 0.12, matFlutedWood);
 
   const rise3 = y3 - (DIMS.f1Top + 0.04);
