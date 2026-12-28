@@ -664,15 +664,18 @@ export function buildFloor3PizzaHut({
   // =========================================================================
   // 6. LIGHTING & AMBIENT PEOPLE
   // =========================================================================
+  // Downward-aimed spotlights prevent light from bleeding up through the roof slab onto solar panels
   bayXs.forEach((bx, i) => {
-    const p = new THREE.PointLight(i < 2 ? '#ffba73' : '#ffd8b0', i < 2 ? 8.5 : 8.0, 6.5, 1.75);
-    p.position.set(bx, y3 + 2.42, 0.25);
-    groupFloor3.add(p);
+    const p = new THREE.SpotLight(i < 2 ? '#ffba73' : '#ffd8b0', i < 2 ? 12.0 : 11.5, 6.2, Math.PI * 0.44, 0.85, 1.5);
+    p.position.set(bx, y3 + 2.48, 0.25);
+    p.target.position.set(bx, y3, 0.25);
+    groupFloor3.add(p, p.target);
     glowLights.push(p);
   });
-  const redBounce = new THREE.PointLight('#ff4b42', 5.2, 6.2, 1.65);
-  redBounce.position.set(dCX, y3 + 2.0, zRear + 1.25);
-  groupFloor3.add(redBounce);
+  const redBounce = new THREE.SpotLight('#ff4b42', 8.0, 5.2, Math.PI * 0.42, 0.85, 1.6);
+  redBounce.position.set(dCX, y3 + 2.25, zRear + 1.65);
+  redBounce.target.position.set(dCX, y3 + 0.9, zRear + 0.28);
+  groupFloor3.add(redBounce, redBounce.target);
   glowLights.push(redBounce);
 
   const staff = createHuman({
