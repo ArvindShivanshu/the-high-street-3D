@@ -323,15 +323,15 @@ export function buildFloor3PizzaHut({
     if (i < 3) addBox(groupFloor3, 0.58, roofBottom3 - wallBot3, 0.14, bayXs[i] + bayW / 2, (roofBottom3 + wallBot3) / 2, zRear - 0.04, matFlutedWood);
   }
 
-  // West wall (continuous down to slab top — flush exterior)
-  addBox(groupFloor3, DIMS.wallT, (yBase + 1.0) - wallBot3, westFrontLen, xLeft + DIMS.wallT / 2, (yBase + 1.0 + wallBot3) / 2, zFront - westFrontLen / 2, matTravertine);
+  // West wall starts cleanly at yBase (top of Level 3 concrete slab — zero horizontal Z-fighting!)
+  addBox(groupFloor3, DIMS.wallT, 1.0, westFrontLen, xLeft + DIMS.wallT / 2, yBase + 0.5, zFront - westFrontLen / 2, matTravertine);
   addBox(groupFloor3, DIMS.wallT, h3 - 2.95, westFrontLen, xLeft + DIMS.wallT / 2, yBase + (h3 + 2.95) / 2, zFront - westFrontLen / 2, matTravertine);
   addBox(groupFloor3, DIMS.wallT, 1.95, 0.48, xLeft + DIMS.wallT / 2, yBase + 1.97, zFront - 0.24, matTravertine);
   addBox(groupFloor3, DIMS.wallT, 1.95, 0.48, xLeft + DIMS.wallT / 2, yBase + 1.97, zFront - westFrontLen + 0.24, matTravertine);
   const westWin3 = addWindowUnit(groupFloor3, westFrontLen - 0.96, 1.95, xLeft + 0.08, yBase + 1.97, zFront - westFrontLen / 2, matBlackSteel, matGlass, false, true);
   westWin3.rotation.y = Math.PI / 2;
   addBox(groupFloor3, DIMS.wallT + 0.08, roofBottom3 - wallBot3, westWoodLen, xLeft + DIMS.wallT / 2 - 0.02, (roofBottom3 + wallBot3) / 2, zFront - westFrontLen - westWoodLen / 2, matFlutedWood);
-  addBox(groupFloor3, DIMS.wallT, roofBottom3 - wallBot3, westRearLen, xLeft + DIMS.wallT / 2, (roofBottom3 + wallBot3) / 2, zRear + westRearLen / 2, matArchConcrete);
+  addBox(groupFloor3, DIMS.wallT, h3, westRearLen, xLeft + DIMS.wallT / 2, yBase + h3 / 2, zRear + westRearLen / 2, matArchConcrete);
 
   // East wall stops cleanly at stair.front — seamless world-UV board-formed concrete + frosted privacy window
   addSeamlessBox(groupFloor3, DIMS.wallT, (yBase + 1.0) - wallBot3, eastSolidLen, xRight - DIMS.wallT / 2, (yBase + 1.0 + wallBot3) / 2, zRear + eastSolidLen / 2, matBoardConcrete);
