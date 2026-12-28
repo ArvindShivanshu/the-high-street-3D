@@ -643,12 +643,12 @@ export function createBuilding(textures) {
   const westFrontLen = 2.6;
   const westWoodLen = 1.0;
   const westRearLen = D - westFrontLen - westWoodLen;
-  // Solid travertine section (ground west window removed, stopped cleanly under Level 2 slab — no Z-fighting!)
-  addBox(groupGround, DIMS.wallT, slabBot, westFrontLen, xLeft + DIMS.wallT / 2, slabBot / 2, zFront - westFrontLen / 2, matTravertine);
+  // Solid travertine section (ground west window removed, extends cleanly to DIMS.f1Top — zero horizontal slab stripe!)
+  addBox(groupGround, DIMS.wallT, DIMS.f1Top, westFrontLen, xLeft + DIMS.wallT / 2, DIMS.f1Top / 2, zFront - westFrontLen / 2, matTravertine);
   // Vertical fluted wood strip (protrudes slightly past wall plane for crisp relief)
   addBox(groupGround, DIMS.wallT + 0.08, DIMS.f1Top, westWoodLen, xLeft + DIMS.wallT / 2 - 0.02, DIMS.f1Top / 2, zFront - westFrontLen - westWoodLen / 2, matFlutedWood);
-  // Smooth arch concrete section (stopped cleanly under Level 2 slab — no Z-fighting!)
-  addBox(groupGround, DIMS.wallT, slabBot, westRearLen, xLeft + DIMS.wallT / 2, slabBot / 2, zRear + westRearLen / 2, matArchConcrete);
+  // Smooth arch concrete section (extends cleanly to DIMS.f1Top — zero horizontal slab stripe!)
+  addBox(groupGround, DIMS.wallT, DIMS.f1Top, westRearLen, xLeft + DIMS.wallT / 2, DIMS.f1Top / 2, zRear + westRearLen / 2, matArchConcrete);
 
   // Right (East) Wall — Seamless world-UV board-formed concrete exterior + durable stone-panel interior cladding
   const eastSolidLen = 3.25;
@@ -960,8 +960,9 @@ export function createBuilding(textures) {
   const balconyZCenter = DIMS.balconyDepth / 2;
   const floorW = stairX0 - xLeft;
   const floorX = (xLeft + stairX0) / 2;
-  // Stop the slab at the stairwell. The landing returns along the rear wall.
-  addBox(groupFloor2, floorW, DIMS.slabThick, D + DIMS.balconyDepth, floorX, DIMS.f1Top - DIMS.slabThick / 2, balconyZCenter, matArchConcrete).userData.surface = true;
+  // Stop the slab at the stairwell. Inset West edge inside the exterior wall (zRear..zFront) so no concrete stripe cuts the West facade.
+  addBox(groupFloor2, floorW - 0.04, DIMS.slabThick, D, floorX + 0.02, DIMS.f1Top - DIMS.slabThick / 2, 0, matArchConcrete).userData.surface = true;
+  addBox(groupFloor2, floorW, DIMS.slabThick, DIMS.balconyDepth, floorX, DIMS.f1Top - DIMS.slabThick / 2, zFront + DIMS.balconyDepth / 2, matArchConcrete).userData.surface = true;
   addBox(groupFloor2, xRight - DIMS.wallT - stairX0, DIMS.slabThick + 0.04, stair.back - (zRear + DIMS.wallT), stairX0 + (xRight - DIMS.wallT - stairX0) / 2, DIMS.f1Top - DIMS.slabThick / 2 + 0.02, (stair.back + zRear + DIMS.wallT) / 2, matArchConcrete).userData.surface = true;
   // A level, guarded return leads directly from the top landing to the
   // continuous front balcony, outside the full-height tenancy wall.
@@ -1035,13 +1036,13 @@ export function createBuilding(textures) {
 
   // Left (West) Wall (Level 2)
   addBox(groupFloor2, DIMS.wallT, 1.0, westFrontLen, xLeft + DIMS.wallT / 2, DIMS.f1Top + 0.5, zFront - westFrontLen / 2, matTravertine);
-  addBox(groupFloor2, DIMS.wallT, DIMS.f2Height - 2.95, westFrontLen, xLeft + DIMS.wallT / 2, DIMS.f1Top + (DIMS.f2Height + 2.95) / 2, zFront - westFrontLen / 2, matTravertine);
+  addBox(groupFloor2, DIMS.wallT, DIMS.f2Height - 2.95 + 0.16, westFrontLen, xLeft + DIMS.wallT / 2, DIMS.f1Top + (DIMS.f2Height + 2.95 + 0.16) / 2, zFront - westFrontLen / 2, matTravertine);
   addBox(groupFloor2, DIMS.wallT, 1.95, 0.48, xLeft + DIMS.wallT / 2, DIMS.f1Top + 1.97, zFront - 0.24, matTravertine);
   addBox(groupFloor2, DIMS.wallT, 1.95, 0.48, xLeft + DIMS.wallT / 2, DIMS.f1Top + 1.97, zFront - westFrontLen + 0.24, matTravertine);
   const westWin2 = addWindowUnit(groupFloor2, westFrontLen - 0.96, 1.95, xLeft + 0.08, DIMS.f1Top + 1.97, zFront - westFrontLen / 2, matBlackSteel, matGlass, false, true);
   westWin2.rotation.y = Math.PI / 2;
-  addBox(groupFloor2, DIMS.wallT + 0.08, DIMS.f2Height, westWoodLen, xLeft + DIMS.wallT / 2 - 0.02, DIMS.f1Top + DIMS.f2Height / 2, zFront - westFrontLen - westWoodLen / 2, matFlutedWood);
-  addBox(groupFloor2, DIMS.wallT, DIMS.f2Height, westRearLen, xLeft + DIMS.wallT / 2, DIMS.f1Top + DIMS.f2Height / 2, zRear + westRearLen / 2, matArchConcrete);
+  addBox(groupFloor2, DIMS.wallT + 0.08, DIMS.f2Height + 0.16, westWoodLen, xLeft + DIMS.wallT / 2 - 0.02, DIMS.f1Top + (DIMS.f2Height + 0.16) / 2, zFront - westFrontLen - westWoodLen / 2, matFlutedWood);
+  addBox(groupFloor2, DIMS.wallT, DIMS.f2Height + 0.16, westRearLen, xLeft + DIMS.wallT / 2, DIMS.f1Top + (DIMS.f2Height + 0.16) / 2, zRear + westRearLen / 2, matArchConcrete);
 
   // Right (East) Wall (Level 2) — Seamless world-UV board-formed concrete to stair.front + frosted window
   const eastWallFullD = stair.front - zRear;
