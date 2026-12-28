@@ -904,6 +904,14 @@ export function createBuilding(textures) {
   }
   addBox(groupFloor2, floorW - 0.15, 0.04, D - 0.3, floorX + 0.075, DIMS.f1Top + 0.02, 0, matTerrazzo, false, true).userData.surface = true;
 
+  // Solid landing slab & terrazzo floor in front of Stair 2 (stairEdge..xRight, stair.front..balcony front)
+  const frontLandD = galleryEnd - stair.front;
+  const frontLandCZ = (galleryEnd + stair.front) / 2;
+  addBox(groupFloor2, DIMS.stairWidth, DIMS.slabThick, frontLandD, stairEdge + DIMS.stairWidth / 2,
+    DIMS.f1Top - DIMS.slabThick / 2, frontLandCZ, matArchConcrete).userData.surface = true;
+  addBox(groupFloor2, DIMS.stairWidth, 0.04, frontLandD, stairEdge + DIMS.stairWidth / 2,
+    DIMS.f1Top + 0.02, frontLandCZ, matTerrazzo).userData.surface = true;
+
   // Front glass balustrade ends cleanly at stairX0 where the full-height black louver screen begins!
   addBox(groupFloor2, balWidth, DIMS.balustradeH, 0.04, balCenter, stair.upper + DIMS.balustradeH / 2, balFrontZ, matBalustradeGlass, false, false);
   addBox(groupFloor2, balWidth + 0.04, 0.045, 0.07, balCenter, stair.upper + DIMS.balustradeH + 0.02, balFrontZ, matBrushedSteel, false, false);

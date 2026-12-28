@@ -233,6 +233,11 @@ export function buildFloor3PizzaHut({
   addBox(groupFloor3, xRight - DIMS.wallT - stairX0, DIMS.slabThick + 0.04, stair.back - (zRear + DIMS.wallT), stairX0 + (xRight - DIMS.wallT - stairX0) / 2, yBase - DIMS.slabThick / 2 + 0.02, (stair.back + zRear + DIMS.wallT) / 2, matArchConcrete).userData.surface = true;
   addBox(groupFloor3, DIMS.galleryWidth, DIMS.slabThick, galleryD, stairX0 + DIMS.galleryWidth / 2, yBase - DIMS.slabThick / 2, galleryZ, matArchConcrete).userData.surface = true;
   addBox(groupFloor3, DIMS.galleryWidth, 0.04, galleryD, stairX0 + DIMS.galleryWidth / 2, yBase + 0.02, galleryZ, matTerrazzo).userData.surface = true;
+  // Solid landing slab & terrazzo floor in front of Stair 2 top on Level 3 (stairEdge..xRight)
+  const frontLandD3 = galleryEnd - stair.front;
+  const frontLandCZ3 = (galleryEnd + stair.front) / 2;
+  addBox(groupFloor3, DIMS.stairWidth, DIMS.slabThick, frontLandD3, stairEdge + DIMS.stairWidth / 2, yBase - DIMS.slabThick / 2, frontLandCZ3, matArchConcrete).userData.surface = true;
+  addBox(groupFloor3, DIMS.stairWidth, 0.04, frontLandD3, stairEdge + DIMS.stairWidth / 2, yBase + 0.02, frontLandCZ3, matTerrazzo).userData.surface = true;
   addBox(groupFloor3, floorW, 0.04, DIMS.balconyDepth, floorX, yBase + 0.02, zFront + DIMS.balconyDepth / 2, matTerrazzo).userData.surface = true;
 
   // Oak plank dining floor + light ceramic tile kitchen floor
