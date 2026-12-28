@@ -897,6 +897,12 @@ export function createBuilding(textures) {
   }
   addBox(groupFloor2, floorW - 0.15, 0.04, D - 0.3, floorX + 0.075, DIMS.f1Top + 0.02, 0, matTerrazzo, false, true).userData.surface = true;
 
+  // Extend front landing slab across Stair 2 front (stairEdge..xRight) so the front glass rail rests solidly on concrete!
+  addBox(groupFloor2, DIMS.stairWidth, DIMS.slabThick, DIMS.balconyDepth, stairEdge + DIMS.stairWidth / 2,
+    DIMS.f1Top - DIMS.slabThick / 2, zFront + DIMS.balconyDepth / 2, matArchConcrete).userData.surface = true;
+  addBox(groupFloor2, DIMS.stairWidth, 0.04, DIMS.balconyDepth, stairEdge + DIMS.stairWidth / 2,
+    DIMS.f1Top + 0.02, zFront + DIMS.balconyDepth / 2, matTerrazzo).userData.surface = true;
+
   // Extend front glass balustrade cleanly across the Stair 2 boarding landing to xRight (closes corner gap!)
   const balWidthFull = xRight - westEdge;
   const balCenterFull = (westEdge + xRight) / 2;
