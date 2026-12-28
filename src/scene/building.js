@@ -681,7 +681,7 @@ export function createBuilding(textures) {
   // Front Travertine Pilasters & Fluted Wood Transoms (Ground Floor)
   for (let i = 0; i <= 4; i++) {
     const px = i === 0 ? xLeft + 0.26 : xLeft + DIMS.wallT + i * bayW;
-    addBox(groupGround, 0.52, DIMS.f1Top, 0.42, px, DIMS.f1Top / 2, zFront - 0.16, matTravertine);
+    addBox(groupGround, 0.52, DIMS.f1Top, i === 0 ? 0.37 : 0.42, px, DIMS.f1Top / 2, i === 0 ? zFront - 0.185 : zFront - 0.16, matTravertine);
     if (i < 4) {
       // Glazed storefront bay with automatic double doors
       addWindowUnit(groupGround, bayW - 0.48, 2.86, bayXs[i], 1.59, zFront - 0.14, matBlackSteel, matGlass, true, false, autoDoors);
@@ -1082,7 +1082,7 @@ export function createBuilding(textures) {
   // Front Travertine Pilasters & Glazing (Level 2)
   for (let i = 0; i <= 4; i++) {
     const px = i === 0 ? xLeft + 0.26 : xLeft + DIMS.wallT + i * bayW;
-    addBox(groupFloor2, 0.52, DIMS.f2Height, 0.42, px, DIMS.f1Top + DIMS.f2Height / 2, zFront - 0.16, matTravertine);
+    addBox(groupFloor2, 0.52, DIMS.f2Height, i === 0 ? 0.37 : 0.42, px, DIMS.f1Top + DIMS.f2Height / 2, i === 0 ? zFront - 0.185 : zFront - 0.16, matTravertine);
     if (i < 4) {
       addBox(groupFloor2, bayW - 0.48, 0.32, 0.24, bayXs[i], DIMS.roofBottom - 0.156, zFront - 0.14, matTravertine);
       addWindowUnit(groupFloor2, bayW - 0.48, 3.0, bayXs[i], DIMS.f1Top + 1.54, zFront - 0.14, matBlackSteel, matGlass, true, false, autoDoors);

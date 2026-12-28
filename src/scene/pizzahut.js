@@ -320,7 +320,7 @@ export function buildFloor3PizzaHut({
   // =========================================================================
   for (let i = 0; i <= 4; i++) {
     const px = i === 0 ? xLeft + 0.26 : xLeft + DIMS.wallT + i * bayW;
-    addBox(groupFloor3, 0.52, h3, 0.42, px, yBase + h3 / 2, zFront - 0.16, matTravertine);
+    addBox(groupFloor3, 0.52, h3, i === 0 ? 0.37 : 0.42, px, yBase + h3 / 2, i === 0 ? zFront - 0.185 : zFront - 0.16, matTravertine);
     if (i < 4) {
       addBox(groupFloor3, bayW - 0.48, 0.34, 0.24, bayXs[i], roofBottom3 - 0.17, zFront - 0.14, matTravertine);
       addWindowUnit(groupFloor3, bayW - 0.48, 3.0, bayXs[i], yBase + 1.54, zFront - 0.14, matBlackSteel, matGlass, true, false, autoDoors);
