@@ -354,8 +354,9 @@ export function buildFloor3PizzaHut({
   for (let i = 0; i < stair.count; i++) {
     const sh = rise3 * (i + 1) / stair.count;
     const sz = stair.front - (i + 0.5) * tread3;
-    addBox(groupFloor3, 0.96, 0.22, tread3 + 0.02, stair.flightX, DIMS.f1Top + sh - 0.06, sz, matArchConcrete).userData.surface = true;
-    addBox(groupFloor3, 0.97, 0.026, tread3 + 0.02, stair.flightX, DIMS.f1Top + sh + 0.05, sz, matTravertine).userData.surface = true;
+    // Solid poured concrete fill underneath each step down to Level 2 slab (matches Stair 1!)
+    addBox(groupFloor3, 0.96, sh, tread3 + 0.01, stair.flightX, DIMS.f1Top + sh / 2, sz, matArchConcrete).userData.surface = true;
+    addBox(groupFloor3, 0.97, 0.026, tread3 + 0.018, stair.flightX, DIMS.f1Top + sh + 0.013, sz, matTravertine).userData.surface = true;
     if (i % 2 === 0) addBox(groupFloor3, 0.045, 0.05, 0.095, stairEdge + 0.025, DIMS.f1Top + sh + 0.22, sz, matWarmLED, false, false);
   }
   // Matching wall-mounted brushed steel handrail + 6 standoff brackets along Stair 2 (same as Stair 1!)
