@@ -578,7 +578,14 @@ export function createBuilding(textures) {
   addBox(groupGround, DIMS.wallT, DIMS.f1Top - 2.65, eastSolidLen, xRight - DIMS.wallT / 2, (DIMS.f1Top + 2.65) / 2, zRear + eastSolidLen / 2, matBoardConcrete);
   addBox(groupGround, DIMS.wallT, 1.6, 0.72, xRight - DIMS.wallT / 2, 1.85, zRear + 0.36, matBoardConcrete);
   addBox(groupGround, DIMS.wallT, 1.6, 0.72, xRight - DIMS.wallT / 2, 1.85, zRear + eastSolidLen - 0.36, matBoardConcrete);
-  const eastWin1 = addWindowUnit(groupGround, eastSolidLen - 1.44, 1.6, xRight - 0.08, 1.85, zRear + eastSolidLen / 2, matBlackSteel, matGlass, false, true);
+  const matFrostedGlass = new THREE.MeshStandardMaterial({
+    color: '#c8cfd4',
+    roughness: 0.86,
+    metalness: 0.06,
+    emissive: '#ffdca8',
+    emissiveIntensity: 0.14,
+  });
+  const eastWin1 = addWindowUnit(groupGround, eastSolidLen - 1.44, 1.6, xRight - 0.08, 1.85, zRear + eastSolidLen / 2, matBlackSteel, matFrostedGlass, false, true);
   eastWin1.rotation.y = Math.PI / 2;
 
   // Rear closure behind staircase core (trimmed to inner face of East wall — no corner Z-fighting)
@@ -947,7 +954,7 @@ export function createBuilding(textures) {
   addBox(groupFloor2, DIMS.wallT, DIMS.f2Height - 2.65, eastSolidLen, xRight - DIMS.wallT / 2, DIMS.f1Top + (DIMS.f2Height + 2.65) / 2, zRear + eastSolidLen / 2, matBoardConcrete);
   addBox(groupFloor2, DIMS.wallT, 1.65, 0.72, xRight - DIMS.wallT / 2, DIMS.f1Top + 1.82, zRear + 0.36, matBoardConcrete);
   addBox(groupFloor2, DIMS.wallT, 1.65, 0.72, xRight - DIMS.wallT / 2, DIMS.f1Top + 1.82, zRear + eastSolidLen - 0.36, matBoardConcrete);
-  const eastWin2 = addWindowUnit(groupFloor2, eastSolidLen - 1.44, 1.65, xRight - 0.08, DIMS.f1Top + 1.82, zRear + eastSolidLen / 2, matBlackSteel, matGlass, false, true);
+  const eastWin2 = addWindowUnit(groupFloor2, eastSolidLen - 1.44, 1.65, xRight - 0.08, DIMS.f1Top + 1.82, zRear + eastSolidLen / 2, matBlackSteel, matFrostedGlass, false, true);
   eastWin2.rotation.y = Math.PI / 2;
   addBox(groupFloor2, rearStairW, DIMS.f2Height, DIMS.wallT, rearStairCX, DIMS.f1Top + DIMS.f2Height / 2, zRear + DIMS.wallT / 2, matBoardConcrete);
 
