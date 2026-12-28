@@ -367,8 +367,8 @@ export function buildFloor3PizzaHut({
   for (let i = 0; i < stair.count; i++) {
     const sh = rise3 * (i + 1) / stair.count;
     const sz = stair.front - (i + 0.5) * tread3;
-    // Solid poured concrete fill underneath each step down to Level 2 slab (matches Stair 1!)
-    addBox(groupFloor3, 0.96, sh, tread3 + 0.01, stair.flightX, DIMS.f1Top + sh / 2, sz, matArchConcrete).userData.surface = true;
+    // Sloped concrete stair waist (0.26m thick) gives full 3.2m headroom on Stair 1 below!
+    addBox(groupFloor3, 0.96, 0.26, tread3 + 0.04, stair.flightX, DIMS.f1Top + sh - 0.13, sz, matArchConcrete).userData.surface = true;
     addBox(groupFloor3, 0.97, 0.026, tread3 + 0.018, stair.flightX, DIMS.f1Top + sh + 0.013, sz, matTravertine).userData.surface = true;
     if (i % 2 === 0) addBox(groupFloor3, 0.045, 0.05, 0.095, stairEdge + 0.025, DIMS.f1Top + sh + 0.22, sz, matWarmLED, false, false);
   }
