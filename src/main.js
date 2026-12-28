@@ -648,8 +648,8 @@ async function init() {
       let strafeInput = 0;
       if (keys['KeyW'] || keys['ArrowUp']) forwardInput += 1;
       if (keys['KeyS'] || keys['ArrowDown']) forwardInput -= 1;
-      if (keys['KeyA'] || keys['ArrowLeft']) strafeInput += 1;
-      if (keys['KeyD'] || keys['ArrowRight']) strafeInput -= 1;
+      if (keys['KeyA'] || keys['ArrowLeft']) strafeInput -= 1;
+      if (keys['KeyD'] || keys['ArrowRight']) strafeInput += 1;
 
       const sprint = keys['ShiftLeft'] || keys['ShiftRight'];
       const targetSpeed = sprint ? 3.65 : 1.68;
