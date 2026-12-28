@@ -1643,9 +1643,9 @@ export function createBuilding(textures) {
   const wingW = (W - signFasciaW) / 2;
   addBox(groupRoof, wingW, pH, 0.32, xLeft + wingW / 2, pY, zFront - 0.16, matCharcoal);
   addBox(groupRoof, wingW, pH, 0.32, xRight - wingW / 2, pY, zFront - 0.16, matCharcoal);
-  // Fluted wood accent strips on upper front parapet wings (centered on buildCX, flush against sign fascia)
-  addBox(groupRoof, 1.38, pH - 0.04, 0.36, buildCX - signFasciaW / 2 - 0.69, pY, zFront - 0.16, matFlutedWood);
-  addBox(groupRoof, 1.38, pH - 0.04, 0.36, buildCX + signFasciaW / 2 + 0.69, pY, zFront - 0.16, matFlutedWood);
+  // Fluted wood accent strips on upper front parapet wings (flush beneath coping cap — zero top lip!)
+  addBox(groupRoof, 1.38, pH - 0.065, 0.32, buildCX - signFasciaW / 2 - 0.69, pY - 0.0325, zFront - 0.16, matFlutedWood);
+  addBox(groupRoof, 1.38, pH - 0.065, 0.32, buildCX + signFasciaW / 2 + 0.69, pY - 0.0325, zFront - 0.16, matFlutedWood);
 
   // Raised center signage fascia box ("THE HIGH STREET") brought forward independently of the parapet wings
   const signBoxH = pH + 0.34;
@@ -1669,7 +1669,9 @@ export function createBuilding(textures) {
     const retEndZ = zFront - 0.12 + signFwd - 0.18;
     const retLen = retEndZ - retStartZ;
     if (retLen > 0.05) {
-      addBox(groupRoof, 0.32, pH, retLen, buildCX + side * (signFasciaW / 2 - 0.16), pY, retStartZ + retLen / 2, matCharcoal, true, true);
+      addBox(groupRoof, 0.32, pH - 0.065, retLen, buildCX + side * (signFasciaW / 2 - 0.16), pY - 0.0325, retStartZ + retLen / 2, matCharcoal, true, true);
+      // Matching black steel coping cap flush with the front wing coping cap (eliminates color diff & step!)
+      addBox(groupRoof, 0.32, 0.065, retLen, buildCX + side * (signFasciaW / 2 - 0.16), pY + pH / 2 - 0.0325, retStartZ + retLen / 2, matBlackSteel);
     }
   }
   // Illuminated signage plane
