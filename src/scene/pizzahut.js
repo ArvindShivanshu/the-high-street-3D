@@ -276,8 +276,8 @@ export function buildFloor3PizzaHut({
 
   // Warm LED under Level 3 balcony overhang (lights Level 2 below)
   addBox(groupFloor3, balWidth - 0.4, 0.024, 0.05, balCenter, yBase - DIMS.slabThick - 0.01, balFrontZ - 0.08, matWarmLED, false, false);
-  // Deep red LED soffit strip under roof overhang — ends flush with both side overhang strips
-  addBox(groupFloor3, W - 0.52, 0.032, 0.065, (xLeft + xRight) / 2, roofBottom3 - 0.018, zFront + DIMS.balconyDepth - 0.28, matRedNeon, false, false);
+  // Warm white LED soffit strip under roof overhang — ends flush with both side overhang strips
+  addBox(groupFloor3, W - 0.52, 0.032, 0.065, (xLeft + xRight) / 2, roofBottom3 - 0.018, zFront + DIMS.balconyDepth - 0.28, matWarmLED, false, false);
 
   // Illuminated red PIZZA HUT logo centered directly above Bay 2 double-door entrance on the transom band
   const phSignTex = makePizzaHutSignTexture();
