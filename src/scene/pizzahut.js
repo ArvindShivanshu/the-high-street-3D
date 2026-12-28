@@ -335,13 +335,13 @@ export function buildFloor3PizzaHut({
     addBox(groupFloor3, 0.14, louvH3, 0.032, xRight - 0.06, louvCY3, end + i * (louverEndZ - end) / eastFinCount, matBlackSteel);
   }
   for (let i = 0; i < 9; i++) {
-    addBox(groupFloor3, 0.033, louvH3, 0.14, stairEdge + 0.025 + i * 0.124, louvCY3, zFront - 0.06, matBlackSteel);
+    addBox(groupFloor3, 0.033, louvH3, 0.14, stairEdge + 0.025 + i * 0.124, louvCY3, louverEndZ, matBlackSteel);
   }
   // Mid-height black horizontal tie beam sealing Level 2→3 transition cleanly on front & extended east side!
-  addBox(groupFloor3, DIMS.stairWidth + 0.06, 0.24, 0.18, stairEdge + DIMS.stairWidth / 2, DIMS.roofBottom + 0.06, zFront - 0.06, matBlackSteel);
+  addBox(groupFloor3, DIMS.stairWidth + 0.06, 0.24, 0.18, stairEdge + DIMS.stairWidth / 2, DIMS.roofBottom + 0.06, louverEndZ, matBlackSteel);
   addBox(groupFloor3, 0.18, 0.24, louverEndZ - end + 0.12, xRight - 0.06, DIMS.roofBottom + 0.06, (louverEndZ + end) / 2, matBlackSteel);
   // Top horizontal header rail tying all louvers into the roof overhang
-  addBox(groupFloor3, DIMS.stairWidth + 0.04, 0.08, 0.18, stairEdge + DIMS.stairWidth / 2, roofBottom3 - 0.04, zFront - 0.06, matBlackSteel);
+  addBox(groupFloor3, DIMS.stairWidth + 0.04, 0.08, 0.18, stairEdge + DIMS.stairWidth / 2, roofBottom3 - 0.04, louverEndZ, matBlackSteel);
   addBox(groupFloor3, 0.18, 0.08, louverEndZ - end + 0.12, xRight - 0.06, roofBottom3 - 0.04, (louverEndZ + end) / 2, matBlackSteel);
   addBox(groupFloor3, 0.24, louvH3, 0.24, stairX0 + 0.1, louvCY3, zFront - 0.12, matFlutedWood);
 
