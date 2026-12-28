@@ -1226,21 +1226,55 @@ export function createBuilding(textures) {
       for (const cz of [2.1, 0.85, -0.45]) {
         addCyl(layer, 0.065, 0.065, 0.02, 12, stairX0 + DIMS.galleryWidth / 2, h - 0.28, cz, matWarmLED, false, false);
       }
-      // Illuminated "W.C." entrance blade sign facing the street
+      // Illuminated universal washroom pictogram logo (male | female) facing the street
       const wcSignCanvas = document.createElement('canvas');
       wcSignCanvas.width = 256;
-      wcSignCanvas.height = 96;
+      wcSignCanvas.height = 128;
       const wctx = wcSignCanvas.getContext('2d');
       wctx.fillStyle = '#181b21';
-      wctx.fillRect(0, 0, 256, 96);
+      wctx.fillRect(0, 0, 256, 128);
       wctx.fillStyle = '#ffe5b8';
-      wctx.font = 'bold 42px sans-serif';
-      wctx.textAlign = 'center';
-      wctx.textBaseline = 'middle';
-      wctx.fillText('W.C.', 128, 48);
+      wctx.shadowColor = 'rgba(255, 224, 168, 0.55)';
+      wctx.shadowBlur = 6;
+
+      // Center vertical divider bar
+      wctx.fillRect(126, 24, 4, 80);
+
+      // Male pictogram (left)
+      const mx = 74;
+      wctx.beginPath();
+      wctx.arc(mx, 31, 10, 0, Math.PI * 2);
+      wctx.fill();
+      wctx.beginPath();
+      wctx.roundRect(mx - 14, 45, 28, 32, 6);
+      wctx.fill();
+      wctx.beginPath();
+      wctx.roundRect(mx - 11, 74, 9, 32, 4);
+      wctx.roundRect(mx + 2, 74, 9, 32, 4);
+      wctx.fill();
+
+      // Female pictogram (right)
+      const fx = 182;
+      wctx.beginPath();
+      wctx.arc(fx, 31, 10, 0, Math.PI * 2);
+      wctx.fill();
+      wctx.beginPath();
+      wctx.moveTo(fx - 10, 45);
+      wctx.lineTo(fx + 10, 45);
+      wctx.lineTo(fx + 21, 80);
+      wctx.lineTo(fx - 21, 80);
+      wctx.closePath();
+      wctx.fill();
+      wctx.beginPath();
+      wctx.roundRect(fx - 10, 78, 8, 28, 4);
+      wctx.roundRect(fx + 2, 78, 8, 28, 4);
+      wctx.fill();
+
+      const wcSignTex = new THREE.CanvasTexture(wcSignCanvas);
+      wcSignTex.colorSpace = THREE.SRGBColorSpace;
       const wcSignMesh = new THREE.Mesh(
-        new THREE.PlaneGeometry(0.48, 0.18),
-        new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(wcSignCanvas) })
+        new THREE.PlaneGeometry(0.46, 0.23),
+        new THREE.MeshBasicMaterial({ map: wcSignTex })
       );
       wcSignMesh.position.set(stairX0 + DIMS.galleryWidth / 2, h - 0.47, zFront + 0.02);
       layer.add(wcSignMesh);
