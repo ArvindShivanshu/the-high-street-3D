@@ -1491,7 +1491,7 @@ export function createBuilding(textures) {
       DIMS.roofTop + (raised ? signBoxH : pH) / 2, zFront + (raised ? 0.09 : 0), matBlackSteel);
   }
   for (const side of [-1, 1]) {
-    addBox(groupRoof, 0.078, signBoxH, 0.075, buildCX + side * (signFasciaW / 2 - 0.039), DIMS.roofTop + signBoxH / 2, zFront + 0.098, matBlackSteel);
+    addBox(groupRoof, 0.078, signBoxH + 0.06, 0.075, buildCX + side * (signFasciaW / 2 - 0.039), DIMS.roofTop + (signBoxH + 0.06) / 2, zFront + 0.0525, matBlackSteel);
     addBox(groupRoof, wingW, 0.065, 0.32, buildCX + side * (W - wingW) / 2, pY + pH / 2 - 0.0325, zFront - 0.16, matBlackSteel);
   }
   // Illuminated signage plane
