@@ -498,17 +498,15 @@ export function createBuilding(textures) {
   groupRoof.position.y = DIMS.roofShift;
   root.add(groupGround, groupFloor2, groupFloor3, groupRoof, groupStair);
 
-  // Coordinate helpers:
-  // Extend ONLY the East side (+0.60m) so xLeft, all 4 shops, galleryX & stairEdge stay locked identically!
-  const baseW = 55 * FT;           // 16.764 m original width
-  const W = DIMS.totalWidth;       // 17.364 m widened total width
+  // The wider stair and shared gallery extend the east end only.
+  const W = DIMS.totalWidth;
+  const baseW = W - DIMS.stairExtra;
   const D = DIMS.depth;            // 6.096 m
   const xLeft = -baseW / 2;
   const xRight = baseW / 2 + DIMS.stairExtra;
   const zFront = D / 2;
   const zRear = -D / 2;
 
-  // Keep all four shop bays unchanged; all extra width goes straight into the East staircase!
   const stairEdge = xRight - DIMS.stairWidth;
   const stairX0 = stairEdge - DIMS.galleryWidth;
   const stairCenterX = (stairX0 + xRight) / 2;
@@ -516,8 +514,9 @@ export function createBuilding(textures) {
   const bayXs = Array.from({ length: 4 }, (_, i) => xLeft + DIMS.wallT + bayW * (i + 0.5));
   const stair = {
     left: stairEdge, right: xRight, front: 2.88, back: -1.44,
-    upper: DIMS.f1Top + 0.04, count: 15, facade: zFront,
+    upper: DIMS.f1Top + 0.04, level3: DIMS.f2Top + 0.04, count: 15, facade: zFront,
     flightX: stairEdge + (DIMS.stairWidth - DIMS.wallT) / 2, galleryX: stairX0 + DIMS.galleryWidth / 2,
+    west: xLeft, balconyEdge: zFront + DIMS.balconyDepth,
     landingZ: -2.09, balconyZ: zFront + DIMS.balconyDepth / 2,
   };
 
@@ -936,8 +935,8 @@ export function createBuilding(textures) {
   // ---- GROUND FLOOR INTERIOR FURNISHINGS (Sheet A-101 & Image 2) ----
   // Track lights in all 4 shops
   bayXs.forEach((bx) => {
-    addTrackLightBar(groupGround, bx, DIMS.f1Height - 0.16, 1.1, bayW * 0.72, 0, matBlackSteel, matWarmLED);
-    addTrackLightBar(groupGround, bx, DIMS.f1Height - 0.16, -1.2, bayW * 0.72, 0, matBlackSteel, matWarmLED);
+    addTrackLightBar(groupFloor2, bx, DIMS.f1Top - DIMS.slabThick - 0.14, 1.1, bayW * 0.72, 0, matBlackSteel, matWarmLED);
+    addTrackLightBar(groupFloor2, bx, DIMS.f1Top - DIMS.slabThick - 0.14, -1.2, bayW * 0.72, 0, matBlackSteel, matWarmLED);
   });
 
   // SHOP 1: Fashion Boutique
@@ -1130,8 +1129,8 @@ export function createBuilding(textures) {
   // continuous front balcony, outside the full-height tenancy wall.
   const balFrontZ = zFront + DIMS.balconyDepth - 0.1;
   const westEdge = xLeft;
-  const balWidth = stairX0 - westEdge;
-  const balCenter = (westEdge + stairX0) / 2;
+  const balWidth = stairEdge - westEdge;
+  const balCenter = (westEdge + stairEdge) / 2;
   const galleryEnd = zFront + DIMS.balconyDepth;
   const galleryZ = (galleryEnd + stair.back) / 2;
   const galleryD = galleryEnd - stair.back;
@@ -1144,15 +1143,7 @@ export function createBuilding(textures) {
   addBox(groupFloor2, balWidth - 0.4, 0.024, 0.05, balCenter, DIMS.f1Top - DIMS.slabThick - 0.01, balFrontZ - 0.08, matWarmLED, false, false);
   const balSideLedLen2 = balFrontZ - 0.08 - zFront + 0.025;
   addBox(groupFloor2, 0.05, 0.024, balSideLedLen2, balCenter - (balWidth - 0.4) / 2 + 0.025, DIMS.f1Top - DIMS.slabThick - 0.01, zFront + balSideLedLen2 / 2, matWarmLED, false, false);
-  // Leave z = stair.front..balFrontZ open so you can step smoothly onto Stair 2 (up to Pizza Hut Level 3)
-  const guardLength = stair.front - stair.back;
-  const guardZ = (stair.front + stair.back) / 2;
-  addBox(groupFloor2, 0.036, DIMS.balustradeH, guardLength, stairEdge - 0.025,
-    stair.upper + DIMS.balustradeH / 2, guardZ, matBalustradeGlass, false, false);
-  addBox(groupFloor2, 0.046, 0.038, guardLength, stairEdge - 0.025, stair.upper + DIMS.balustradeH, guardZ, matBlackSteel);
-  for (let i = 0; i <= 5; i++) {
-    addBox(groupFloor2, 0.045, 1.07, 0.045, stairEdge - 0.025, stair.upper + 0.535, stair.back + i * guardLength / 5, matBlackSteel);
-  }
+  // The level two divider also guards the edge of the rising flight.
   addBox(groupFloor2, floorW - 0.15, 0.04, D - 0.3, floorX + 0.075, DIMS.f1Top + 0.02, 0, matTerrazzo, false, true).userData.surface = true;
 
   // Solid landing slab & terrazzo floor in front of Stair 2 (stairEdge..xRight, stair.front..balcony front)
@@ -1260,7 +1251,7 @@ export function createBuilding(textures) {
 
   // Track lights (Level 2)
   bayXs.forEach((bx) => {
-    addTrackLightBar(groupFloor2, bx, DIMS.roofBottom - 0.18, 0.9, bayW * 0.68, 0, matBlackSteel, matWarmLED);
+    addTrackLightBar(groupFloor3, bx, DIMS.f2Top - DIMS.slabThick - 0.14, 0.9, bayW * 0.68, 0, matBlackSteel, matWarmLED);
   });
 
   // ---- SECOND FLOOR INTERIOR FURNISHINGS (Sheet A-101 & Image 3) ----
@@ -1563,7 +1554,6 @@ export function createBuilding(textures) {
       // First-floor fluted wood divider wall runs cleanly to stair.front (2.88) closing the side gap beside Stair 2!
       const divLen = stair.front - (zRear + 1.56);
       addBox(layer, 0.08, h - 0.02, divLen, stairEdge - 0.04, cy, zRear + 1.56 + divLen / 2, matFlutedWood);
-      addBox(layer, 0.04, h, 5.54, stairX0 + 0.1, cy, 0, matFlutedWood);
     }
     const louverEndZ = zFront + DIMS.balconyDepth - 0.04;
     // East-side louver grill runs strictly across the front landing (stair.front..louverEndZ)
@@ -1574,19 +1564,19 @@ export function createBuilding(textures) {
     if (layer === groupFloor2) {
       // Extend fluted wood back wall full height on Level 2 to eliminate top sky gap behind front louvers
       addBox(layer, 0.04, h + 0.16, 5.54, stairX0 + 0.1, cy + 0.08, 0, matFlutedWood);
-      // Front black louver grill spans cleanly from stairX0 to xRight flush at balcony end!
-      const frontGrillW = xRight - stairX0;
-      const frontFinCount = 18;
+      // Leave the public gallery glazed and screen the stair flight only.
+      const frontGrillW = xRight - stairEdge;
+      const frontFinCount = 10;
       for (let i = 0; i <= frontFinCount; i++) {
-        addBox(layer, 0.06, h, 0.14, stairX0 + (i * (frontGrillW - 0.06)) / frontFinCount, cy, louverEndZ, matBlackSteel);
+        addBox(layer, 0.06, h, 0.14, stairEdge + (i * (frontGrillW - 0.06)) / frontFinCount, cy, louverEndZ, matBlackSteel);
       }
-      addBox(layer, frontGrillW + 0.04, 0.08, 0.18, stairX0 + frontGrillW / 2, top - 0.04, louverEndZ, matBlackSteel);
+      addBox(layer, frontGrillW + 0.04, 0.08, 0.18, stairEdge + frontGrillW / 2, top - 0.04, louverEndZ, matBlackSteel);
       addBox(layer, 0.18, 0.08, louverEndZ - stair.front + 0.08, xRight - 0.06, top - 0.04, (louverEndZ + stair.front) / 2, matBlackSteel);
       addBox(layer, 0.24, h, 0.24, stairX0 + 0.1, cy, zFront - 0.12, matFlutedWood);
     }
   }
   const frontBeamZ = zFront + DIMS.balconyDepth - 0.04;
-  addBox(groupFloor2, xRight - stairX0, 0.25, 0.16, stairX0 + (xRight - stairX0) / 2, DIMS.f1Top - 0.1, frontBeamZ, matBlackSteel);
+  addBox(groupFloor2, DIMS.stairWidth, 0.25, 0.16, stairEdge + DIMS.stairWidth / 2, DIMS.f1Top - 0.1, frontBeamZ, matBlackSteel);
   addBox(groupFloor2, 0.18, 0.25, frontBeamZ - stair.front + 0.08, xRight - 0.06, DIMS.f1Top - 0.1, (frontBeamZ + stair.front) / 2, matBlackSteel);
 
   const rise = stair.upper - 0.2;
@@ -1856,10 +1846,10 @@ export function createBuilding(textures) {
     patrol: { xMin: -7.5, xMax: 5.5, dir: 1, speed: 1.08, z: 5.1 },
   });
 
-  // ---- Build Reflected Ceiling Plan Lighting & HVAC (Sheets A-101 & A-102) ----
+  // Ceiling fittings come away with the slab above each cutaway.
   buildReflectedCeilings({
-    groupGround,
-    groupFloor2,
+    groupGround: groupFloor2,
+    groupFloor2: groupFloor3,
     DIMS,
     bayXs,
     stair,
@@ -1872,7 +1862,11 @@ export function createBuilding(textures) {
   });
 
   // ---- Build Third Floor: Modern Pizza Hut Dine-In Restaurant ----
+  const restaurantCeiling = new THREE.Group();
+  restaurantCeiling.position.y = -DIMS.roofShift;
+  groupRoof.add(restaurantCeiling);
   buildFloor3PizzaHut({
+    restaurantCeiling,
     groupFloor3,
     DIMS,
     stair,
@@ -1902,6 +1896,36 @@ export function createBuilding(textures) {
     npcHumans,
   });
 
+  // Backlit wayfinding at eye height as each stair flight reaches its landing.
+  function landingSign(layer, y, x, label) {
+    const c = document.createElement('canvas');
+    c.width = 640;
+    c.height = 136;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#242322';
+    ctx.fillRect(0, 0, 640, 136);
+    ctx.fillStyle = '#c19963';
+    ctx.fillRect(0, 126, 640, 10);
+    ctx.font = '600 49px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#fff2d6';
+    ctx.fillText(label, 320, 62);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const z = zRear + DIMS.wallT + 0.032;
+    const cy = y + 1.54;
+    addBox(layer, 1.17, 0.26, 0.038, x, cy, z + 0.019, matBlackSteel);
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(1.14, 0.242),
+      new THREE.MeshBasicMaterial({ map: tex }));
+    face.position.set(x, cy, z + 0.04);
+    layer.add(face);
+  }
+  landingSign(groupFloor2, stair.upper, stair.flightX, '←  L2   SHOPS');
+  landingSign(groupFloor2, stair.upper, stair.galleryX, 'STREET   ↓  →');
+  landingSign(groupFloor3, stair.level3, stair.flightX, '←  L3   PIZZA HUT');
+  landingSign(groupFloor3, stair.level3, stair.galleryX, 'SHOPS   ↓  →');
+
   function setCutawayMode(mode) {
     groupGround.visible = true;
     groupFloor2.visible = mode !== 'floor1';
@@ -1910,6 +1934,7 @@ export function createBuilding(textures) {
     for (const { human } of npcHumans) human.root.visible = mode === 'full';
   }
 
+  const lightLevels = glowLights.map(light => light.intensity);
   function applyMood(mood) {
     emissiveMaterials.forEach((m) => {
       m.emissiveIntensity = mood.interiorEmissive;
@@ -1917,7 +1942,7 @@ export function createBuilding(textures) {
     matSignEmit.emissiveIntensity = mood.signEmissive;
     const scale = mood.interiorEmissive / 1.35;
     glowLights.forEach((l, i) => {
-      l.intensity = (i === glowLights.length - 1 ? 4.8 : i % 2 === 0 ? 7.2 : 6.8) * scale;
+      l.intensity = lightLevels[i] * scale;
     });
   }
 

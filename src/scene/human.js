@@ -14,6 +14,7 @@ export function createHuman({
   pantsColor = '#252930',
   shoeColor = '#1d1e22',
   heightScale = 1.0,
+  seated = false,
 } = {}) {
   const root = new THREE.Group();
   root.name = 'HUMAN_AVATAR';
@@ -207,6 +208,20 @@ export function createHuman({
   let walkPhase = 0;
 
   function updateAnimation(dt, speed = 0, elapsed = 0) {
+    if (seated) {
+      body.position.y = 0.51 / heightScale - 0.86;
+      for (const leg of [legL, legR]) {
+        leg.hip.rotation.x = -1.43;
+        leg.knee.rotation.x = 1.46;
+      }
+      for (const arm of [armL, armR]) {
+        arm.shoulder.rotation.x = -0.38;
+        arm.elbow.rotation.x = -1.06;
+      }
+      torso.rotation.x = 0.1;
+      headGroup.rotation.y = Math.sin(elapsed * 0.58 + root.position.x) * 0.16;
+      return;
+    }
     const isMoving = speed > 0.08;
     if (isMoving) {
       walkPhase += dt * (4.2 + speed * 2.2);
@@ -252,6 +267,7 @@ export function createHuman({
     }
   }
 
+  if (seated) updateAnimation(0);
   return {
     root,
     updateAnimation,

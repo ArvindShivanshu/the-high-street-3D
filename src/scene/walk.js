@@ -10,8 +10,14 @@ export function updateDoors(doors, dt, walker) {
     const { group, width, leaves, travel } = door;
     const p = walker && group.worldToLocal(walker.clone());
     const aligned = p && Math.abs(p.y + door.floorOffset) < 0.45;
-    const near = aligned && Math.abs(p.x) < width / 2 + 0.4 && Math.abs(p.z) < 1.55;
-    const occupied = aligned && Math.abs(p.x) < width / 2 + radius && Math.abs(p.z) < 0.6;
+    // Passing parallel to a shop on the balcony shouldn't open its entrance.
+    // A person stopped at the door or already in the threshold always takes priority.
+    const dx = p && door.previous ? Math.abs(p.x - door.previous.x) : 0;
+    const dz = p && door.previous ? Math.abs(p.z - door.previous.z) : 0;
+    door.previous = p;
+    const near = aligned && dx <= 1.7 * dz + 0.0001 &&
+      Math.abs(p.x) < width / 2 + 0.16 && Math.abs(p.z) < 1.35;
+    const occupied = aligned && Math.abs(p.x) < width / 2 + radius && Math.abs(p.z) < 0.46;
     door.hold = near || occupied ? 0.72 : Math.max(0, door.hold - dt);
     door.openAmount = clamp(door.openAmount + dt * (door.hold > 0 ? 4.2 : -1.85), 0, 1);
     const offset = travel * THREE.MathUtils.smoothstep(door.openAmount, 0, 1);
@@ -26,9 +32,7 @@ export function createWalkWorld(building, site) {
   const cameraBoxes = [];
   const moving = [];
   const stair = building.stair;
-  const { front, back, left, right, upper } = stair;
-
-  const level3 = upper + (upper - 0.04); // 7.050 m (Pizza Hut Level 3)
+  const { front, back, left, right, upper, level3 } = stair;
 
   // Bake world bounds once before static geometry is batched for rendering.
   // Keep only the moving panels live. Frames, fixed panes and furniture stay solid.
@@ -76,12 +80,15 @@ export function createWalkWorld(building, site) {
     }
     if (y > level3 - 0.35) return level3;
     if (y > upper - 0.35) return upper;
-    if (Math.abs(x) <= right && Math.abs(z) <= stair.facade + 0.04) return 0.2;
+    if (x >= stair.west && x <= right && Math.abs(z) <= stair.facade + 0.04) return 0.2;
     return z > 7.78 ? -0.055 : 0;
   }
 
   function clear(x, y, z) {
     if (x < -18 || x > 18 || z < -12 || z > 14) return false;
+    // No walkable floor beyond the slab, even in a gap between railing posts.
+    if (y >= upper - 0.35 && (x < stair.west + radius || x > right - radius ||
+        z < -stair.facade + radius || z > stair.balconyEdge - radius)) return false;
     for (const { min, max } of obstacles) {
       if (max.y <= y + 0.11 || min.y >= y + 1.79) continue;
       if (x < min.x - radius || x > max.x + radius || z < min.z - radius || z > max.z + radius) continue;
@@ -109,10 +116,10 @@ export function createWalkWorld(building, site) {
   const ray = new THREE.Ray();
   const hit = new THREE.Vector3();
   const padded = new THREE.Box3();
-  function cameraDistance(eye, direction, limit) {
+  function cameraDistance(eye, direction, limit, clearance = 0.15) {
     ray.set(eye, direction);
     for (const box of cameraBoxes) {
-      padded.copy(box).expandByScalar(0.08);
+      padded.copy(box).expandByScalar(clearance);
       if (padded.containsPoint(eye)) return 0;
       if (ray.intersectBox(padded, hit)) limit = Math.min(limit, eye.distanceTo(hit));
     }

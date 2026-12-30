@@ -1,12 +1,12 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { createIcons, SlidersHorizontal, Orbit, RotateCcw, Footprints } from 'lucide';
+import { createIcons, SlidersHorizontal, Orbit, RotateCcw, Footprints, FastForward, Zap, ArrowUp, Eye, Smartphone, X } from 'lucide';
 
 import { createPBRTextures } from './scene/textures.js';
 import { createEnvironment, MOODS } from './scene/environment.js';
 import { batchStatic, contactShade } from './scene/finish.js';
 import { createWalkWorld } from './scene/walk.js';
-import { createBuilding } from './scene/building.js';
+import { createBuilding, DIMS } from './scene/building.js';
 import { createSite } from './scene/site.js';
 import { createPlanarReflections } from './scene/reflections.js';
 import { createParticleSystem } from './scene/particles.js';
@@ -15,7 +15,7 @@ import { createHuman } from './scene/human.js';
 
 try {
   createIcons({
-    icons: { SlidersHorizontal, Orbit, RotateCcw, Footprints },
+    icons: { SlidersHorizontal, Orbit, RotateCcw, Footprints, FastForward, Zap, ArrowUp, Eye, Smartphone, X },
   });
 } catch (err) {
   console.warn('Lucide icon hydration skipped:', err);
@@ -40,8 +40,8 @@ const CAMERA_PRESETS = {
   },
   front: {
     label: 'Front Elevation',
-    pos: new THREE.Vector3(0.0, 5.2, 26.8),
-    target: new THREE.Vector3(0.0, 5.4, 0.0),
+    pos: new THREE.Vector3(0.575, 6.45, 27),
+    target: new THREE.Vector3(0.575, 5.7, 0.0),
     cutaway: 'full',
   },
   east: {
@@ -70,26 +70,26 @@ const CAMERA_PRESETS = {
   },
   section: {
     label: 'Section A–A',
-    pos: new THREE.Vector3(16.8, 5.8, 0.5),
+    pos: new THREE.Vector3(21.8, 5.8, 0.5),
     target: new THREE.Vector3(-2.42, 5.6, 0.5),
     cutaway: 'section',
   },
   plan1: {
     label: 'Ground Floor Plan',
-    pos: new THREE.Vector3(0.55, 16.2, 9.4),
+    pos: new THREE.Vector3(0.55, 19.5, 10.6),
     target: new THREE.Vector3(0.55, 1.0, 0.3),
     cutaway: 'floor1',
   },
   plan2: {
     label: 'First Floor Plan',
-    pos: new THREE.Vector3(0.55, 19.2, 9.4),
+    pos: new THREE.Vector3(0.55, 22.7, 10.6),
     target: new THREE.Vector3(0.55, 4.2, 0.3),
     cutaway: 'floor2',
   },
   plan3: {
     label: 'Pizza Hut (Floor 3)',
-    pos: new THREE.Vector3(0.3, 21.8, 9.2),
-    target: new THREE.Vector3(0.3, 7.4, 0.3),
+    pos: new THREE.Vector3(0.55, 26.2, 10.6),
+    target: new THREE.Vector3(0.55, 7.7, 0.3),
     cutaway: 'floor3',
   },
 };
@@ -224,6 +224,7 @@ async function init() {
   contactShade(site.root, 0, 32, 14, 0, 0.5);
   contactShade(building.groupGround, 0.2, 14.8, 5.78, -0.76, 0);
   contactShade(building.groupFloor2, building.stair.upper, 14.8, 5.78, -0.76, 0);
+  contactShade(building.groupFloor3, building.stair.level3, 14.3, 5.7, -1, 0);
   for (const layer of [site.root, building.groupGround, building.groupFloor2, building.groupFloor3, building.groupRoof, building.groupStair]) {
     batchStatic(layer);
   }
@@ -250,9 +251,16 @@ async function init() {
   // Close the edges of the sliced concrete in the transverse section.
   const sectionEdges = new THREE.Group();
   const sectionStone = new THREE.MeshStandardMaterial({ color: '#a59d91', roughness: 0.85 });
-  for (const [y, h, z, d] of [[0.1, 0.2, 0, 6.16], [3.385, 0.24, 0.61, 7.31],
-    [6.97, 0.22, 0.61, 7.36], [7.72, 1.4, 2.92, 0.42], [7.55, 1.07, -2.91, 0.28],
-    [1.24, 2.48, -2.93, 0.24], [4.75, 2.48, -2.93, 0.24]]) {
+  const { f1Top, f2Top, slabThick, roofBottom, roofShift, depth, balconyDepth } = DIMS;
+  const roofY = roofBottom + roofShift;
+  for (const [y, h, z, d] of [
+    [0.1, 0.2, 0, depth],
+    ...[f1Top, f2Top].map(y => [y - slabThick / 2, slabThick, balconyDepth / 2, depth + balconyDepth]),
+    [roofY + 0.11, 0.22, balconyDepth / 2, depth + balconyDepth + 0.08],
+    [roofY + 0.89, 1.34, depth / 2 + balconyDepth - 0.17, 0.42],
+    [roofY + 0.72, 1, -depth / 2 + 0.14, 0.28],
+    ...[0, f1Top, f2Top].map(y => [y + 1.24, 2.48, -depth / 2 + 0.12, 0.24]),
+  ]) {
     const edge = new THREE.Mesh(new THREE.BoxGeometry(0.02, h, d), sectionStone);
     edge.position.set(-2.431, y, z);
     sectionEdges.add(edge);
@@ -303,11 +311,34 @@ async function init() {
   }
 
   function updateMetaLabel() {
-    const camName = walkMode ? 'Walk Mode' : CAMERA_PRESETS[currentCamKey].label;
+    if (walkMode) {
+      updateWalkLocation();
+      return;
+    }
+    const camName = CAMERA_PRESETS[currentCamKey].label;
     const moodName = MOODS[currentMoodKey]?.label || '';
     if (viewLabel) {
       viewLabel.textContent = `${camName} · ${moodName}`;
     }
+  }
+
+  function updateWalkLocation() {
+    if (!viewLabel) return;
+    const { x, z } = player.root.position;
+    const { upper, level3, galleryX, left, front, back, facade } = building.stair;
+    let label;
+    if (x >= left && z >= back && z <= front) {
+      label = baseFloorY > upper + 0.04 ? 'East stair · Shops / Pizza Hut' : 'East stair · Street / Shops';
+    } else if (baseFloorY >= upper - 0.05) {
+      const restaurant = baseFloorY >= level3 - 0.05;
+      const floor = restaurant ? 'L3 · Pizza Hut' : 'L2 · Shops & offices';
+      if (z > facade) label = floor + ' · Balcony';
+      else if (x > galleryX - 0.8) label = floor + ' · Public gallery';
+      else label = floor;
+    } else {
+      label = z > facade ? 'Ground · East stair by the last shop' : 'Ground floor';
+    }
+    if (viewLabel.textContent !== label) viewLabel.textContent = label;
   }
 
   function flyToCamera(key) {
@@ -315,6 +346,11 @@ async function init() {
     if (!preset) return;
     if (walkMode) setWalkMode(false);
     currentCamKey = key;
+    const level = { plan1: 0, plan2: building.stair.upper, plan3: building.stair.level3 }[key];
+    // Selecting a plan makes Walk start on that public concourse. Exiting
+    // and re-entering Walk without selecting a plan still resumes in place.
+    if (level !== undefined) resetWalker(level);
+    document.getElementById('walk-label').textContent = level === undefined ? 'Walk' : 'Walk this floor';
 
     // Highlight active camera pill
     document.querySelectorAll('#camera-dock .cam-btn').forEach((btn) => {
@@ -476,9 +512,12 @@ async function init() {
   const touchJumpBtn = document.getElementById('btn-touch-jump');
   const touchViewBtn = document.getElementById('btn-touch-view');
   const cameraDock = document.getElementById('camera-dock');
-  function resetWalker() {
-    player.root.position.set(building.bayXs[1], 0, 4.9);
-    player.root.rotation.y = walkYaw = Math.PI;
+  function resetWalker(level = 0) {
+    baseFloorY = level;
+    const { galleryX, balconyZ } = building.stair;
+    if (level) player.root.position.set(galleryX, level, balconyZ);
+    else player.root.position.set(building.bayXs[1], 0, 4.9);
+    player.root.rotation.y = walkYaw = level ? -Math.PI / 2 : Math.PI;
     walkPitch = -0.06;
     arm = 3.1;
     eyeHeight = 1.62;
@@ -572,24 +611,28 @@ async function init() {
 
   function updateWalkCamera(speed = 0, elapsed = 0, dt = 0, sprinting = false) {
     const p = player.root.position;
+    updateWalkLocation();
     const baseEye = baseFloorY + hopOffset + 1.44;
     eyeHeight = dt ? THREE.MathUtils.damp(eyeHeight, baseEye, 24, dt) : baseEye;
     eye.set(p.x, eyeHeight, p.z);
     const pitch = walkPitch - 0.08;
     boom.set(-Math.sin(walkYaw) * Math.cos(pitch), -Math.sin(pitch), -Math.cos(walkYaw) * Math.cos(pitch));
-    const limit = world.cameraDistance(eye, boom, 1.95);
+    // Trace the actual over-the-shoulder path. Applying the offset after
+    // checking clearance could push the camera through an adjacent wall.
+    boom.multiplyScalar(1.95);
+    boom.x -= Math.cos(walkYaw) * 0.22;
+    boom.z += Math.sin(walkYaw) * 0.22;
+    const length = boom.length();
+    boom.normalize();
+    const halfHeight = camera.near * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    const clearance = 0.02 + Math.hypot(camera.near, halfHeight, halfHeight * camera.aspect);
+    const limit = firstPerson ? 0 : world.cameraDistance(eye, boom, length, clearance);
     // Retract immediately, ease back out once the obstruction clears.
     arm = Math.min(limit, THREE.MathUtils.damp(arm, limit, 6, dt));
     // Fade smoothly into 1st-person view inside tight rooms so the avatar never blocks the view
     const blend = firstPerson ? 0 : THREE.MathUtils.smoothstep(arm, 0.85, 1.55);
-    // Subtle over-the-shoulder right offset when outdoors or in open rooms
-    const rightX = -Math.cos(walkYaw);
-    const rightZ = Math.sin(walkYaw);
-    const shoulder = 0.22 * blend;
     player.root.visible = blend * arm > 0.9;
     camera.position.copy(eye).addScaledVector(boom, arm * blend);
-    camera.position.x += rightX * shoulder;
-    camera.position.z += rightZ * shoulder;
     camera.position.y += (1 - blend) * Math.min(1, speed / 2) * Math.sin(elapsed * 10) * 0.012;
     camera.rotation.set(walkPitch - 0.14 * blend, walkYaw - Math.PI, 0, 'YXZ');
     // Wide, airy architectural FOV indoors with subtle sprint boost
@@ -636,7 +679,7 @@ async function init() {
     touchSprint = false;
     hopOffset = 0;
     hopVel = 0;
-    baseFloorY = player.root.position.y;
+    player.root.position.y = baseFloorY;
     resetJoystick();
     syncWalkBadges(false);
   }
@@ -813,7 +856,9 @@ async function init() {
       toggleFirstPerson();
       return;
     }
-    if (!walkMode && e.key >= '1' && e.key <= '9') {
+    if (!walkMode && e.key === '0') {
+      flyToCamera('plan3');
+    } else if (!walkMode && e.key >= '1' && e.key <= '9') {
       flyToCamera(camKeys[parseInt(e.key, 10) - 1]);
     } else if (e.key === 'r' || e.key === 'R') {
       if (walkMode) setWalkMode(false);
@@ -867,6 +912,8 @@ async function init() {
     const delta = Math.min(clock.getDelta(), 0.067);
     const elapsed = clock.getElapsed();
 
+    // Hopping affects the avatar and view only, never door sensors or floors.
+    if (walkMode) player.root.position.y = baseFloorY;
     building.update(delta, elapsed, walkMode ? player.root.position : null);
     let moveSpeed = 0;
     if (walkMode) {
@@ -933,7 +980,6 @@ async function init() {
 
       const pos = player.root.position;
       const x = pos.x, z = pos.z;
-      pos.y = baseFloorY;
       world.syncDoors();
       world.move(pos, walkVelocity.x * delta, walkVelocity.z * delta);
       baseFloorY = pos.y;

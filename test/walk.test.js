@@ -214,3 +214,94 @@ test('stair 2 climbs smoothly to level 3 pizza hut landing and descends back to 
   travel(p, 'z', balconyZ);
   assert.ok(Math.abs(p.y - upper) < 0.01, `Expected Level 2 y=${upper}, got ${p.y}`);
 });
+
+test('walking parallel to the upper storefronts keeps doors shut until approach', () => {
+  shut();
+  const p = new Vector3(galleryX, upper, balconyZ);
+  for (const x of [...b.bayXs].reverse()) {
+    travel(p, 'x', x);
+    assert.ok(b.autoDoors.every(d => d.openAmount === 0), 'Passing x=' + x);
+  }
+  travel(p, 'z', 2.4);
+  assert.equal(b.autoDoors.filter(d => d.openAmount > 0).length, 1);
+});
+
+test('public path connects both flights, restaurant, counter and sliding restroom', () => {
+  shut();
+  const p = new Vector3(flightX, 0, 4.5);
+  for (const y of [upper, b.stair.level3]) {
+    travel(p, 'z', landingZ);
+    assert.equal(p.y, y);
+    travel(p, 'x', galleryX);
+    travel(p, 'z', balconyZ);
+    if (y === upper) travel(p, 'x', flightX);
+  }
+  travel(p, 'x', b.bayXs[2]);
+  travel(p, 'z', 1.1);
+  travel(p, 'x', 2.6);
+  travel(p, 'z', 0.42);
+  travel(p, 'z', 1.1);
+  travel(p, 'x', 4.85);
+  travel(p, 'z', -0.84);
+  travel(p, 'x', 5.42);
+  shut();
+  w.move(p, 0, -1.1);
+  assert.ok(p.z > -1.2, 'Closed restroom door blocks entry');
+  walk(p, 0, 0, 0.35);
+  travel(p, 'z', -1.87);
+  assert.equal(b.autoDoors.filter(d => d.openAmount > 0).length, 1);
+  travel(p, 'z', -0.84);
+  travel(p, 'x', 4.85);
+  travel(p, 'z', 1.1);
+  travel(p, 'x', b.bayXs[2]);
+  travel(p, 'z', balconyZ);
+  assert.equal(p.y, b.stair.level3);
+});
+
+test('glass and screens guard the front and sides of both balconies', () => {
+  for (const y of [upper, b.stair.level3]) {
+    for (const x of [b.bayXs[0], galleryX, flightX]) {
+      const p = new Vector3(x, y, balconyZ);
+      w.move(p, 0, 4);
+      assert.ok(p.z < balconyZ + 0.84, p.toArray().join());
+    }
+    const p = new Vector3(flightX, y, balconyZ);
+    w.move(p, 3, 0);
+    assert.ok(p.x < b.stair.right);
+  }
+});
+
+test('dining aisle reaches the west booths without crossing chairs or tables', () => {
+  const p = new Vector3(b.bayXs[2], b.stair.level3, 1.05);
+  travel(p, 'x', -6.03);
+  travel(p, 'x', b.bayXs[2]);
+  assert.equal(w.clear(-5.042, p.y, 0.52), false, 'Chairs have a solid footprint');
+});
+
+test('render batching preserves moving panels, camera clearance and cutaway layers', async () => {
+  const { batchStatic } = await import('../src/scene/finish.js');
+  const model = createBuilding(textures);
+  const site = createSite(textures);
+  const world = createWalkWorld(model, site);
+  for (const layer of [site.root, model.groupGround, model.groupFloor2, model.groupFloor3,
+    model.groupRoof, model.groupStair]) batchStatic(layer);
+  for (const d of model.autoDoors) {
+    for (const leaf of d.leaves) {
+      assert.equal(leaf.parent, d.group);
+      assert.ok(leaf.children.length > 0);
+    }
+  }
+  model.setCutawayMode('floor2');
+  assert.ok(model.groupFloor2.visible && !model.groupFloor3.visible && !model.groupRoof.visible);
+  model.setCutawayMode('full');
+  const p = new Vector3(model.bayXs[2], model.stair.level3, 3.5);
+  const eye = p.clone();
+  eye.y += 1.45;
+  const dir = new Vector3(0.11, 0, -1).normalize();
+  assert.ok(world.cameraDistance(eye, dir, 1.95) < 0.8);
+  model.update(0.35, 1, p);
+  world.syncDoors();
+  assert.ok(world.cameraDistance(eye, dir, 1.95) > 1.8);
+  world.move(p, 0, -2);
+  assert.ok(p.z < 1.6);
+});

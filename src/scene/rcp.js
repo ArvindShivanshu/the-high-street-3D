@@ -19,7 +19,7 @@ function addCyl(parent, rt, rb, h, seg, x, y, z, mat) {
 /**
  * Adds a 4-way ceiling cassette AC unit (square frame, 4 supply vents, central return grille).
  */
-function addCassetteAC(parent, x, y, z, matWhite, matDark) {
+export function addCassetteAC(parent, x, y, z, matWhite, matDark) {
   const g = new THREE.Group();
   g.position.set(x, y, z);
   g.userData.decorative = true;
@@ -37,7 +37,7 @@ function addCassetteAC(parent, x, y, z, matWhite, matDark) {
 /**
  * Adds a recessed square LED downlight (DL).
  */
-function addSquareDownlight(parent, x, y, z, matBlack, matLED) {
+export function addSquareDownlight(parent, x, y, z, matBlack, matLED) {
   addBox(parent, 0.19, 0.022, 0.19, x, y - 0.011, z, matBlack);
   addBox(parent, 0.13, 0.026, 0.13, x, y - 0.014, z, matLED);
 }
@@ -53,7 +53,7 @@ function addRoundDownlight(parent, x, y, z, matBezel, matGlow, r = 0.068) {
 /**
  * Adds a recessed bathroom exhaust fan grille (EF).
  */
-function addExhaustFan(parent, x, y, z, matWhite, matDark) {
+export function addExhaustFan(parent, x, y, z, matWhite, matDark) {
   addBox(parent, 0.26, 0.028, 0.26, x, y - 0.014, z, matWhite);
   for (let i = -2; i <= 2; i++) {
     addBox(parent, 0.2, 0.032, 0.018, x, y - 0.016, z + i * 0.038, matDark);
@@ -126,7 +126,7 @@ export function buildReflectedCeilings({
   // -------------------------------------------------------------------------
   // FIRST FLOOR RCP (Sheet A-102) — Mounted at underside of Level 3 slab
   // -------------------------------------------------------------------------
-  const yC2 = DIMS.roofBottom; // 6.858 m
+  const yC2 = DIMS.f2Top - DIMS.slabThick;
 
   // 4-Way Cassette AC units (Shop 5: 2 units, Shop 6: 2 units, Hall/Office: 2 units)
   addCassetteAC(groupFloor2, bayXs[0], yC2, -0.95, matMarbleWhite, matDarkVent);

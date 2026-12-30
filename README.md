@@ -88,6 +88,14 @@ Unified high-resolution (`2000×1250`) monochrome architectural CAD drawing set 
 - **`R`**: Reset camera
 - **`H`**: Toggle HUD visibility
 
+### Reaching the upper shops
+
+Select **First Floor** (8) or **Pizza Hut** (0), then **Walk this floor** to start on the public balcony. On touch screens, tap the footprints icon. Leaving and resuming Walk keeps your position until you select another floor or reset.
+
+From the street, take the stairs at the right end of the storefronts. Turn left at the landing and follow the gallery back toward the street. Turn right onto the balcony for the four independent entrances. For Pizza Hut, take the next flight from the balcony, then follow the same public route to the signed entrance.
+
+Approach a door or stop in front of it to slide it open. Walking along the middle of the balcony keeps the other doors closed. Background pedestrians do not activate the sensors.
+
 ### Walk Mode (Desktop)
 - **`W` / `A` / `S` / `D`** or **`ArrowUp` / `ArrowDown`**: Move
 - **`ArrowLeft` / `ArrowRight`**: Rotate view
